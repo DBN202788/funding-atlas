@@ -1,8 +1,11 @@
-# Atlas review list, 2026-11-30
+# Atlas review list, 2026-12-07
 
 **Result:** published
 
 New records: 0. Changed: 0. Removed: 0.
+
+## Rules page changed: update the checklist if needed
+- Utah RFA guide: https://budget.utah.gov/the-abcs-of-rfas/
 
 ## Veto message not processed
 - FL FY2017-18
