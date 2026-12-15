@@ -1,0 +1,12 @@
+<dialog id="dlg" closedby="any" aria-labelledby="dlgTitle"><div class="dlg" id="dlgBody"></div></dialog>
+<dialog id="palette" class="palette" closedby="any" aria-label="Search records">
+  <div class="palette-box">
+    <div class="palette-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="paletteQ" type="search" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Organization, project, form number, sponsor or topic…" aria-label="Search every application and project"></div>
+    <ul id="paletteList" class="palette-list" role="listbox" aria-label="Matching records"></ul>
+    <div class="palette-foot"><span id="paletteNote" role="status">Type to search every public request in the atlas.</span><span><kbd>Enter</kbd> opens all results · <kbd>Esc</kbd> closes</span></div>
+  </div>
+</dialog>
+<button id="dockOpen" class="dock-btn" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Ask the advisor</button>
+<section id="dock" class="dock" hidden aria-labelledby="dockTitle"><div class="dock-head"><h2 id="dockTitle">Ask the advisor</h2><div class="row"><a class="btn plain small" href="app.html#advisor">Open full page</a><button class="btn quiet" type="button" id="dockClose">Close</button></div></div><div id="dockBody" class="dock-body"></div></section>
+<div id="tip" hidden aria-hidden="true"></div>

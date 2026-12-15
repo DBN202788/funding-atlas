@@ -1,12 +1,66 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "functions": { "api/advisor.js": { "maxDuration": 300, "supportsCancellation": true } },
+  "functions": {
+    "api/advisor.js": {
+      "maxDuration": 300,
+      "supportsCancellation": true
+    }
+  },
   "rewrites": [
-    { "source": "/data/site-config.json", "destination": "/api/site-config" },
-    { "source": "/", "destination": "https://dbn202788.github.io/funding-atlas/" },
-    { "source": "/data/:path*", "destination": "https://dbn202788.github.io/funding-atlas/data/:path*" }
+    {
+      "source": "/data/site-config.json",
+      "destination": "/api/site-config"
+    },
+    {
+      "source": "/",
+      "destination": "https://dbn202788.github.io/funding-atlas/"
+    },
+    {
+      "source": "/data/:path*",
+      "destination": "https://dbn202788.github.io/funding-atlas/data/:path*"
+    },
+    {
+      "source": "/:page([a-z0-9-]+\\.html)",
+      "destination": "https://dbn202788.github.io/funding-atlas/:page"
+    },
+    {
+      "source": "/assets/:path*",
+      "destination": "https://dbn202788.github.io/funding-atlas/assets/:path*"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "https://dbn202788.github.io/funding-atlas/robots.txt"
+    },
+    {
+      "source": "/funding-atlas/:path*",
+      "destination": "https://dbn202788.github.io/funding-atlas/:path*"
+    }
   ],
   "headers": [
-    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000"
+        }
+      ]
+    }
   ]
 }

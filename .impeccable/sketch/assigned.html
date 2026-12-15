@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Road Atlas sketch</title>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;width:1440px;height:900px;background:#fff;font-family:Overpass,system-ui,sans-serif;color:#1b1b1b;overflow:hidden;position:relative}
+.top{height:64px;display:flex;align-items:center;gap:28px;padding:0 120px 0 56px;border-bottom:3px solid #1b1b1b}
+.mark{font-weight:900;font-size:22px;letter-spacing:.02em}.mark b{background:#1f4fa3;color:#fff;padding:2px 8px;border-radius:4px;margin-right:8px}
+.top nav{display:flex;gap:22px;font-weight:700;font-size:15px}.top .in{margin-left:auto;border:2px solid #1b1b1b;padding:8px 16px;border-radius:999px;font-weight:700}
+.tabs{position:absolute;right:0;top:64px;bottom:0;width:72px;display:flex;flex-direction:column}
+.tabs div{flex:1;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#fff;border-bottom:2px solid #fff}
+.page{position:absolute;left:56px;right:120px;top:64px;bottom:0;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;padding-top:44px}
+.k{font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#d7262e}
+h1{font-size:76px;line-height:.95;font-weight:900;margin:10px 0 22px;letter-spacing:-.01em}
+.idx{border:3px solid #1b1b1b;border-radius:10px;display:flex;align-items:center;height:72px;font-size:22px}
+.idx span{padding:0 22px;color:#666;flex:1}.idx i{font-style:normal;background:#d7262e;color:#fff;height:100%;display:flex;align-items:center;padding:0 28px;font-weight:900;border-radius:0 6px 6px 0}
+.rows{margin-top:26px;border-top:2px solid #1b1b1b}
+.row{display:grid;grid-template-columns:1fr 120px 110px;padding:13px 0;border-bottom:1px solid #c9c9c9;font-size:18px}
+.row em{font-style:normal;font-weight:700;color:#1f4fa3}
+.legend{border:3px solid #1b1b1b;border-radius:10px;padding:22px 24px}
+.legend h2{margin:0 0 14px;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+.li{display:flex;align-items:center;gap:14px;margin:12px 0;font-size:18px}
+.sym{width:34px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff}
+.mile{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);border:3px solid #1b1b1b;border-radius:10px;overflow:hidden}
+.mile div{padding:14px;border-right:2px solid #1b1b1b}.mile div:last-child{border:0}.mile b{display:block;font-size:30px;font-weight:900}
+</style></head><body>
+<div class="top"><div class="mark"><b>LFA</b>Legislative Funding Atlas</div><nav><span>Explore</span><span>State guides</span><span>Patterns</span><span>Membership</span></nav><span class="in">Sign in</span></div>
+<div class="tabs"><div style="background:#d7262e">FL</div><div style="background:#1f4fa3">DE</div><div style="background:#1b1b1b">LA</div><div style="background:#f6d34a;color:#1b1b1b">MD</div><div style="background:#2f7d4a">UT</div></div>
+<div class="page"><div>
+<div class="k">Index of 28,599 public requests · 5 states</div>
+<h1>Find what your state funded before you ask.</h1>
+<div class="idx"><span>Organization, project, form number or topic</span><i>Look up</i></div>
+<div class="rows">
+<div class="row"><span>Youth Matter Mentorship Program</span><em>FL · B-4</em><span>$1,500,000</span></div>
+<div class="row"><span>18th Ward community request</span><em>LA · C-2</em><span>$120,000</span></div>
+<div class="row"><span>Allegany College of Maryland</span><em>MD · A-1</em><span>$61,000</span></div>
+</div></div>
+<div><div class="legend"><h2>Legend</h2>
+<div class="li"><span class="sym" style="background:#1f4fa3">✓</span>Reached the budget</div>
+<div class="li"><span class="sym" style="background:#d7262e">✕</span>Vetoed by the Governor</div>
+<div class="li"><span class="sym" style="background:#f6d34a;color:#1b1b1b">?</span>Possible match, check source</div>
+<div class="li"><span class="sym" style="border:3px solid #1b1b1b;color:#1b1b1b">–</span>No outcome found</div></div>
+<div class="mile"><div><b>5</b>states</div><div><b>28.6k</b>records</div><div><b>1</b>click to source</div></div></div>
+</div></body></html>

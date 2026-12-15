@@ -4,7 +4,7 @@ on:
   push:
     paths:
       - "server/**"
-      - "web/index.html"
+      - "web/assets/atlas.js"
       - ".github/workflows/server.yml"
   workflow_dispatch:
 

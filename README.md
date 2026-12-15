@@ -18,7 +18,12 @@ and what to prepare before applying. Everything links back to the source documen
 | `data/manual/` | OCR text of the Florida FY2026-27 veto message. |
 | `data/out/` | `funding.sqlite` and `funding.csv`. |
 | `pipeline/states/maryland.py`, `utah.py` | Maryland bond initiatives and Utah Requests for Appropriation. |
-| `web/` | The static web app. |
+| `web/*.html` | The website's pages. Public research pages need no account; `signin.html` and `app.html` (the member workspace) appear once accounts are set up. |
+| `web/assets/` | `atlas.js` (one script for every page), `atlas.css`, and the self-hosted fonts. |
+| `web/partials/` | The masthead, footer and dialogs shared by every page, stitched in when the site is built. |
+| `pipeline/site.py` | Builds the website into `dist/`, stitching in the shared parts and the home page's opening lines. |
+| `pipeline/serve.py` | Serves `web/` on this computer for design work, stitching pages on each request. |
+| `DESIGN.md` | The design system ("The Enrolled Bill"): colours, type, layout and components. |
 | `server/` | The advisor, sign-in checks and memberships. See `docs/MEMBERSHIP_SETUP.md`. |
 
 ## Run it
@@ -33,6 +38,12 @@ Add `--offline` to use saved copies only. Then build the public website into `di
 
 ```bash
 python -I pipeline/site.py
+```
+
+To work on the pages, serve them on this computer at http://localhost:8765/:
+
+```bash
+python -I pipeline/serve.py
 ```
 
 Run the tests:

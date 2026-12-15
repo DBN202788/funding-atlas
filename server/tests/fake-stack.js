@@ -18,7 +18,7 @@ const ORIGIN = `http://localhost:${PORT}`;
 const DIST = path.join(PROJECT_ROOT, "dist");
 const WEB_DATA = path.join(PROJECT_ROOT, "web", "data");
 const WEBHOOK_SECRET = "whsec_fake";
-const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".csv": "text/csv", ".txt": "text/plain" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".csv": "text/csv", ".txt": "text/plain", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
 
 const pg = await makeDatabase();
 const db = pgDb(pg);
@@ -209,7 +209,7 @@ async function dev(req, res, url) {
 function staticFile(res, url) {
   if (url.pathname === "/data/site-config.json") {
     res.writeHead(200, { "content-type": "application/json" });
-    return res.end(JSON.stringify({ apiUrl: ORIGIN, supabaseUrl: ORIGIN, supabaseKey: "fake-public-key", priceLabel: "price to be decided", termsUrl: "", privacyUrl: "", refundUrl: "" }));
+    return res.end(JSON.stringify({ apiUrl: ORIGIN, supabaseUrl: ORIGIN, supabaseKey: "fake-public-key", priceLabel: "price to be decided", termsUrl: "", privacyUrl: "", refundUrl: "", questionLimits: { free: config.freeQuestions, member: config.memberQuestions } }));
   }
   const relative = url.pathname === "/" ? "index.html" : url.pathname.slice(1);
   const file = path.resolve(DIST, relative);

@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "data/raw/utah/abcs_of_rfas.html"
+        ],
+        "createdAt": "2026-12-15T13:47:38.083Z",
+        "reason": "Claude: saved copy of Utah's public RFA guide kept as source evidence, not a page this project designs or serves"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "data/raw/**"
+        ],
+        "createdAt": "2026-12-15T15:01:49.233Z",
+        "reason": "Saved copies of state legislature pages used as source data, not the site's UI"
+      }
+    ]
+  }
+}

@@ -140,7 +140,8 @@ export async function deleteAccount(request, deps) {
 export async function siteConfig(request, deps) {
   const response = await (deps.fetchImpl || fetch)(`${deps.config.dataUrl}/site-config.json`);
   if (!response.ok) throw new HttpError(502, "site_config_unavailable");
-  return json({ ...(await response.json()), previewOnly: false });
+  // The membership page shows the real monthly allowances, so they can't drift from what the server enforces.
+  return json({ ...(await response.json()), previewOnly: false, questionLimits: { free: deps.config.freeQuestions, member: deps.config.memberQuestions } });
 }
 
 /** For checking a setup. Says which parts have settings, and never shows the settings. */

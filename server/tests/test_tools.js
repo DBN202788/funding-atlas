@@ -10,7 +10,7 @@ import { fakeStore, PROJECT_ROOT, SERVER_ROOT } from "./helpers.js";
 
 const WEB = path.join(PROJECT_ROOT, "web");
 const piece_fl = 'FL: { year: "FY2026-27", rates: true';
-const page = fs.readFileSync(path.join(WEB, "index.html"), "utf8").replaceAll(String.fromCharCode(13), "");
+const page = fs.readFileSync(path.join(WEB, "assets", "atlas.js"), "utf8").replaceAll(String.fromCharCode(13), "");
 const localFetch = async url => {
   const file = path.join(WEB, "data", url.split("/").pop());
   return fs.existsSync(file) ? new Response(fs.readFileSync(file)) : new Response("", { status: 404 });

@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T15:00:41+00:00",
+  "title": "Design System: Legislative Funding Atlas",
+  "extensions": {
+    "colorMeta": {
+      "navy": {
+        "role": "primary",
+        "displayName": "Docket Navy",
+        "tonalRamp": [
+          "#0E1B2F",
+          "#16294A",
+          "#1C3A66",
+          "#284A7C",
+          "#4A6A9C",
+          "#7F9AC4",
+          "#B7C8E3",
+          "#E6ECF5"
+        ]
+      },
+      "navy-hover": {
+        "role": "primary",
+        "displayName": "Navy Hover"
+      },
+      "navy-ink": {
+        "role": "primary",
+        "displayName": "Navy Ink"
+      },
+      "navy-soft": {
+        "role": "primary",
+        "displayName": "Navy Wash"
+      },
+      "red": {
+        "role": "secondary",
+        "displayName": "Veto Red",
+        "tonalRamp": [
+          "#3F0D0A",
+          "#5F1510",
+          "#8F1D16",
+          "#B3261E",
+          "#CF5A50",
+          "#E28F87",
+          "#F0C2BC",
+          "#F7E4E1"
+        ]
+      },
+      "red-soft": {
+        "role": "secondary",
+        "displayName": "Veto Wash"
+      },
+      "red-ink": {
+        "role": "secondary",
+        "displayName": "Red Ink"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Enrolling Paper",
+        "tonalRamp": [
+          "#161513",
+          "#33312C",
+          "#55524A",
+          "#857F73",
+          "#B5B0A4",
+          "#D8D4C9",
+          "#ECE9E1",
+          "#FDFCF9"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Second Sheet"
+      },
+      "paper-3": {
+        "role": "neutral",
+        "displayName": "Third Sheet"
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline"
+      },
+      "rule-ink": {
+        "role": "neutral",
+        "displayName": "Ink Rule"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink"
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Second Ink"
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Margin Ink"
+      },
+      "none": {
+        "role": "neutral",
+        "displayName": "No-Record Grey"
+      },
+      "night-navy": {
+        "role": "primary",
+        "displayName": "Docket Navy (night)"
+      },
+      "night-navy-hover": {
+        "role": "primary",
+        "displayName": "Navy Hover (night)"
+      },
+      "night-navy-ink": {
+        "role": "primary",
+        "displayName": "Navy Ink (night)"
+      },
+      "night-navy-soft": {
+        "role": "primary",
+        "displayName": "Navy Wash (night)"
+      },
+      "night-red": {
+        "role": "secondary",
+        "displayName": "Veto Red (night)"
+      },
+      "night-red-soft": {
+        "role": "secondary",
+        "displayName": "Veto Wash (night)"
+      },
+      "night-red-ink": {
+        "role": "secondary",
+        "displayName": "Red Ink (night)"
+      },
+      "night-paper": {
+        "role": "neutral",
+        "displayName": "Enrolling Paper (night)"
+      },
+      "night-paper-2": {
+        "role": "neutral",
+        "displayName": "Second Sheet (night)"
+      },
+      "night-paper-3": {
+        "role": "neutral",
+        "displayName": "Third Sheet (night)"
+      },
+      "night-rule": {
+        "role": "neutral",
+        "displayName": "Hairline (night)"
+      },
+      "night-rule-ink": {
+        "role": "neutral",
+        "displayName": "Ink Rule (night)"
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Ink (night)"
+      },
+      "night-ink-2": {
+        "role": "neutral",
+        "displayName": "Second Ink (night)"
+      },
+      "night-ink-3": {
+        "role": "neutral",
+        "displayName": "Margin Ink (night)"
+      },
+      "night-none": {
+        "role": "neutral",
+        "displayName": "No-Record Grey (night)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home act h1 only."
+      },
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "h1 in a page head."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2s."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3s."
+      },
+      "line-title": {
+        "displayName": "Line Title",
+        "purpose": "A record on an enrolled line."
+      },
+      "prose": {
+        "displayName": "Prose",
+        "purpose": "Explanatory serif text, 68ch."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Paragraph under a heading, ink-2."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Controls and interface text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase column heads and margin-note headings."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Line numbers, citation keys, form numbers, dates."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lifted-sheet",
+        "value": "0 1px 2px rgb(20 18 14 / 0.06), 0 12px 32px -8px rgb(20 18 14 / 0.18)",
+        "purpose": "Floating layers only: dialogs, palette, popover menu, tooltip, dock and dock button."
+      },
+      {
+        "name": "ink-lip",
+        "value": "0 1px 0 var(--rule-ink)",
+        "purpose": "The home lookup field's printed underline."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Standard easing for every transition and animation."
+      },
+      {
+        "name": "control",
+        "value": "160ms",
+        "purpose": "Button colour transitions."
+      },
+      {
+        "name": "rise",
+        "value": "240-260ms, translateY(10px) and fade",
+        "purpose": "Dialogs, palette and dock opening."
+      },
+      {
+        "name": "strike-out",
+        "value": "180ms, translateX(-6px) and fade, struck in red",
+        "purpose": "Home lines leaving on search."
+      },
+      {
+        "name": "insert-in",
+        "value": "320ms, translateY(4px), 30ms stagger; title underline fades from navy over 900ms",
+        "purpose": "Home lines arriving on search."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "toolbar",
+        "value": "1180px"
+      },
+      {
+        "name": "act-notes",
+        "value": "1100px"
+      },
+      {
+        "name": "split",
+        "value": "960px"
+      },
+      {
+        "name": "workspace",
+        "value": "860px"
+      },
+      {
+        "name": "masthead",
+        "value": "760px"
+      },
+      {
+        "name": "margin",
+        "value": "720px"
+      },
+      {
+        "name": "compact",
+        "value": "640px"
+      },
+      {
+        "name": "phone",
+        "value": "560px"
+      },
+      {
+        "name": "table-container",
+        "value": "640px (container query)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Every primary action; navy, squared, colour-only hover.",
+      "html": "<button class=\"ds-btn\">Search</button>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; gap:0.5rem; background:var(--navy, #284A7C); color:var(--navy-ink, #FFFFFF); border:1px solid var(--navy, #284A7C); border-radius:3px; padding:0.62rem 1.05rem; font:600 0.95rem/1.2 \"Public Sans\", \"Segoe UI\", system-ui, sans-serif; cursor:pointer; transition:background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:hover { background:var(--navy-hover, #1C3A66); border-color:var(--navy-hover, #1C3A66); } .ds-btn:focus-visible { outline:2px solid var(--navy, #284A7C); outline-offset:2px; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary actions, such as a clause's link.",
+      "html": "<button class=\"ds-btn-quiet\">Open the records</button>",
+      "css": ".ds-btn-quiet { background:transparent; color:var(--ink, #161513); border:1px solid var(--rule-ink, #1A1917); border-radius:3px; padding:0.62rem 1.05rem; font:600 0.95rem/1.2 \"Public Sans\", \"Segoe UI\", system-ui, sans-serif; cursor:pointer; transition:background-color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-quiet:hover { background:var(--paper-2, #F4F2EC); } .ds-btn-quiet:focus-visible { outline:2px solid var(--navy, #284A7C); outline-offset:2px; }"
+    },
+    {
+      "name": "Lookup Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "The home search: serif input with an ink lip and an attached primary button.",
+      "html": "<form class=\"ds-lookup\" onsubmit=\"return false\"><label><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.6-3.6\"/></svg><input type=\"search\" placeholder=\"Organization or form number\"></label><button>Search</button></form>",
+      "css": ".ds-lookup { display:flex; border:1px solid var(--rule-ink, #1A1917); border-radius:3px; background:var(--paper, #FDFCF9); box-shadow:0 1px 0 var(--rule-ink, #1A1917); max-width:36rem; } .ds-lookup:focus-within { outline:2px solid var(--navy, #284A7C); outline-offset:2px; } .ds-lookup label { flex:1; display:flex; align-items:center; gap:0.7rem; padding-inline:1rem; color:var(--ink-3, #66625A); } .ds-lookup input { flex:1; border:0; outline:none; min-height:3.6rem; background:transparent; font:400 1.15rem \"Source Serif 4\", Georgia, serif; color:var(--ink, #161513); } .ds-lookup button { background:var(--navy, #284A7C); color:#fff; border:0; border-radius:0 2px 2px 0; padding-inline:1.5rem; font:600 1rem \"Public Sans\", \"Segoe UI\", system-ui, sans-serif; cursor:pointer; } .ds-lookup button:hover { background:var(--navy-hover, #1C3A66); }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Quick filters; pressed state fills with ink, never colour.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Housing</button><button class=\"ds-chip\" aria-pressed=\"false\">Veterans</button></div>",
+      "css": ".ds-chips { display:flex; gap:0.4rem; } .ds-chip { background:var(--paper, #FDFCF9); border:1px solid var(--rule, #D8D4C9); border-radius:999px; padding:0.32rem 0.8rem; font:0.88rem/1.3 \"Public Sans\", \"Segoe UI\", system-ui, sans-serif; color:var(--ink-2, #45423B); cursor:pointer; } .ds-chip:hover { border-color:var(--ink-3, #66625A); color:var(--ink, #161513); } .ds-chip[aria-pressed=\"true\"] { background:var(--ink, #161513); border-color:var(--ink, #161513); color:var(--paper, #FDFCF9); } .ds-chip:focus-visible { outline:2px solid var(--navy, #284A7C); outline-offset:2px; }"
+    },
+    {
+      "name": "Outcome Marks",
+      "kind": "custom",
+      "refersTo": "mark-funded",
+      "description": "Drawn mark plus plain label: navy funded, ink pending, red vetoed only.",
+      "html": "<div class=\"ds-marks\"><span class=\"ds-mark ds-funded\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Funded</span><span class=\"ds-mark ds-pending\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9.5\"/><path d=\"M12 2.5a9.5 9.5 0 0 1 0 19z\" fill=\"currentColor\" stroke=\"none\"/></svg>In budget, vetoes not checked</span><span class=\"ds-mark ds-vetoed\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg>Vetoed</span></div>",
+      "css": ".ds-marks { display:grid; gap:0.5rem; } .ds-mark { display:inline-flex; align-items:center; gap:0.38rem; font:600 0.84rem/1.2 \"Public Sans\", \"Segoe UI\", system-ui, sans-serif; } .ds-mark svg { width:1rem; height:1rem; } .ds-funded { color:var(--navy, #284A7C); } .ds-pending { color:var(--ink-2, #45423B); } .ds-vetoed { color:var(--red, #B3261E); }"
+    },
+    {
+      "name": "Enrolled Lines",
+      "kind": "custom",
+      "refersTo": "mark-vetoed",
+      "description": "Numbered record lines in the section margin; vetoed lines struck in red.",
+      "html": "<ol class=\"ds-lines\"><li><span class=\"ds-t\">Youth Mentoring Center</span><span class=\"ds-a\">$250,000</span><span class=\"ds-m\">Florida · FY2026-27</span><span class=\"ds-mark ds-funded\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Funded</span></li><li class=\"ds-veto\"><span class=\"ds-t\">Riverside Park Restoration</span><span class=\"ds-a\">$1,750,000</span><span class=\"ds-m\">Florida · FY2026-27</span><span class=\"ds-mark ds-vetoed\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg>Vetoed</span></li></ol>",
+      "css": ".ds-lines { list-style:none; margin:0; padding:0 0 0 3rem; counter-reset:line; border-top:1px solid var(--rule-ink, #1A1917); } .ds-lines li { counter-increment:line; position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0.15rem 1.25rem; padding:0.7rem 0; border-bottom:1px solid var(--rule, #D8D4C9); } .ds-lines li::before { content:counter(line); position:absolute; left:-3rem; width:1.5rem; text-align:right; top:0.85rem; font:0.78rem \"IBM Plex Mono\", ui-monospace, monospace; color:var(--ink-3, #66625A); } .ds-t { font:500 1.12rem/1.35 \"Source Serif 4\", Georgia, serif; color:var(--ink, #161513); } .ds-a { font:400 1.12rem \"Source Serif 4\", Georgia, serif; font-variant-numeric:tabular-nums lining-nums; text-align:right; } .ds-m { font:0.84rem \"Public Sans\", \"Segoe UI\", system-ui, sans-serif; color:var(--ink-3, #66625A); } .ds-mark { justify-self:end; display:inline-flex; align-items:center; gap:0.38rem; font:600 0.84rem \"Public Sans\", \"Segoe UI\", system-ui, sans-serif; } .ds-mark svg { width:1rem; height:1rem; } .ds-funded { color:var(--navy, #284A7C); } .ds-vetoed { color:var(--red, #B3261E); } .ds-veto .ds-t, .ds-veto .ds-a { text-decoration:line-through; text-decoration-color:var(--red, #B3261E); text-decoration-thickness:2px; }"
+    },
+    {
+      "name": "Section Mark",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "§ + narrow no-break space + number, in the margin; stays on phones.",
+      "html": "<div class=\"ds-sheet\"><a class=\"ds-sect\" href=\"#s2\">§ 2</a><h2 class=\"ds-h2\">Free to everyone, with no account</h2></div>",
+      "css": ".ds-sheet { display:grid; grid-template-columns:4.5rem minmax(0,1fr); border-top:1px solid var(--rule, #D8D4C9); padding-top:1.5rem; } .ds-sect { font:500 1.35rem/1.6 \"Source Serif 4\", Georgia, serif; color:var(--ink-3, #66625A); text-decoration:none; } .ds-sect:hover { color:var(--ink, #161513); } .ds-h2 { margin:0; font:500 2rem/1.12 \"Source Serif 4\", Georgia, serif; letter-spacing:-0.012em; color:var(--ink, #161513); }"
+    },
+    {
+      "name": "Limit Note",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Usage limit set in ink under an ink rule, not as an error.",
+      "html": "<p class=\"ds-limit\">You've used this month's 5 questions. They reset at the start of next month. <a href=\"#\">See your plan</a>.</p>",
+      "css": ".ds-limit { margin:0; border-top:1px solid var(--rule-ink, #1A1917); padding-top:0.9rem; font:400 1.05rem/1.55 \"Source Serif 4\", Georgia, serif; color:var(--ink, #161513); max-width:40rem; } .ds-limit a { color:var(--navy, #284A7C); text-underline-offset:0.18em; } .ds-limit a:hover { color:var(--navy-hover, #1C3A66); text-decoration-thickness:2px; }"
+    },
+    {
+      "name": "Workspace Nav",
+      "kind": "nav",
+      "refersTo": "nav-current",
+      "description": "Member workspace side nav; current item fills with ink.",
+      "html": "<ul class=\"ds-nav\"><li><a href=\"#\" aria-current=\"page\">Overview</a></li><li><a href=\"#\">Advisor</a></li><li><a href=\"#\">Drafts</a></li></ul>",
+      "css": ".ds-nav { list-style:none; margin:0; padding:0; display:grid; gap:0.15rem; width:14rem; } .ds-nav a { display:block; padding:0.55rem 0.7rem; border-radius:3px; color:var(--ink-2, #45423B); text-decoration:none; font:550 1rem \"Public Sans\", \"Segoe UI\", system-ui, sans-serif; } .ds-nav a:hover { background:var(--paper-2, #F4F2EC); color:var(--ink, #161513); } .ds-nav a[aria-current=\"page\"] { background:var(--ink, #161513); color:var(--paper, #FDFCF9); } .ds-nav a:focus-visible { outline:2px solid var(--navy, #284A7C); outline-offset:2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Enrolled Bill",
+    "overview": "The site is set like the appropriations act it reports on. Paper, ink and hairline rules carry almost everything; a section margin on the left holds § marks and line numbers; each record is a numbered line with its amount set flush right; and a vetoed line is struck through in red, as the Governor's pen would leave it. The page reads as a document first and an interface second: a reader should feel they are looking at the record itself, annotated, not at a dashboard about it.\n\nDensity is that of a printed schedule: tight rows separated by 1px rules, tabular figures, and no cards floating over a tinted canvas. Hierarchy comes from the serif's size and weight, from the heavier ink rule that opens a block, and from the margin, never from colour fills or shadows. One navy does every action; red is spent only where the record itself records a veto. The night edition is the same record on dark paper, with its own tuned values, not an inversion.\n\nMotion follows the amendment metaphor: when the home search changes, the old lines are struck and leave, and the new lines arrive with a navy underline that fades, as inserted text does in an amended bill. Every animation is gated behind `prefers-reduced-motion: no-preference`.",
+    "keyCharacteristics": [
+      "A two-column sheet: a 4.5rem section margin for § marks and line numbers, then the body.",
+      "Source Serif 4 for headings, record names, amounts and prose; Public Sans for controls and meta; IBM Plex Mono for line numbers, citations, form numbers and dates.",
+      "Hairline rules (`rule`) between lines, a heavier ink rule (`rule-ink`) to open a block or a table.",
+      "Navy for every action; red only for what is struck or cannot stand (vetoes, struck amounts, a failed or destructive action, an unverified citation); ink for everything else, including limits and warnings.",
+      "Flat at rest; a single shadow exists only for layers that float above the page."
+    ],
+    "rules": [
+      {
+        "name": "The Veto Pen Rule",
+        "body": "Red marks only what is struck or cannot stand. In the record: the \"Vetoed\" mark, a struck title or amount, the vetoed bar segment and a veto notice. In the interface, the same pen marks three things: a message saying an action failed (`.form-msg.error`, and an invalid field's border), the one destructive button (`.btn.danger`, deleting an account), and an advisor citation that matches no record (`.cite.badref`), which is a claim struck for lack of evidence. Red is never decoration, never an accent, and never a warning about something that still works: usage limits, notices and empty states are ink.",
+        "section": "Red marks only what is struck or cannot stand. In the record: the \"Vetoed\" mark, a struck title or amount, the vetoed bar segment and a veto notice. In the interface, the same pen marks three things: a message saying an action failed (`.form-msg.error`, and an invalid field's border), the one destructive button (`.btn.danger`, deleting an account), and an advisor citation that matches no record (`.cite.badref`), which is a claim struck for lack of evidence. Red is never decoration, never an accent, and never a warning about something that still works: usage limits, notices and empty states are ink."
+      },
+      {
+        "name": "The Ink, Not Alarm Rule",
+        "body": "Limits, warnings and uncertain outcomes are set in ink. The advisor's monthly question limit is a serif ink note under an ink rule, the \"veto check uncertain\" and \"possible match\" marks are `ink-2`, and \"not found\" is `ink-3`. Running out of questions is a fact about a plan, not an error.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Navy Rule",
+        "body": "Navy is the only colour that means \"you can act here\" or \"this was funded\". No second accent exists.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light Headline Rule",
+        "body": "Headings are serif at weight 500; the h1 drops to about 420 with -0.015em tracking. Weight is never the way to make a heading louder; size and the ink rule are.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every amount, count and table cell uses `tabular-nums lining-nums` so columns of money align like a printed schedule.",
+        "section": "typography"
+      },
+      {
+        "name": "The Margin Survives Rule",
+        "body": "On phones the section margin goes to zero, but § marks and line numbers stay. The § mark moves above its heading (1.05rem); line numbers move inside the line with a 1.9rem indent. A § mark is always `§`, a narrow no-break space (U+202F), then the number, so it never breaks across a line.",
+        "section": "layout"
+      },
+      {
+        "name": "The Kept Height Rule",
+        "body": "When the home search finds nothing, the list is rewritten in place, not collapsed: the list's height is frozen into `--slot` before the change, a single serif \"Nothing in the record matches\" line takes the place of the lines, and the amount header and footnote turn `visibility: hidden` so nothing below jumps.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Page Rule",
+        "body": "Nothing that lives in the document flow casts a shadow. If it scrolls with the page it is drawn with rules and paper tone; only a layer that floats above the page is lifted.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** set every section with a § mark in the margin as `§` + U+202F + number, and keep it on phones above the heading.",
+      "**Do** keep line numbers on phones, moved inside the line with a 1.9rem indent.",
+      "**Do** spend red only on what is struck or cannot stand (The Veto Pen Rule).",
+      "**Do** show usage limits, uncertain outcomes and \"not found\" results in ink tones (The Ink, Not Alarm Rule).",
+      "**Do** set headings in Source Serif 4 at weight 500, and h1 at 420 with -0.015em tracking.",
+      "**Do** rewrite the home lines in place on an empty search and keep the list's height (The Kept Height Rule).",
+      "**Do** bind search to Ctrl/⌘+K and label the key cap for the reader's platform.",
+      "**Do** open a block with an ink rule and separate its rows with hairlines.",
+      "**Do** use tabular lining figures for every amount and count.",
+      "**Do** gate all motion behind `prefers-reduced-motion: no-preference`, using the standard ease `cubic-bezier(0.16, 1, 0.3, 1)`."
+    ],
+    "donts": [
+      "**Don't** use red for decoration, emphasis, a second accent or a general alert.",
+      "**Don't** colour a usage limit, quota message or empty result as an error.",
+      "**Don't** add a second accent colour; navy is the only action colour.",
+      "**Don't** put shadows on anything that scrolls with the page (The Flat Page Rule).",
+      "**Don't** make headings bolder to make them louder; use size and the rule.",
+      "**Don't** collapse the home list when a search finds nothing.",
+      "**Don't** drop § marks or line numbers on small screens.",
+      "**Don't** show outcomes as filled colour badges; use the drawn mark and its plain label.",
+      "**Don't** invert the day palette for night; use the tuned `night-*` tokens.",
+      "**Don't** add red anywhere else. A new red use must be something struck, refused or failed, and belongs in The Veto Pen Rule before it ships."
+    ]
+  }
+}

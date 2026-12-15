@@ -1,0 +1,60 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Stack
+
+Delegated: plain HTML, CSS and JavaScript, split into separate pages with shared files and no build step. The data pipeline is Python, the member server is Node on Vercel, and the site is static on GitHub Pages with Vercel serving the same pages for testing. A framework would add a build step and a rebuild without solving a problem the product has.
+
+## Users
+
+- **Nonprofit staff and grant writers** preparing a request to a state legislature, often without research experience. They want to know what similar groups asked for, what got funded, and what to prepare.
+- **Paying members** (the same people, more often): they use the advisor, check drafts, and save work across visits.
+- Consultants and community leaders researching funding in their state.
+
+## Product Purpose
+
+Shows what nonprofits and communities asked state legislatures to fund, what reached a budget or act, and what to prepare before applying, with every figure linked to its source document. Success means a first-time applicant can find comparable funded projects and know what their state's form will ask, in minutes.
+
+## Positioning
+
+Built from the legislatures' own records, request by request, with each record linked to the source and checked against printed totals. It says what the record doesn't show (veto reasons, unfunded outcomes, name-match limits) instead of filling gaps with guesses.
+
+## Operating Context
+
+- States loaded: Florida (requests, budget links, FY2026-27 vetoes and application forms), Delaware (awards), Louisiana (2026 requests matched to acts, with vetoes), Maryland (bond initiatives, 2019–2026), Utah (requests only, 2016–2026). Hawaii and Virginia are candidates.
+- Data refreshes weekly on GitHub. The member server runs on Vercel, with Supabase for accounts and drafts.
+- Sign-in methods: email and password, email link, and Google once it's enabled.
+
+## Capabilities and Constraints
+
+- **Free and public:** search, records, comparisons, patterns, state checklists, the program builder's outline, and "how similar requests fared".
+- **Membership:** the advisor (free accounts get a few questions to try it), draft checks with the advisor, saved drafts, and exports. Price is undecided; Stripe is set up in test mode only.
+- The advisor runs on Gemini's free tier while testing, with Claude planned for launch.
+- Never present a pattern as a prediction or a chance of funding. Never infer a veto reason.
+- Legal pages (terms, privacy, refunds) are not written yet, and live payments stay off until they are.
+
+## Brand Commitments
+
+- Product name: "Legislative Funding Atlas" (working name, availability not yet checked).
+- Plain, careful voice: says what the record shows and what it doesn't.
+
+## Evidence on Hand
+
+- 28,599 records across five states, with source links, in `web/data/`.
+- No testimonials, customer logos, usage figures or press exist. Don't invent any.
+
+## Product Principles
+
+1. Every figure traces to a public source, one click away.
+2. Say what the data can't tell you, plainly and in place.
+3. Research stays free. Membership pays for help, not for access to public records.
+4. A first-time applicant should never feel lost.
+
+## Accessibility & Inclusion
+
+WCAG 2.2 AA. Users include people new to research and people on phones, sometimes on slow connections.

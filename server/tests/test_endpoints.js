@@ -113,7 +113,7 @@ describe("web addresses", () => {
         return new Response(JSON.stringify({ apiUrl: "https://api.test", supabaseKey: "public", previewOnly: true }));
       };
       const body = await (await call(siteConfig, { method: "GET", token: null })).json();
-      assert.deepEqual(body, { apiUrl: "https://api.test", supabaseKey: "public", previewOnly: false });
+      assert.deepEqual(body, { apiUrl: "https://api.test", supabaseKey: "public", previewOnly: false, questionLimits: { free: deps.config.freeQuestions, member: deps.config.memberQuestions } });
       deps.fetchImpl = async () => new Response("", { status: 500 });
       assert.equal((await call(siteConfig, { method: "GET", token: null })).status, 502);
     });

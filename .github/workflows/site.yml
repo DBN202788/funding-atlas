@@ -5,7 +5,9 @@ on:
   push:
     branches: [main]
     paths:
-      - "web/index.html"
+      - "web/*.html"
+      - "web/assets/**"
+      - "web/partials/**"
       - "web/data/requirements.json"
       - "web/data/site-config.json"
       - "web/data/veto_notes.json"

@@ -1,5 +1,5 @@
 // The advisor's tools. Each one only reads published data, so nothing an application
-// says can make the advisor change anything. These mirror TOOLS in web/index.html.
+// says can make the advisor change anything. These mirror TOOLS in web/assets/atlas.js.
 const STATES = ["FL", "DE", "LA", "MD", "UT"];
 export const OUTCOMES = ["Funded", "Appropriated", "Appropriated (name match)", "Possible match, check source", "No appropriation found by name", "Funded (veto check uncertain)", "In enrolled budget (veto check pending)", "Vetoed by Governor", "No budget citation found", "Requested (budget not yet checked)", "No funding listed", "Withdrawn"];
 const IN_BUDGET = new Set(["Funded", "Appropriated", "Appropriated (name match)", "Funded (veto check uncertain)", "In enrolled budget (veto check pending)"]);
