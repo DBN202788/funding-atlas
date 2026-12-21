@@ -5,28 +5,29 @@
 <head id="Head1"><meta charset="UTF-8" /><meta http-equiv="X-UA-Compatible" content="IE=edge" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="author" content="Delaware&#32;Legislature" /><link href="/Content/css/bootstrap.min.css" rel="stylesheet" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" /><link href="/Content/css/Kendo-2024.4.1112/font-icons/index.css" rel="stylesheet" /><link href="/Content/css/Kendo-2024.4.1112/bootstrap-main.css" rel="stylesheet" /><link rel="stylesheet" href="/Content/css/styles.css" /><link rel="stylesheet" href="/Content/css/yammcessible.css" /><link rel="stylesheet" href="/Content/css/selectbox.css" /><link rel="stylesheet" href="https://cdn.botframework.com/botframework-webchat/latest/botchat.css" /><link href="https://fonts.googleapis.com/css?family=PT+Serif:400,700" rel="stylesheet" type="text/css" />
 
     
-    <script type="text/javascript" src="/Content/scripts/jquery-3.7.1-min.js"></script>
-    <script type="text/javascript" src="/Content/scripts/jquery-3.4.1-min-migrate.js"></script>
-    <script type="text/javascript" src="/Content/scripts/jquery-ui-custom.min.js"></script>
+    <script nonce="z7sne1mLzSzALJLXVQG1/A==" type="text/javascript" src="/Content/scripts/jquery-3.7.1-min.js"></script>
+    <script nonce="z7sne1mLzSzALJLXVQG1/A==" type="text/javascript" src="/Content/scripts/jquery-ui-custom.min.js"></script>
 
     
-    <script type="text/javascript" src="/Content/scripts/bootstrap.bundle.min.js"></script>
+    <script nonce="z7sne1mLzSzALJLXVQG1/A==" type="text/javascript" src="/Content/scripts/bootstrap.bundle.min.js"></script>
 
-    <script type="text/javascript" src="/Content/scripts/jquery-yammcessible.js"></script>
-    <script type="text/javascript" src="/Content/scripts/jquery.customselect.js"></script>
+    <script nonce="z7sne1mLzSzALJLXVQG1/A==" type="text/javascript" src="/Content/scripts/jquery-yammcessible.js"></script>
+    <script nonce="z7sne1mLzSzALJLXVQG1/A==" type="text/javascript" src="/Content/scripts/jquery.customselect.js"></script>
 
-    <script type="text/javascript" src="https://cdn.botframework.com/botframework-webchat/latest/botchat-es5.js"></script>
+    <script nonce="z7sne1mLzSzALJLXVQG1/A==" type="text/javascript" src="https://cdn.botframework.com/botframework-webchat/latest/botchat-es5.js"></script>
 
     
     
 
-    <script type="text/javascript" src="/content/scripts/kendo-2024.4.1112/kendo.all.min.js"></script>
-    <script type="text/javascript" src="/content/scripts/kendo-2024.4.1112/kendo.aspnetmvc.min.js"></script>
-    <script type="text/javascript" src="/content/scripts/kendo-2024.4.1112/telerik-License.js"></script>
+    
+    <script nonce="z7sne1mLzSzALJLXVQG1/A==" type="text/javascript" src="/content/scripts/kendo-2024.4.1112/kendo.all.min.js"></script>
+    <script nonce="z7sne1mLzSzALJLXVQG1/A==" type="text/javascript" src="/content/scripts/kendo-2024.4.1112/kendo.aspnetmvc.min.js"></script>
+    <script nonce="z7sne1mLzSzALJLXVQG1/A==" type="text/javascript" src="/content/scripts/kendo-2024.4.1112/telerik-License.js"></script>
+    
 
 
     <!-- Google Analytics -->
-    <script type="text/javascript">
+    <script nonce="z7sne1mLzSzALJLXVQG1/A==" type="text/javascript">
         (function (i, s, o, g, r, a, m) {
             i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
                 (i[r].q = i[r].q || []).push(arguments)
@@ -34,7 +35,7 @@
                 m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
         })(window, document, 'script', 'https://www.google-analytics.com/analytics.js', 'ga');
 
-        ga('create', 'UA-85909261-1', 'auto');
+        ga('create', 'UA-85909261-1', 'auto', { 'cookieFlags': 'SameSite=Lax;Secure' });
         ga('send', 'pageview');
 
     </script>
@@ -43,34 +44,34 @@
     <!-- AppDynamics -->
     
     <!-- End AppDynamics -->
-<meta name="Generator" content="Sitefinity&#32;15.4.8637.0&#32;DX" /><link rel="canonical" href="https://legis.delaware.gov/Offices/ControllerGeneral/AppropriationBills" /><title>
+<meta name="Generator" content="Sitefinity&#32;15.4.8645.0&#32;DX" /><link rel="canonical" href="https://legis.delaware.gov/Offices/ControllerGeneral/AppropriationBills" /><title>
 	Budget / Appropriation Bills - Delaware General Assembly
 </title></head>
 <body>
     <div id="debug_test"></div>
     <a href="#content" class="skip">Skip to Content</a>
     <form method="post" action="./AppropriationBills" id="form1">
-<input type="hidden" name="ctl13_TSM" id="ctl13_TSM" value="" />
-<input type="hidden" name="ctl14_TSSM" id="ctl14_TSSM" value="" />
-<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="DJ7M1FFvSaW0SniWhi1k1kBKnijgWyMxxcSCYLXtIHTik8N5DR8eyaPlUw9b4Rx921k+dqE+5W7KPzdebcQLrftqwcub2xnPLi9s7obA/A0=" />
+<input type="hidden" name="ctl14_TSM" id="ctl14_TSM" value="" />
+<input type="hidden" name="ctl15_TSSM" id="ctl15_TSSM" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="rELflSRrvHRdVVHXYLYm0Ro8fM0fQ/a1bFHd/z9ES7klcGAR9tf5yAzlL70xs6zMbYaxMbAL9B/VinDOniO6URXp0ENEMt2bYtFHoT1tQBg=" />
 
 
-<script type="text/javascript">
+<script nonce="z7sne1mLzSzALJLXVQG1/A==" type="text/javascript">
 //<![CDATA[
 var __cultureInfo = {"name":"en","numberFormat":{"CurrencyDecimalDigits":2,"CurrencyDecimalSeparator":".","IsReadOnly":true,"CurrencyGroupSizes":[3],"NumberGroupSizes":[3],"PercentGroupSizes":[3],"CurrencyGroupSeparator":",","CurrencySymbol":"$","NaNSymbol":"NaN","CurrencyNegativePattern":0,"NumberNegativePattern":1,"PercentPositivePattern":1,"PercentNegativePattern":1,"NegativeInfinitySymbol":"-∞","NegativeSign":"-","NumberDecimalDigits":2,"NumberDecimalSeparator":".","NumberGroupSeparator":",","CurrencyPositivePattern":0,"PositiveInfinitySymbol":"∞","PositiveSign":"+","PercentDecimalDigits":2,"PercentDecimalSeparator":".","PercentGroupSeparator":",","PercentSymbol":"%","PerMilleSymbol":"‰","NativeDigits":["0","1","2","3","4","5","6","7","8","9"],"DigitSubstitution":1},"dateTimeFormat":{"AMDesignator":"AM","Calendar":{"MinSupportedDateTime":"\/Date(-62135578800000)\/","MaxSupportedDateTime":"\/Date(253402300799999)\/","AlgorithmType":1,"CalendarType":1,"Eras":[1],"TwoDigitYearMax":2049,"IsReadOnly":true},"DateSeparator":"/","FirstDayOfWeek":0,"CalendarWeekRule":0,"FullDateTimePattern":"dddd, MMMM d, yyyy h:mm:ss tt","LongDatePattern":"dddd, MMMM d, yyyy","LongTimePattern":"h:mm:ss tt","MonthDayPattern":"MMMM d","PMDesignator":"PM","RFC1123Pattern":"ddd, dd MMM yyyy HH\u0027:\u0027mm\u0027:\u0027ss \u0027GMT\u0027","ShortDatePattern":"M/d/yyyy","ShortTimePattern":"h:mm tt","SortableDateTimePattern":"yyyy\u0027-\u0027MM\u0027-\u0027dd\u0027T\u0027HH\u0027:\u0027mm\u0027:\u0027ss","TimeSeparator":":","UniversalSortableDateTimePattern":"yyyy\u0027-\u0027MM\u0027-\u0027dd HH\u0027:\u0027mm\u0027:\u0027ss\u0027Z\u0027","YearMonthPattern":"MMMM yyyy","AbbreviatedDayNames":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"ShortestDayNames":["Su","Mo","Tu","We","Th","Fr","Sa"],"DayNames":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"AbbreviatedMonthNames":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec",""],"MonthNames":["January","February","March","April","May","June","July","August","September","October","November","December",""],"IsReadOnly":true,"NativeCalendarName":"Gregorian Calendar","AbbreviatedMonthGenitiveNames":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec",""],"MonthGenitiveNames":["January","February","March","April","May","June","July","August","September","October","November","December",""]},"eras":[1,"A.D.",null,0]};//]]>
 </script>
 
-<script src="/Telerik.Web.UI.WebResource.axd?_TSM_HiddenField_=ctl13_TSM&amp;compress=0&amp;_TSM_CombinedScripts_=%3B%3BSystem.Web.Extensions%2C%20Version%3D4.0.0.0%2C%20Culture%3Dneutral%2C%20PublicKeyToken%3D31bf3856ad364e35%3Aen%3A4d7ef412-3da5-455f-83db-9223ed3edbe5%3Aea597d4b" type="text/javascript"></script>
-<script type="text/javascript">
+<script nonce="z7sne1mLzSzALJLXVQG1/A==" src="/Telerik.Web.UI.WebResource.axd?_TSM_HiddenField_=ctl14_TSM&amp;compress=0&amp;_TSM_CombinedScripts_=%3B%3BSystem.Web.Extensions%2C%20Version%3D4.0.0.0%2C%20Culture%3Dneutral%2C%20PublicKeyToken%3D31bf3856ad364e35%3Aen%3A4d7ef412-3da5-455f-83db-9223ed3edbe5%3Aea597d4b" type="text/javascript"></script>
+<script nonce="z7sne1mLzSzALJLXVQG1/A==" type="text/javascript">
 //<![CDATA[
 if (typeof(Sys) === 'undefined') throw new Error('ASP.NET Ajax client-side framework failed to load.');
 //]]>
 </script>
 
-<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="281029ED" /><input type="hidden" name="ctl00$ctl13" id="ctl13" />
-<script type="text/javascript">
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="281029ED" /><input type="hidden" name="ctl00$ctl14" id="ctl14" />
+<script nonce="z7sne1mLzSzALJLXVQG1/A==" type="text/javascript">
 //<![CDATA[
-Sys.Application.setServerId("ctl13", "ctl00$ctl13");
+Sys.Application.setServerId("ctl14", "ctl00$ctl14");
 Sys.Application._enableHistoryInScriptManager();
 //]]>
 </script>
@@ -104,22 +105,20 @@ Sys.Application._enableHistoryInScriptManager();
         <a href="/HowToSearch" class="btn btn--help" aria-label="HowToSearch">
             <span class="bi bi-question-circle-fill" title="How do I search the Delaware General Assembly?"></span>
         </a>
-        <button class="btn" type="button" onclick="submitSearch(event)"><i class="bi bi-search"></i><span class="sr-only">Search site</span></button>
+        <button id="global-search-submit" class="btn" type="button"><i class="bi bi-search"></i><span class="sr-only">Search site</span></button>
     </div>
     <div id="globalInvalidSearchMessage" class="globalSearchWrap validGlobalSearch" style="display: none;"><div class="globalSearchText">Invalid character in search term. Please revise and try again.</div></div>
 </noindex>
 
-<script type="text/javascript">
+<script nonce="z7sne1mLzSzALJLXVQG1/A==" type="text/javascript">
     $("document").ready(function () {
-        $("#srch-term").keyup(function (event) {
+        $('#global-search-submit').on('click', submitSearch);
+        $('#srch-term').on('keyup', function (event) {
             if (event.which == 13) {
                 submitSearch(event);
             }
-			});
-
-			$(function () {
-				$('[data-toggle="tooltip"]').tooltip();
-			});
+        });
+        $('[data-toggle="tooltip"]').tooltip();
     });
 
     function submitSearch(event) {
@@ -228,9 +227,9 @@ Sys.Application._enableHistoryInScriptManager();
                                         <div class="col-12 col-sm-6">
                                             
 
-        <h3><a href="/LawsOfDE/DelawareConstitution" target="_blank">Delaware Constitution<span class="bi bi-box-arrow-up-right" aria-hidden="true"></span></a></h3>
-        <h3><a href="/LawsOfDE/Regulations" target="_blank">Regulations<span class="bi bi-box-arrow-up-right" aria-hidden="true"></span></a></h3>
-        <h3><a href="/LawsOfDE/Charters" target="_blank">City/Town Charters<span class="bi bi-box-arrow-up-right" aria-hidden="true"></span></a></h3>
+        <h3><a href="/LawsOfDE/DelawareConstitution" target="_blank" rel="noopener">Delaware Constitution<span class="bi bi-box-arrow-up-right" aria-hidden="true"></span></a></h3>
+        <h3><a href="/LawsOfDE/Regulations" target="_blank" rel="noopener">Regulations<span class="bi bi-box-arrow-up-right" aria-hidden="true"></span></a></h3>
+        <h3><a href="/LawsOfDE/Charters" target="_blank" rel="noopener">City/Town Charters<span class="bi bi-box-arrow-up-right" aria-hidden="true"></span></a></h3>
 
                                         </div>
                                         <div class="col-12 col-sm-6">
@@ -239,7 +238,7 @@ Sys.Application._enableHistoryInScriptManager();
         <h3 class="nav-sub-header">The Delaware Code</h3>
         <ul class="list-unstyled list-section">
             <li>
-                <a href="/LawsOfDE/LawsofDelaware" target="_blank">View Delaware Code<span class="bi bi-box-arrow-up-right" aria-hidden="true"></span></a>
+                <a href="/LawsOfDE/LawsofDelaware" target="_blank" rel="noopener">View Delaware Code<span class="bi bi-box-arrow-up-right" aria-hidden="true"></span></a>
             </li>
         </ul>
 
@@ -265,10 +264,10 @@ Sys.Application._enableHistoryInScriptManager();
                 <a href="/SessionLaws">View Laws of Delaware</a>
             </li>
                 <li>
-                    <h3><a href="/LawsOfDE/AdministrativeCode" target="_blank">Administrative Code<span class="bi bi-box-arrow-up-right" aria-hidden="true"></span></a></h3>
+                    <h3><a href="/LawsOfDE/AdministrativeCode" target="_blank" rel="noopener">Administrative Code<span class="bi bi-box-arrow-up-right" aria-hidden="true"></span></a></h3>
                 </li>
                 <li>
-                    <h3><a href="/LawsOfDE/LandlordTenantCode" target="_blank">Landlord Tenant Code<span class="bi bi-box-arrow-up-right" aria-hidden="true"></span></a></h3>
+                    <h3><a href="/LawsOfDE/LandlordTenantCode" target="_blank" rel="noopener">Landlord Tenant Code<span class="bi bi-box-arrow-up-right" aria-hidden="true"></span></a></h3>
                 </li>
         </ul>
 
@@ -507,7 +506,7 @@ Sys.Application._enableHistoryInScriptManager();
                         <h3><a href="/Chambers/House/RollCall">Voting Record (Roll Calls)</a></h3>
                 </li>
                 <li>
-                    <h3><a href="/Chambers/House/HouseBoardsandCommissionsApplication" target="_blank">Boards and Commissions Application<span class="bi bi-box-arrow-up-right" aria-hidden="true"></span></a></h3>
+                    <h3><a href="/Chambers/House/HouseBoardsandCommissionsApplication" target="_blank" rel="noopener">Boards and Commissions Application<span class="bi bi-box-arrow-up-right" aria-hidden="true"></span></a></h3>
                 </li>
         </ul>
 
@@ -602,6 +601,9 @@ Sys.Application._enableHistoryInScriptManager();
                         <h3><a href="/Resources/PreparingToTestify">Public Participation in the Legislative Process</a></h3>
                 </li>
                 <li>
+                        <h3><a href="/ReportsDueToLegislature">Reports Due to Legislature</a></h3>
+                </li>
+                <li>
                         <h3><a href="/Media-Credentialing-Policy">Legislative Hall Media Credentialing Policy</a></h3>
                 </li>
                 <li>
@@ -694,9 +696,9 @@ Sys.Application._enableHistoryInScriptManager();
                                             
 
             <h3><a href="/WatchAndListen/all-meeting-recording-archives">All Meeting Recording Archives</a></h3>
-        <h3><a href="/WatchAndListen/SenateChamber-YouTube" target="_blank">Senate Chamber - YouTube<span class="bi bi-box-arrow-up-right" aria-hidden="true"></span></a></h3>
-        <h3><a href="/WatchAndListen/HouseChamber-YouTube" target="_blank">House Chamber - YouTube<span class="bi bi-box-arrow-up-right" aria-hidden="true"></span></a></h3>
-        <h3><a href="/WatchAndListen/JointFinanceMeetingRoom-YouTube" target="_blank">Joint Finance Hearing Room - YouTube<span class="bi bi-box-arrow-up-right" aria-hidden="true"></span></a></h3>
+        <h3><a href="/WatchAndListen/SenateChamber-YouTube" target="_blank" rel="noopener">Senate Chamber - YouTube<span class="bi bi-box-arrow-up-right" aria-hidden="true"></span></a></h3>
+        <h3><a href="/WatchAndListen/HouseChamber-YouTube" target="_blank" rel="noopener">House Chamber - YouTube<span class="bi bi-box-arrow-up-right" aria-hidden="true"></span></a></h3>
+        <h3><a href="/WatchAndListen/JointFinanceMeetingRoom-YouTube" target="_blank" rel="noopener">Joint Finance Hearing Room - YouTube<span class="bi bi-box-arrow-up-right" aria-hidden="true"></span></a></h3>
 
                                         </div>
                                     </div>
@@ -710,7 +712,7 @@ Sys.Application._enableHistoryInScriptManager();
     </nav>
 </noindex>
 
-<script type="text/javascript">
+<script nonce="z7sne1mLzSzALJLXVQG1/A==" type="text/javascript">
     $(document).ready(function () {
         $("#btnSearchDelCode").click(function (e) {
             e.preventDefault();
@@ -943,12 +945,12 @@ Sys.Application._enableHistoryInScriptManager();
         </div>
     
 
-<script type="text/javascript">
+<script nonce="z7sne1mLzSzALJLXVQG1/A==" type="text/javascript">
 //<![CDATA[
-window.__TsmHiddenField = $get('ctl13_TSM');//]]>
+window.__TsmHiddenField = $get('ctl14_TSM');//]]>
 </script>
 </form>
-    <script type="text/javascript">
+    <script nonce="z7sne1mLzSzALJLXVQG1/A==" type="text/javascript">
         $("document").ready(function () {
             $('.megamenu').accessibleMegaMenu();
             $(".skip").click(function (event) {
