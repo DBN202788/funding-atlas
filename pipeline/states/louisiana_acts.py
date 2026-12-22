@@ -14,6 +14,7 @@ import re
 import site
 import sys
 from difflib import SequenceMatcher
+from functools import lru_cache
 
 sys.path.append(site.getusersitepackages())
 import pymupdf  # noqa: E402
@@ -176,6 +177,8 @@ def apply_vetoes(entries, vetoed_lines, ranges):
     return [r for r in ranges if r not in placed]
 
 
+# Every request is compared with every act entry, so the cleaned-up text is kept instead of redone.
+@lru_cache(maxsize=None)
 def normalize(text):
     text = re.sub(r"[^a-z0-9& ]", " ", (text or "").lower().replace("'", ""))
     return re.sub(r"\s+", " ", text).strip()
@@ -187,17 +190,23 @@ def significant(name):
 
 def name_variants(request):
     """The legal and listed names, split at "dba" so either name can match."""
+    return _variants(request.get("name"), request.get("listed_name"))
+
+
+@lru_cache(maxsize=None)
+def _variants(*given):
     names = set()
-    for raw in (request.get("name"), request.get("listed_name")):
+    for raw in given:
         for part in re.split(r"\bd/?b/?a\b|\bdoing business as\b", raw or "", flags=re.I):
             part = re.sub(r"[,.]?\s*\b(inc|llc|l\.l\.c|incorporated|corp|corporation)\b\.?\s*$", "", part.strip(), flags=re.I)
             part = re.sub(r"\(.*?\)", "", part).strip(" ,.")
             part = re.sub(r"^the\s+", "", part, flags=re.I)
             if part:
                 names.add(normalize(part))
-    return names
+    return frozenset(names)
 
 
+@lru_cache(maxsize=None)
 def recipient_of(entry_text):
     """Pull the recipient phrase out of "Payable ... to X for Y"."""
     text = re.sub(r"^Payable out of .*?(Fund|Revenues|Dedications)\b.*?(?=\bto\b|\bthe\b)", "", entry_text)
@@ -220,8 +229,11 @@ def classify(request, entry):
         meaningful = [t for t in variant.split() if t not in STOP_TOKENS]
         if len(meaningful) >= 3 and set(meaningful) <= set(haystack.split()):
             return "possible"
-        if recipient and len(meaningful) >= 2 and SequenceMatcher(None, variant, recipient).ratio() >= 0.88:
-            return "possible"
+        if recipient and len(meaningful) >= 2:
+            pair = SequenceMatcher(None, variant, recipient)
+            # The quick ratios are never below the real one, so they rule out most pairs cheaply.
+            if pair.real_quick_ratio() >= 0.88 and pair.quick_ratio() >= 0.88 and pair.ratio() >= 0.88:
+                return "possible"
     return None
 
 

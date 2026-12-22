@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
-import { createDataStore, DataUnavailable } from "../lib/data.js";
+import { createDataStore, DataUnavailable, requestedOnce } from "../lib/data.js";
 import { RULES } from "../lib/prompt.js";
 import { inputProblem, OUTCOMES, runTool, TOOLS } from "../lib/tools.js";
 import { fakeStore, PROJECT_ROOT, SERVER_ROOT } from "./helpers.js";
@@ -41,7 +41,7 @@ describe("advisor tools", () => {
   it("checks tool input", () => {
     assert.equal(inputProblem("get_requirements", { state: "FL" }), null);
     assert.match(inputProblem("get_requirements", {}), /required/);
-    assert.match(inputProblem("get_requirements", { state: "TX" }), /one of/);
+    assert.match(inputProblem("get_requirements", { state: "CA" }), /one of/);
     assert.match(inputProblem("search_funding", { query: 5 }), /text/);
     assert.match(inputProblem("search_funding", { sql: "x" }), /Unknown field/);
     assert.match(inputProblem("delete_all", {}), /Unknown tool/);
@@ -67,6 +67,35 @@ describe("advisor tools", () => {
     const florida = await call("search_funding", { query: "youth", state: "FL" }, store);
     assert.ok(florida.records.every(r => r.state === "FL"));
     assert.equal(florida.by_state.DE.matches, 0);
+  });
+
+  it("counts a request once when it was filed twice", async () => {
+    const at = (id, requested, countedIn = null) => ({ id, requested, countedIn });
+    const main = at("A", 100), twin = at("B", 100, { id: "A", kind: "repeat" }), third = at("C", 100, { id: "A", kind: "repeat" });
+    assert.deepEqual(requestedOnce([main, twin, third, at("D", 5), at("E", null)]), { total: 105, repeats: 2 });
+    assert.deepEqual(requestedOnce([twin, third]), { total: 100, repeats: 1 }, "still counted when the main filing isn't in the list");
+    const piece = at("P", 24, { id: "W", kind: "part" }), other = at("Q", 10, { id: "W", kind: "part" });
+    assert.deepEqual(requestedOnce([at("W", 43), piece]), { total: 43, repeats: 1 });
+    assert.deepEqual(requestedOnce([piece, other]), { total: 34, repeats: 0 });
+    // Louisiana: Audubon asked for $42.8M once, not $66.6M.
+    const audubon = await call("search_funding", { query: "audubon nature", state: "LA", fiscal_year: "2026 Regular Session" }, realStore());
+    assert.equal(audubon.records.find(r => r.id === "LA-26RS-3383").same_request_as, "LA-26RS-3299");
+    const page = fs.readFileSync(path.join(WEB, "assets", "atlas.js"), "utf8"), library = fs.readFileSync(path.join(SERVER_ROOT, "lib", "data.js"), "utf8");
+    const body = text => text.replace(/\r/g, "").match(/function requestedOnce\(rows\) \{[\s\S]*?\n\}/)[0];
+    assert.equal(body(page), body(library), "the website and the advisor must count the same way");
+  });
+
+  it("keeps request sponsors and bill sponsors apart", async () => {
+    const store = realStore();
+    for (const state of ["MS", "TX", "GA", "AL", "DE", "LA"]) {
+      const { records } = await call("search_funding", { query: "", state }, store);
+      assert.ok(records.length > 0, state);
+      assert.ok(records.every(r => r.sponsor === "Sponsor not listed in source."), state);
+      assert.ok(records.some(r => r.bill_sponsor), state);
+    }
+    const florida = await call("search_funding", { query: "mentor", state: "FL" }, store);
+    assert.ok(florida.records.some(r => r.sponsor !== "Sponsor not listed in source."));
+    assert.ok(florida.records.every(r => !("bill_sponsor" in r)));
   });
 
   it("summarizes by program area", async () => {
@@ -134,8 +163,9 @@ describe("advisor tools", () => {
     const form = await call("get_application", { id: record.id }, store);
     assert.equal(form.is_error, undefined);
     assert.ok(form.summary);
+    // Six more Community Power South requests were shown as vetoed until lines were credited by project.
     const vetoed = await call("search_funding", { state: "LA", outcome: "Vetoed by Governor" }, store);
-    assert.equal(vetoed.total_matches, 26);
+    assert.equal(vetoed.total_matches, 20);
     const fl = await call("summarize_funding", { state: "FL", fiscal_year: "FY2026-27" }, store);
     assert.equal(fl.reduce((sum, area) => sum + area.records, 0), 2808);
     assert.equal(fl.reduce((sum, area) => sum + area.vetoed, 0), 478);

@@ -4,7 +4,7 @@
    and appear once data/site-config.json has settings. */
 const IN_CLAUDE = Boolean(window.claude);
 const PAGE = document.body.dataset.page || "home";
-const STATE_NAMES = { FL: "Florida", DE: "Delaware", LA: "Louisiana", MD: "Maryland", UT: "Utah" };
+const STATE_NAMES = { FL: "Florida", DE: "Delaware", LA: "Louisiana", MD: "Maryland", UT: "Utah", MS: "Mississippi", TX: "Texas", GA: "Georgia", AL: "Alabama" };
 const FUNDED = new Set(["Funded", "Appropriated", "Appropriated (name match)", "Funded (veto check uncertain)", "In enrolled budget (veto check pending)"]);
 const STATUS_STYLE = {
   "Funded": ["funded", "check", "Funded"],
@@ -19,7 +19,12 @@ const STATUS_STYLE = {
   "Requested (budget not yet checked)": ["none", "query", "Outcome not checked"],
   "No funding listed": ["none", "dash", "No funding listed"],
   "Withdrawn": ["none", "dash", "Withdrawn"],
+  "Proposed, not in final budget": ["none", "dash", "Not in final budget"],
+  "In budget, Governor said to disregard": ["pending", "alert", "In budget, told to disregard"],
 };
+const NO_SPONSOR = "Sponsor not listed in source.";
+// These states' records come straight from an act or budget document, so there is no request form to open.
+const FROM_ACT = new Set(["DE", "MS", "TX", "GA", "AL"]);
 const QUICK = [["Youth mentoring", "mentor"], ["After-school", "after school"], ["Mental health", "mental health"], ["Workforce training", "workforce"], ["Food and hunger", "food"], ["Housing", "housing"], ["Senior services", "senior"], ["Veterans", "veteran"], ["Arts and culture", "arts"]];
 const OLD_VIEWS = { explore: "records.html", compare: "applications.html", patterns: "patterns.html", ready: "guides.html", builder: "builder.html", sources: "sources.html", account: "app.html#account", advisor: "app.html#advisor" };
 
@@ -37,6 +42,7 @@ const ICON_PATHS = {
   file: '<path d="M14.5 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7.5Z"/><path d="M14 2.5v5.5h5.5M8.5 13h7M8.5 17h5"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  down: '<path d="M12 5v14M6 13l6 6 6-6"/>',
   out: '<path d="M14 4h6v6M10 14 20 4M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
 };
 const icon = (name, label = "") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${label ? ` role="img" aria-label="${esc(label)}"` : ' aria-hidden="true"'}>${ICON_PATHS[name] || ""}</svg>`;
@@ -70,16 +76,47 @@ const safeUrl = u => { try { const x = new URL(String(u || ""), location.href); 
 
 function decode(payload) {
   const d = payload.dict;
-  return payload.rows.map(r => {
+  const list = payload.rows.map(r => {
     const rec = {
       state: d.state[r[0]], program: d.program[r[1]], year: d.year[r[2]], name: r[3], group: r[4] < 0 ? "" : d.group[r[4]], category: d.category[r[5]], type: d.type[r[6]],
       sponsor: r[7] < 0 ? "" : d.sponsor[r[7]], requested: r[8], appropriated: r[9], vetoed: r[10], status: d.status[r[11]], form: r[12], evidence: r[13],
       url: d.prefix[r[14]] + r[15], budgetUrl: r[16] < 0 ? "" : d.budget[r[16]], vetoUrl: r[17] < 0 ? "" : d.veto[r[17]], id: r[18], organization: r[19] || "",
+      bills: (r[21] || []).map(i => payload.bills[i]),
+      countedIn: r[22] ? { id: r[22][0], kind: r[22][1], budgeted: r[22][2] } : null, unsure: !!r[23], holds: [],
     };
     rec.hay = (rec.name + " " + rec.organization + " " + rec.group + " " + rec.sponsor + " " + rec.category + " " + rec.form + " " + (r[20] || "")).toLowerCase();
     return rec;
   });
+  const main = new Map(list.map(r => [r.id, r]));
+  for (const r of list) if (r.countedIn) main.get(r.countedIn.id)?.holds.push(r);
+  return list;
 }
+
+/** Adds up requested amounts, counting a request once when it was filed more than once. Returns the total and how many filings were left out of it. */
+function requestedOnce(rows) {
+  const ids = new Set(rows.map(r => r.id)), amounts = new Map();
+  let repeats = 0;
+  for (const r of rows) {
+    if (r.requested == null) continue;
+    const key = !r.countedIn || (r.countedIn.kind === "part" && !ids.has(r.countedIn.id)) ? r.id : r.countedIn.id;
+    if (amounts.has(key) || (r.countedIn && ids.has(r.countedIn.id))) { repeats += 1; continue; }
+    amounts.set(key, r.requested);
+  }
+  return { total: [...amounts.values()].reduce((s, n) => s + n, 0), repeats };
+}
+const recordLink = r => `<button class="textlink" type="button" data-id="${esc(r.id)}">request ${esc(r.form || r.id)}</button>`;
+/** Says how a record relates to another filing of the same request, or "" if it stands alone. */
+function relatedText(r) {
+  const other = r.countedIn && byId.get(r.countedIn.id);
+  if (other) return r.countedIn.kind === "part" ? `This request is also inside a larger one, ${recordLink(other)}. Its amount is counted there.` : `Likely repeat of ${recordLink(other)}: same name, year and amount. Totals count it once.`;
+  const parts = r.holds.filter(x => x.countedIn.kind === "part"), same = r.holds.filter(x => x.countedIn.kind === "repeat");
+  return [same.length ? `Also filed as ${same.map(recordLink).join(" and ")}. Totals count it once.` : "", parts.length ? `Includes the project in ${parts.map(recordLink).join(" and ")}.` : ""].filter(Boolean).join(" ");
+}
+
+/** A bill sponsor carried the whole budget bill, not this item, so the two are never shown under one label. */
+const billText = r => r.bills.map(([bill, who]) => `${bill}: ${who}`).join("; ");
+const requestSponsor = r => r.sponsor ? `Sponsor: <a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(r.sponsor)}<span class="sr-only">, named in the source for ${esc(r.name)}</span></a>` : NO_SPONSOR;
+const billSponsors = r => r.bills.map(([bill, who, url]) => `<a href="${esc(safeUrl(url))}" target="_blank" rel="noopener">${esc(bill)}: ${esc(who)}</a>`).join("; ");
 
 function matchRows(f = filters) {
   const terms = (f.q || "").toLowerCase().split(/\s+/).filter(Boolean);
@@ -137,21 +174,25 @@ async function openRecord(id) {
     <div class="dlg-head"><div class="stack tight"><h2 id="dlgTitle"${isVetoed(r) ? ' class="struck"' : ""}>${esc(r.name)}</h2><div class="row">${pill(r.status)}<span class="mono muted" translate="no">${esc(r.id)}</span></div></div><button class="btn quiet" id="dlgClose" type="button">Close</button></div>
     <dl class="kv">
       <dt>State</dt><dd>${esc(STATE_NAMES[r.state] || r.state)}, ${esc(r.year)}</dd><dt>Program</dt><dd>${esc(r.program)}</dd>
-      ${r.form ? `<dt>Form number</dt><dd class="mono" translate="no">${esc(r.form)}</dd>` : ""}${r.sponsor ? `<dt>Sponsor</dt><dd>${esc(r.sponsor)}</dd>` : ""}
+      ${r.form ? `<dt>Form number</dt><dd class="mono" translate="no">${esc(r.form)}</dd>` : ""}
+      <dt>Request sponsor</dt><dd>${r.sponsor ? `<a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(r.sponsor)}<span class="sr-only">, named in the source</span></a>` : NO_SPONSOR}</dd>
+      ${r.bills.length ? `<dt>Bill sponsor</dt><dd>${billSponsors(r)}<br><span class="muted small">Sponsored the whole bill. That doesn't mean they asked for this item.</span></dd>` : ""}
       ${r.group ? `<dt>Committee or section</dt><dd>${esc(r.group)}</dd>` : ""}
-      <dt>Requested</dt><dd class="num">${money(r.requested)}</dd><dt>Budgeted</dt><dd class="num">${FUNDED.has(r.status) && r.appropriated == null ? "Named in a budget. No separate amount applies to this record; see the evidence" : money(r.appropriated)}</dd>
+      ${relatedText(r) ? `<dt>Other filings</dt><dd>${relatedText(r)}</dd>` : ""}
+      <dt>Requested</dt><dd class="num">${money(r.requested)}</dd><dt>Budgeted</dt><dd class="num">${r.countedIn?.budgeted ? `${money(r.countedIn.budgeted)}, counted on request ${esc(byId.get(r.countedIn.id)?.form || r.countedIn.id)}` : FUNDED.has(r.status) && r.appropriated == null ? "Named in a budget. No separate amount applies to this record; see the evidence" : money(r.appropriated)}</dd>
       ${r.vetoed != null ? `<dt>Vetoed amount</dt><dd class="num"><s class="struck">${money(r.vetoed)}</s></dd>` : ""}${pctOf}
       <dt>Program area</dt><dd>${esc(r.category)} <span class="muted small">(auto-tagged)</span></dd><dt>Recipient type</dt><dd>${esc(r.type)}</dd>
       <dt>Evidence</dt><dd>${esc(r.evidence)}</dd>
     </dl>
     ${isVetoed(r) ? `<section class="notice veto"><b>Why was this vetoed?</b><p>${esc(vetoNoteFor(r)?.says || UNREVIEWED_LETTER)} ${esc(vetoNotes.how_to_ask || "")}${r.vetoUrl ? ` <a href="${esc(safeUrl(r.vetoUrl))}" target="_blank" rel="noopener">Read the veto letter</a>.` : ""}</p></section>` : ""}
     <div id="formDetail" class="stack"></div>
-    <div class="row"><a class="btn" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${r.state === "DE" ? "Open the act" : "Open the request form"}${icon("out")}</a>
-    ${r.budgetUrl ? `<a class="btn quiet" href="${esc(safeUrl(r.budgetUrl))}" target="_blank" rel="noopener">Open the budget</a>` : ""}${r.vetoUrl ? `<a class="btn quiet" href="${esc(safeUrl(r.vetoUrl))}" target="_blank" rel="noopener">Open the veto message</a>` : ""}</div>
+    <div class="row"><a class="btn" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${r.state === "AL" ? "Open the budget sheet" : r.state === "GA" ? "Open the committee report" : FROM_ACT.has(r.state) ? "Open the act" : "Open the request form"}${icon("out")}</a>
+    ${r.budgetUrl && r.budgetUrl.split("#")[0] !== r.url.split("#")[0] ? `<a class="btn quiet" href="${esc(safeUrl(r.budgetUrl))}" target="_blank" rel="noopener">Open the budget</a>` : ""}${r.vetoUrl ? `<a class="btn quiet" href="${esc(safeUrl(r.vetoUrl))}" target="_blank" rel="noopener">${isVetoed(r) ? "Open the veto message" : "Open the Governor's statement"}</a>` : ""}</div>
     <p class="small muted">Study this for structure and scope, and write your own proposal. An appropriation doesn't prove a program succeeded, and it doesn't confirm that payment was made.</p>`;
   $("#dlgClose").onclick = () => $("#dlg").close();
+  $("#dlgBody").onclick = e => { const t = e.target.closest("[data-id]"); if (t) openRecord(t.dataset.id); };
   if ($("#palette").open) $("#palette").close();
-  $("#dlg").showModal();
+  if ($("#dlg").open) { $("#dlg").scrollTop = 0; $("#dlgClose").focus(); } else $("#dlg").showModal();
   if (hasForm) loadForms(formFile).then(forms => { const f = forms[r.form], box = $("#formDetail"); if (f && box && byId.get(id) === r && $("#dlg").open) box.innerHTML = isLouisiana ? louisianaDetail(f, r) : formDetail(f); });
 }
 function louisianaDetail(f, r) {
@@ -160,7 +201,7 @@ function louisianaDetail(f, r) {
   const section = (title, text) => text ? `<div class="stack tight"><h3>${esc(title)}</h3><p class="serif">${esc(text)}</p></div>` : "";
   const lines = f.budget_lines || [];
   return `${lines.length ? `<h3>Where the acts name this organization</h3>
-    <div class="stack tight small">${lines.map(l => `<div><b>${esc(l.act)}</b>, p. ${esc(l.page)}, lines ${esc(l.lines)}: ${l.vetoed ? `<s class="struck">${money(l.amount)}</s> ${pill("Vetoed by Governor")}` : money(l.amount)}${l.shared ? ` <span class="mark pending">${icon("half")}Shared line</span>` : ""}<br><span class="muted">“${esc(l.wording)}”</span> <a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">Open act</a></div>`).join("")}</div>
+    <div class="stack tight small">${lines.map(l => `<div><b>${esc(l.act)}</b>, p. ${esc(l.page)}, lines ${esc(l.lines)}: ${l.vetoed ? `<s class="struck">${money(l.amount)}</s> ${pill("Vetoed by Governor")}` : money(l.amount)}${l.shared ? ` <span class="mark pending">${icon("half")}Shared line</span>` : ""}${l.why === "unsure" ? ` <span class="muted">The act doesn't say which of this organization's requests it's for.</span>` : l.for && l.for !== r.form && !(r.countedIn && r.countedIn.id.endsWith("-" + l.for)) ? ` <span class="muted">Fits request ${esc(l.for)} better.</span>` : ""}<br><span class="muted">“${esc(l.wording)}”</span> <a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">Open act</a></div>`).join("")}</div>
     <p class="small muted">These lines are matched by organization name. They may not be for the project in this request, and the total can differ from the amount asked for. Capital outlay lines can include bond money that may not be available right away.</p>` : ""}
     <h3>What the application says</h3><dl class="kv">${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
     ${section("Summary", f.summary)}${section("Public purpose", f.purpose)}${section("Goals and objectives", f.goals)}
@@ -184,7 +225,7 @@ function lineItem(r, i) {
   return `<li class="inserted${vetoed ? " vetoed" : ""}" style="--i:${i}">
     <button class="line-title" type="button" data-id="${esc(r.id)}">${esc(r.name)}</button>
     <span class="line-amt">${vetoed ? '<span class="sr-only">Vetoed amount </span>' : ""}${money(amount)}</span>
-    <span class="line-meta"><span>${esc(STATE_NAMES[r.state] || r.state)} · ${esc(r.year)}</span>${asked ? "<span>Amount asked</span>" : ""}${r.sponsor ? `<span>Sponsor: ${esc(r.sponsor)}</span>` : ""}<span class="cite-ref" translate="no">${esc(r.id)}</span></span>
+    <span class="line-meta"><span>${esc(STATE_NAMES[r.state] || r.state)} · ${esc(r.year)}</span>${asked ? "<span>Amount asked</span>" : ""}<span>${r.sponsor ? "Sponsor: " + esc(r.sponsor) : NO_SPONSOR}</span><span class="cite-ref" translate="no">${esc(r.id)}</span></span>
     <span class="line-out">${pill(r.status)}</span></li>`;
 }
 function initHome() {
@@ -234,65 +275,106 @@ function writeFilters() {
 }
 function viewExplore() {
   const states = uniq(records.map(r => r.state)).sort(), cats = uniq(records.map(r => r.category)).sort(), stats = Object.keys(STATUS_STYLE).filter(s => records.some(r => r.status === s)), types = uniq(records.map(r => r.type)).sort();
-  const years = uniq(records.filter(r => !filters.state || r.state === filters.state).map(r => r.year)).sort(yearSort);
   const opt = (v, l, cur) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(l)}</option>`;
+  const yearOptions = () => opt("", "All years", filters.year) + uniq(records.filter(r => !filters.state || r.state === filters.state).map(r => r.year)).sort(yearSort).map(y => opt(y, y, filters.year)).join("");
   view().innerHTML = `
     <div class="stack" style="gap:1.25rem">
       ${newIds.size ? `<div class="notice"><p><b>${newIds.size.toLocaleString()} records were added in the latest update.</b> <button class="btn plain" type="button" id="newBtn" aria-pressed="${filters.newOnly}">${filters.newOnly ? "Show all records" : "Show only new records"}</button></p></div>` : ""}
       <form class="toolbar" role="search" id="toolbar">
         <label class="field q">Search<input type="search" id="fQ" value="${esc(filters.q)}" placeholder="Organization, project, form number, sponsor or topic…" autocomplete="off" spellcheck="false" enterkeyhint="search"></label>
         <label class="field">State<select id="fState">${opt("", "All states", filters.state)}${states.map(s => opt(s, STATE_NAMES[s] || s, filters.state)).join("")}</select></label>
-        <label class="field">Fiscal year<select id="fYear">${opt("", "All years", filters.year)}${years.map(y => opt(y, y, filters.year)).join("")}</select></label>
+        <label class="field">Fiscal year<select id="fYear">${yearOptions()}</select></label>
         <label class="field">Program area<select id="fCat">${opt("", "All areas", filters.category)}${cats.map(c => opt(c, c, filters.category)).join("")}</select></label>
         <label class="field">Outcome<select id="fStatus">${opt("", "All outcomes", filters.status)}${stats.map(s => opt(s, STATUS_STYLE[s][2], filters.status)).join("")}</select></label>
         <label class="field">Recipient type<select id="fType">${opt("", "All types", filters.type)}${types.map(t => opt(t, t.replace(/ \((auto-tagged|from form)\)/, ""), filters.type)).join("")}</select></label>
       </form>
       <div class="row" style="gap:0.5rem"><span class="small muted" style="margin-right:0.25rem">Common searches</span><div class="chips" id="quick">${QUICK.map(([l, q]) => `<button class="chip" type="button" data-q="${esc(q)}" aria-pressed="${filters.q === q}">${esc(l)}</button>`).join("")}</div></div>
-      <div class="figures" id="stats"></div>
+      <div class="active-filters" id="active" role="group" aria-label="Active filters"></div>
+      <div class="stack tight"><div class="figures" id="stats"></div><p class="small muted" id="repeatNote" hidden></p></div>
       <div>
-        <div class="results-head"><p class="small muted" id="resultNote" role="status"></p><div class="row"><label class="field" style="flex-direction:row;display:flex;align-items:center;gap:0.5rem">Sort<select id="fSort" style="width:auto">${[["best", "Best match"], ["newest", "Newest first"], ["awarded", "Largest budgeted"], ["requested", "Largest request"], ["name", "Name"]].map(([v, l]) => opt(v, l, filters.sort)).join("")}</select></label><button class="btn quiet" type="button" id="csvBtn">Download these results (CSV)</button></div></div>
+        <div class="results-head"><p class="small muted" id="resultNote" role="status"></p><div class="row"><label class="field" style="flex-direction:row;display:flex;align-items:center;gap:0.5rem">Sort by<select id="fSort" style="width:auto">${Object.entries(SORTS).map(([v, s]) => opt(v, s.label, filters.sort)).join("")}</select></label><button class="btn quiet" type="button" id="csvBtn">Download these results (CSV)</button></div></div>
         <div class="table-wrap" id="results" tabindex="0" role="region" aria-label="Matching records"></div>
         <div class="row" style="margin-top:1rem"><button class="btn quiet" type="button" id="moreBtn" hidden>Show 50 more</button></div>
-        <p class="small muted" style="margin-top:1rem">Program area and recipient type are automatic keyword tags, so check the source document before relying on them. Open a record to see the evidence.</p>
+        <p class="small muted" style="margin-top:1rem">Program area and recipient type are automatic keyword tags, so check the source document before relying on them. Open a record to see the evidence. Each record has one program area, so its amount is counted once. A request filed twice shows as two records, and totals count it once. The same record can turn up in more than one search, such as mentoring and after-school, so don't add totals from separate searches together.</p>
       </div>
     </div>`;
   let timer = null;
   $("#toolbar").addEventListener("submit", e => e.preventDefault());
   $("#fQ").oninput = e => { clearTimeout(timer); timer = setTimeout(() => { filters.q = e.target.value; shownLimit = 50; pressQuick(); drawResults(); }, 140); };
   $("#quick").onclick = e => { const b = e.target.closest("[data-q]"); if (!b) return; filters.q = filters.q === b.dataset.q ? "" : b.dataset.q; $("#fQ").value = filters.q; shownLimit = 50; pressQuick(); drawResults(); };
-  const bind = (id, key, redraw) => { $(id).onchange = e => { filters[key] = e.target.value; shownLimit = 50; if (redraw) { if (key === "state") filters.year = ""; viewExplore(); } else drawResults(); }; };
-  bind("#fState", "state", true); bind("#fYear", "year"); bind("#fCat", "category"); bind("#fStatus", "status"); bind("#fType", "type"); bind("#fSort", "sort");
-  const newBtn = $("#newBtn"); if (newBtn) newBtn.onclick = () => { filters.newOnly = !filters.newOnly; shownLimit = 50; viewExplore(); };
+  // Controls stay in place and only their values change, so keyboard focus isn't lost.
+  const sync = () => {
+    $("#fQ").value = filters.q; $("#fYear").innerHTML = yearOptions();
+    for (const [id, key] of [["#fState", "state"], ["#fCat", "category"], ["#fStatus", "status"], ["#fType", "type"], ["#fSort", "sort"]]) $(id).value = filters[key];
+    if (newBtn) { newBtn.setAttribute("aria-pressed", filters.newOnly); newBtn.textContent = filters.newOnly ? "Show all records" : "Show only new records"; }
+    shownLimit = 50; pressQuick(); drawResults();
+  };
+  const bind = (id, key) => { $(id).onchange = e => { filters[key] = e.target.value; if (key === "state") filters.year = ""; sync(); }; };
+  bind("#fState", "state"); bind("#fYear", "year"); bind("#fCat", "category"); bind("#fStatus", "status"); bind("#fType", "type"); bind("#fSort", "sort");
+  const newBtn = $("#newBtn"); if (newBtn) newBtn.onclick = () => { filters.newOnly = !filters.newOnly; sync(); };
+  const clearFilters = () => { Object.assign(filters, { q: "", state: "", year: "", category: "", status: "", type: "", newOnly: false }); sync(); $("#fQ").focus(); };
+  $("#active").onclick = e => {
+    if (e.target.closest("#clearFilters")) return clearFilters();
+    const chip = e.target.closest("[data-clear]"); if (!chip) return;
+    const at = [...$("#active").querySelectorAll("[data-clear]")].indexOf(chip);
+    filters[chip.dataset.clear] = chip.dataset.clear === "newOnly" ? false : "";
+    sync();
+    // The chip is gone, so focus moves to its neighbor, or to the search box when none are left.
+    const left = $("#active").querySelectorAll("[data-clear]");
+    (left[Math.min(at, left.length - 1)] || $("#fQ")).focus();
+  };
   $("#moreBtn").onclick = () => { const before = shownLimit; shownLimit += 50; drawResults(); const next = $("#results").querySelectorAll(".recname")[before]; if (next && $("#moreBtn").hidden) next.focus(); };
   $("#csvBtn").hidden = IN_CLAUDE && !downloads;
   $("#csvBtn").onclick = saveCsv;
   drawResults();
 }
+const SORTS = {
+  best: { label: "Best match", says: () => filters.q.trim() ? "closest name matches first, then newest" : "newest first, because there's no search to match", column: () => filters.q.trim() ? "" : "year" },
+  newest: { label: "Newest first", says: () => "newest first", column: () => "year" },
+  awarded: { label: "Largest budgeted", says: () => "largest budgeted amount first", column: () => "budgeted" },
+  requested: { label: "Largest request", says: () => "largest requested amount first", column: () => "requested" },
+  name: { label: "Name", says: () => "name, A to Z", column: () => "name" },
+};
+/** The filters in use, as [key, what it is, its value in words]. */
+function activeFilters() {
+  return [["q", "Search", filters.q.trim() && `“${filters.q.trim()}”`], ["state", "State", STATE_NAMES[filters.state] || filters.state], ["year", "Year", filters.year], ["category", "Program area", filters.category],
+    ["status", "Outcome", STATUS_STYLE[filters.status]?.[2] || filters.status], ["type", "Recipient", filters.type.replace(/ \((auto-tagged|from form)\)/, "")], ["newOnly", "Added", filters.newOnly && "in the latest update"]].filter(f => f[2]);
+}
+function drawActive() {
+  const active = activeFilters();
+  $("#active").innerHTML = active.length ? `<span class="small active-label">Showing only</span><ul role="list">${active.map(([key, what, value]) => `<li><button class="chip on" type="button" data-clear="${key}"><span class="sr-only">Remove filter: </span>${esc(what)}: ${esc(value)}${icon("x")}</button></li>`).join("")}</ul><button class="btn plain" type="button" id="clearFilters">Clear all</button>` : `<span class="small muted">No filters are on, so every record is included.</span>`;
+  for (const [id, key] of [["#fState", "state"], ["#fYear", "year"], ["#fCat", "category"], ["#fStatus", "status"], ["#fType", "type"]]) $(id).classList.toggle("in-use", !!filters[key]);
+}
 function pressQuick() { document.querySelectorAll("#quick .chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.q === filters.q)); }
 function budgetCell(r) {
   if (r.status === "Vetoed by Governor") return `<s class="struck">${money(r.vetoed)}</s><div class="small muted">vetoed</div>`;
+  if (r.countedIn?.budgeted) return `${money(r.countedIn.budgeted)}<div class="small muted">counted on request ${esc(byId.get(r.countedIn.id)?.form || r.countedIn.id)}</div>`;
   return FUNDED.has(r.status) && r.appropriated == null ? `<span class="muted">Not stated</span>` : money(r.appropriated);
 }
 function drawResults() {
   writeFilters();
   const rows = matchRows(); currentRows = rows;
-  const req = rows.reduce((s, r) => s + (r.requested || 0), 0), app = rows.reduce((s, r) => s + (r.appropriated || 0), 0), funded = rows.filter(r => FUNDED.has(r.status)).length, vetoed = rows.filter(r => r.status === "Vetoed by Governor").length;
+  drawActive();
+  const { total: req, repeats } = requestedOnce(rows), app = rows.reduce((s, r) => s + (r.appropriated || 0), 0), funded = rows.filter(r => FUNDED.has(r.status)).length, vetoed = rows.filter(r => r.status === "Vetoed by Governor").length;
   $("#stats").innerHTML = [[rows.length.toLocaleString(), "matching records"], [req ? short(req) : "—", "total requested"], [short(app), "named in budgets or acts"], [funded.toLocaleString(), "reached a budget or act"], [vetoed.toLocaleString(), "vetoed, in the years checked"]].map(([b, s]) => `<div class="figure"><b>${b}</b><span>${s}</span></div>`).join("");
   const shown = rows.slice(0, shownLimit);
-  $("#resultNote").textContent = rows.length ? `Showing ${shown.length.toLocaleString()} of ${rows.length.toLocaleString()} records` : "No records match";
-  $("#results").innerHTML = rows.length ? `<table class="res"><thead><tr><th scope="col">Project or recipient</th><th scope="col">State and year</th><th scope="col" class="num">Requested</th><th scope="col" class="num">Budgeted</th><th scope="col">Outcome</th></tr></thead><tbody>${shown.map(r => `
-    <tr><td><button class="recname${r.status === "Vetoed by Governor" ? " struck" : ""}" type="button" data-id="${esc(r.id)}">${esc(r.name)}</button><div class="recmeta">${esc(r.category)}${r.sponsor ? " · Sponsor: " + esc(r.sponsor) : ""}</div></td>
+  $("#repeatNote").hidden = !repeats;
+  $("#repeatNote").textContent = repeats ? `Total requested leaves out ${repeats.toLocaleString()} ${repeats === 1 ? "filing" : "filings"} that ${repeats === 1 ? "repeats" : "repeat"} another request in this list.` : "";
+  const sort = SORTS[filters.sort] || SORTS.best, column = sort.column();
+  $("#resultNote").textContent = rows.length ? `Showing ${shown.length.toLocaleString()} of ${rows.length.toLocaleString()} records, sorted by ${sort.says()}` : "No records match";
+  const head = (key, label, num) => `<th scope="col"${num ? ' class="num"' : ""}${column === key ? ` aria-sort="${key === "name" ? "ascending" : "descending"}"` : ""}>${label}${column === key ? icon("down") : ""}</th>`;
+  $("#results").innerHTML = rows.length ? `<table class="res"><thead><tr>${head("name", "Project or recipient")}${head("year", "State and year")}${head("requested", "Requested", true)}${head("budgeted", "Budgeted", true)}${head("outcome", "Outcome")}</tr></thead><tbody>${shown.map(r => `
+    <tr><td><button class="recname${r.status === "Vetoed by Governor" ? " struck" : ""}" type="button" data-id="${esc(r.id)}">${esc(r.name)}</button><div class="recmeta">${esc(r.category)}</div><div class="recmeta">${requestSponsor(r)}${r.bills.length ? ` Bill sponsor: ${billSponsors(r)}` : ""}</div>${relatedText(r) ? `<div class="recmeta">${relatedText(r)}</div>` : ""}</td>
     <td style="white-space:nowrap" data-label="State and year">${esc(STATE_NAMES[r.state] || r.state)}<div class="recmeta">${esc(r.year)}</div></td><td class="num" data-label="Requested">${money(r.requested)}</td>
     <td class="num" data-label="Budgeted">${budgetCell(r)}</td><td data-label="Outcome">${pill(r.status)}</td></tr>`).join("")}</tbody></table>`
     : `<div class="stack tight" style="padding:2rem 0"><p class="serif">No records match these filters.</p><p class="small muted">Try a shorter search, part of an organization's name, or clear a filter.</p><div><button class="btn quiet" type="button" id="clearAll">Clear search and filters</button></div></div>`;
   $("#moreBtn").hidden = shown.length >= rows.length;
-  $("#results").onclick = e => { const t = e.target.closest("[data-id]"); if (t) openRecord(t.dataset.id); };
-  const clear = $("#clearAll"); if (clear) clear.onclick = () => { Object.assign(filters, { q: "", state: "", year: "", category: "", status: "", type: "", newOnly: false }); viewExplore(); };
+  $("#results").onclick = e => { if (e.target.closest("#clearAll")) return $("#clearFilters").click(); const t = e.target.closest("[data-id]"); if (t) openRecord(t.dataset.id); };
 }
 function csvCell(v) { const s = String(v ?? ""); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
 async function saveCsv() {
-  const head = ["state", "fiscal_year", "name", "program_area", "recipient_type", "sponsor", "requested", "budgeted", "vetoed", "outcome", "evidence", "source"];
-  const lines = [head.join(",")].concat(currentRows.map(r => [r.state, r.year, r.name, r.category, r.type, r.sponsor, r.requested, r.appropriated, r.vetoed, r.status, r.evidence, r.url].map(csvCell).join(",")));
+  const head = ["state", "fiscal_year", "name", "program_area", "recipient_type", "sponsor", "bill_sponsor", "bill_source", "requested", "requested_counted_in", "budgeted", "vetoed", "outcome", "evidence", "source"];
+  const lines = [head.join(",")].concat(currentRows.map(r => [r.state, r.year, r.name, r.category, r.type, r.sponsor || NO_SPONSOR, billText(r), r.bills.map(b => b[2]).join(" "), r.requested, r.countedIn?.id, r.appropriated, r.vetoed, r.status, r.evidence, r.url].map(csvCell).join(",")));
   const data = lines.join("\n");
   if (!IN_CLAUDE) {
     const link = document.createElement("a");
@@ -346,7 +428,7 @@ function barRow(label, segs, value, tipPrefix) {
 }
 function statusSplit(rows) {
   const funded = rows.filter(r => FUNDED.has(r.status)), vetoed = rows.filter(r => r.status === "Vetoed by Governor");
-  return { n: rows.length, f: funded.length, v: vetoed.length, o: rows.length - funded.length - vetoed.length, fAmt: funded.reduce((s, r) => s + (r.appropriated || 0), 0), vAmt: vetoed.reduce((s, r) => s + (r.vetoed || 0), 0), req: rows.reduce((s, r) => s + (r.requested || 0), 0) };
+  return { n: rows.length, f: funded.length, v: vetoed.length, o: rows.length - funded.length - vetoed.length, fAmt: funded.reduce((s, r) => s + (r.appropriated || 0), 0), vAmt: vetoed.reduce((s, r) => s + (r.vetoed || 0), 0), req: requestedOnce(rows).total };
 }
 function splitBar(label, rows) {
   const s = statusSplit(rows); if (!s.n) return "";
@@ -354,14 +436,16 @@ function splitBar(label, rows) {
 }
 const figures = items => `<div class="figures">${items.map(([b, l]) => `<div class="figure"><b>${b}</b><span>${l}</span></div>`).join("")}</div>`;
 function louisianaPatterns() {
-  const la = records.filter(r => r.state === "LA");
+  // A new session's requests come months before its budget, so this shows the newest session with outcomes.
+  const session = uniq(records.filter(r => r.state === "LA" && !r.status.startsWith("Requested")).map(r => r.year)).sort(yearSort)[0];
+  const la = records.filter(r => r.state === "LA" && r.year === session);
   if (!la.length) return "";
   const s = statusSplit(la), possible = la.filter(r => r.status.startsWith("Possible")).length, none = la.filter(r => r.status.startsWith("No appropriation")).length;
   const areas = uniq(la.map(r => r.category)).map(c => [c, la.filter(r => r.category === c)]).sort((a, b) => b[1].length - a[1].length).filter(x => x[1].length >= 4);
   const types = uniq(la.map(r => r.group)).map(t => [t, la.filter(r => r.group === t)]).sort((a, b) => b[1].length - a[1].length);
   const bands = [["Under $100K", 0, 1e5], ["$100K – $499K", 1e5, 5e5], ["$500K – $999K", 5e5, 1e6], ["$1M and up", 1e6, Infinity]];
   const row = (label, rows) => { const x = statusSplit(rows), other = x.n - x.f - x.v; return barRow(label, [{ cls: "funded", pct: x.f / x.n * 100 }, { cls: "vetoed", pct: x.v / x.n * 100 }, { cls: "none", pct: other / x.n * 100 }], pct(x.f, x.n) + " of " + x.n, `${label}: ${x.f} named in an act, ${x.v} vetoed, ${other} not found or uncertain`); };
-  return `<section class="section" id="louisiana"><div><a class="sect-mark" href="#louisiana" aria-label="Section 2: Louisiana">§ 2</a></div><div class="stack" style="gap:1.5rem"><h2>Louisiana NGO requests, 2026 session</h2>
+  return `<section class="section" id="louisiana"><div><a class="sect-mark" href="#louisiana" aria-label="Section 2: Louisiana">§ 2</a></div><div class="stack" style="gap:1.5rem"><h2>Louisiana NGO requests, ${esc(session)}</h2>
       ${figures([[s.n.toLocaleString(), "requests filed"], [short(s.req), "total requested"], [s.f.toLocaleString(), "named in an act after vetoes"], [s.v.toLocaleString(), "fully vetoed"], [possible.toLocaleString(), "possible, need checking"], [none.toLocaleString(), "not found by name"]])}
       <p class="notice"><span>Louisiana matches rely on organization names, because its acts don't cite request numbers. The acts may fund something other than the requested project, so dollar totals aren't shown as request outcomes here. Open a record to read the act's wording.</span></p>
       <div class="legend"><span><i class="funded"></i>Named in an act</span><span><i class="vetoed"></i>Vetoed</span><span><i class="none"></i>Not found or uncertain</span></div>
@@ -378,7 +462,8 @@ function viewPatterns() {
   const trend = flYears.slice().reverse().map(y => [y, records.filter(r => r.state === "FL" && r.year === y)]);
   const de = uniq(records.filter(r => r.state === "DE").map(r => r.year)).sort().map(y => [y, records.filter(r => r.state === "DE" && r.year === y).reduce((t, r) => t + (r.appropriated || 0), 0)]);
   const deMax = Math.max(...de.map(d => d[1]));
-  const deLatest = records.filter(r => r.state === "DE" && r.year === "FY2027" && /One-Times & Community/.test(r.group));
+  const deYear = uniq(records.filter(r => r.state === "DE").map(r => r.year)).sort(yearSort)[0];
+  const deLatest = records.filter(r => r.state === "DE" && r.year === deYear && /One-Times & Community/.test(r.group));
   const deAreas = uniq(deLatest.map(r => r.group.split(" / ")[1] || "Other")).map(g => [g, deLatest.filter(r => (r.group.split(" / ")[1] || "Other") === g).reduce((t, r) => t + r.appropriated, 0)]).sort((a, b) => b[1] - a[1]);
   const deAreaMax = Math.max(...deAreas.map(d => d[1]));
   view().innerHTML = `
@@ -406,7 +491,7 @@ function viewPatterns() {
       <div class="grid2">
         <div class="stack"><h3>Act totals by year</h3><div class="bars">${de.map(([y, v]) => barRow(y, [{ cls: "total", pct: v / deMax * 100 }], short(v), `${y}: ${money(v)} across all four sections of the act`)).join("")}</div>
           <p class="small muted">Only years that matched the act's printed totals to the dollar are shown. Totals include government units, fire companies and veterans groups as well as community nonprofits.</p></div>
-        <div class="stack"><h3>FY2027 by community category</h3><div class="bars">${deAreas.map(([g, v]) => barRow(g, [{ cls: "total", pct: v / deAreaMax * 100 }], short(v), `${g}: ${money(v)}`)).join("")}</div>
+        <div class="stack"><h3>${esc(deYear)} by community category</h3><div class="bars">${deAreas.map(([g, v]) => barRow(g, [{ cls: "total", pct: v / deAreaMax * 100 }], short(v), `${g}: ${money(v)}`)).join("")}</div>
           <p class="small muted">From Section 2 of the act, One-Times and Community Agencies.</p></div>
       </div></div></section>`;
   $("#patYear").onchange = e => { patYear = e.target.value; viewPatterns(); };
@@ -439,12 +524,12 @@ function viewReady() {
 /* ---------- Program builder ---------- */
 let draft = store.get("atlas.draft", null), isExample = !draft, draftId = store.get("atlas.draftId", null);
 if (!draft) draft = { ...EXAMPLE };
-const OUTCOME_SCOPE = { FL: { year: "FY2026-27", rates: true, limits: "Only FY2026-27 has been checked for vetoes." }, LA: { year: "2026 Regular Session", rates: true, limits: "Louisiana outcomes come from matching organization names, so an act's money may not be for the requested project." }, DE: { year: "FY2027", rates: false, limits: "Delaware publishes awards only, so unsuccessful requests can't be counted." }, MD: { year: "2026 Regular Session", rates: true, limits: "Maryland's list covers capital projects only." }, UT: { year: "2026 General Session", rates: false, limits: "Utah's list doesn't show whether a request was funded, so no outcome can be counted." } };
+const OUTCOME_SCOPE = { FL: { year: "FY2026-27", rates: true, limits: "Only FY2026-27 has been checked for vetoes." }, LA: { year: "2026 Regular Session", rates: true, limits: "Louisiana outcomes come from matching organization names, so an act's money may not be for the requested project." }, DE: { year: "FY2027", rates: false, limits: "Delaware publishes awards only, so unsuccessful requests can't be counted." }, MD: { year: "2026 Regular Session", rates: true, limits: "Maryland's list covers capital projects only." }, UT: { year: "2026 General Session", rates: false, limits: "Utah's list doesn't show whether a request was funded, so no outcome can be counted." }, MS: { year: "2026 Regular Session", rates: false, limits: "Mississippi's act lists funded projects only, so unsuccessful requests can't be counted." }, TX: { year: "2026-27 biennium", rates: false, limits: "Texas records are items in the state budget only, so unsuccessful requests can't be counted." }, GA: { year: "FY2027", rates: false, limits: "Georgia records are selected changes to agency budgets, not every request, so no success rate can be worked out." }, AL: { year: "FY2027", rates: false, limits: "Alabama records are selected lines in the budget sheets, so unsuccessful requests can't be counted." } };
 const median = values => { if (!values.length) return null; const s = [...values].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 /** minMatch 0 needs every term. A higher number needs at least that many terms. Past outcomes only, never a prediction. */
 function similarOutcomes(state, terms, minMatch) {
   const scope = OUTCOME_SCOPE[state];
-  if (!scope) throw new Error("Only FL, DE, LA, MD and UT have outcomes loaded.");
+  if (!scope) throw new Error("That state has no outcomes loaded.");
   const need = minMatch || terms.length;
   const rows = terms.length ? records.filter(r => r.state === state && r.year === scope.year && terms.filter(t => r.hay.includes(t)).length >= need) : [];
   const funded = rows.filter(r => FUNDED.has(r.status)), vetoed = rows.filter(r => r.status === "Vetoed by Governor");
@@ -501,7 +586,7 @@ function viewBuilder() {
   const drawSimilarOutcomes = () => {
     const terms = draftTerms(draft), o = similarOutcomes(draft.state, terms, Math.min(2, terms.length));
     const amounts = o.median_budgeted == null ? "" : ` Budgeted amounts ran from ${short(o.lowest_budgeted)} to ${short(o.highest_budgeted)}, with a median of ${short(o.median_budgeted)}.`;
-    const counts = draft.state === "UT" ? `${o.matches} similar requests in Utah's ${esc(o.year)} list. Its list doesn't show which were funded.` : !OUTCOME_SCOPE[draft.state].rates ? `${o.matches} similar awards in Delaware's ${esc(o.year)} list.${amounts}` : o.matches < 10 ? `Only ${o.matches} similar requests in ${esc(o.year)}, too few to show percentages.${amounts}` : `Of ${o.matches} similar requests in ${esc(o.year)}, ${o.in_budget} (${o.in_budget_percent}%) reached the budget and ${o.vetoed} (${o.vetoed_percent}%) were vetoed.${amounts}`;
+    const counts = draft.state === "UT" ? `${o.matches} similar requests in Utah's ${esc(o.year)} list. Its list doesn't show which were funded.` : !OUTCOME_SCOPE[draft.state].rates ? `${o.matches} similar ${o.matches === 1 ? "item" : "items"} in ${STATE_NAMES[draft.state]}'s ${esc(o.year)} records.${amounts}` : o.matches < 10 ? `Only ${o.matches} similar requests in ${esc(o.year)}, too few to show percentages.${amounts}` : `Of ${o.matches} similar requests in ${esc(o.year)}, ${o.in_budget} (${o.in_budget_percent}%) reached the budget and ${o.vetoed} (${o.vetoed_percent}%) were vetoed.${amounts}`;
     $("#bOdds").innerHTML = terms.length ? `<p>${counts}</p><p class="small muted" style="font-family:var(--sans)">${esc(o.limits)}</p>` : `<p class="muted">Describe your program to compare it with past requests.</p>`;
   };
   const drawCheck = async () => {
@@ -532,18 +617,22 @@ function viewBuilder() {
 }
 
 /* ---------- Advisor ---------- */
-const SUGGESTED = ["Compare youth mentoring funding across Florida, Delaware and Louisiana.", "Which after-school programs were vetoed, and in which states?", "What does a first-time nonprofit need to have ready in each state?", "How do arts and history groups fare in each state?"];
+const SUGGESTED = ["Compare youth mentoring funding across Florida, Mississippi and Louisiana.", "Which after-school programs were vetoed, and in which states?", "What does a first-time nonprofit need to have ready in each state?", "How do arts and history groups fare in each state?"];
 const RULES = `You are the research advisor inside the Legislative Funding Atlas, helping nonprofit staff who may not have research experience. Use plain language.
 Rules:
 - Answer only from the tools. If the tools don't show something, say so. Never guess a figure.
 - Cite every project you mention by putting its record id in square brackets, exactly as given, for example [FL-FY2026-27-1994].
 - Never say why something was funded or that a strategy will win. The public record doesn't explain decisions. You may describe patterns as patterns.
-- A budget line is an appropriation, not proof of payment or that a program worked. Only Florida FY2026-27 has been checked for vetoes. Earlier Florida years say "In enrolled budget (veto check pending)".
+- A budget line is an appropriation, not proof of payment or that a program worked. For Florida, only FY2026-27 has been checked for vetoes. Earlier Florida years say "In enrolled budget (veto check pending)".
 - For "what do funded applications have in common", use compare_applications and report it as patterns with their sample sizes. Never present a pattern as a way to guarantee funding.
-- Coverage: Maryland has Legislative Bond Initiative requests from 2019 to 2026 with sponsors and funding. Those are capital projects only, and a listing isn't proof that a grant agreement or payment followed. Utah has Requests for Appropriation from 2016 to 2026 with sponsors and amounts, but its list doesn't show whether a request was funded, so never say that one was. Florida has requests with budget links, and FY2026-27 applications can be read with get_application. Delaware has awards only, with no request amounts, for FY2019, FY2021, FY2022, FY2025, FY2026 and FY2027. Louisiana has 2026 session requests matched to Act 3, Act 4 and Act 961 by organization name, with vetoes applied. Read its forms with get_application.
-- Louisiana matches are by name. An act's money may not be for the requested project, so say that when reporting Louisiana amounts. "Not found by name" doesn't prove a request went unfunded.
+- Coverage: Maryland has Legislative Bond Initiative requests from 2019 on with sponsors and funding. Those are capital projects only, and a listing isn't proof that a grant agreement or payment followed. Utah has Requests for Appropriation from 2016 on with sponsors and amounts, but its list doesn't show whether a request was funded, so never say that one was. Florida has requests with budget links, and FY2026-27 applications can be read with get_application. Delaware has awards only, with no request amounts, from FY2019 on, with some years missing. Louisiana has 2026 session requests matched to Act 3, Act 4 and Act 961 by organization name, with vetoes applied. Read its forms with get_application.
+- Mississippi, Texas, Georgia and Alabama have budget items only, with no request amounts, so never give a success rate for them. Mississippi has every project in its Local Improvements Projects lists from the 2022 session on, except years with no list, such as 2025, with vetoes applied. Texas has selected items naming a recipient or place in the 2022-23, 2024-25 and 2026-27 budget acts. Georgia has selected changes to agency budgets from FY2022 to FY2027, not an agency's or group's whole funding. Alabama has selected lines from the education and general fund budget sheets from FY2021 on.
+- "In budget, Governor said to disregard" is a Georgia outcome: the money stayed in the budget act, but the Governor's signing statement told the agency not to follow that line. It isn't a veto, and the record doesn't show whether the money was spent. "Proposed, not in final budget" means the item was dropped before the budget passed.
+- A request sponsor and a bill sponsor are different. "sponsor" is the legislator the source names for that request. "bill_sponsor" carried the whole budget bill, so never say a bill sponsor asked for an item. If a record says "Sponsor not listed in source.", say that and don't guess.
+- Louisiana matches are by name. An act's money may not be for the requested project, so say that when reporting Louisiana amounts. "Not found by name" doesn't prove a request went unfunded. A session shown as "Requested (budget not yet checked)" has no outcome yet.
+- Some requests were filed more than once. A record with "same_request_as" repeats that record, so count its amount once. Requested totals from summarize_funding already do.
 - If asked whether a request will be funded, never give a chance, score or prediction. Use comparable_outcomes to report how similar requests fared, with counts and limits, and say what the draft could strengthen.
-- Unless the person names one state, cover every state in the atlas that has matching records (FL, DE, LA, MD and UT), give each its own findings, and say when a state has none. Search results list by_state counts, so use them. When comparing states, say how their data differs instead of ranking them on unlike figures.
+- Unless the person names one state, cover every state in the atlas that has matching records (FL, DE, LA, MD, UT, MS, TX, GA and AL), give each its own findings, and say when a state has none. Search results list by_state counts, so use them. When comparing states, say how their data differs instead of ranking them on unlike figures.
 - The Governors' veto letters don't give a reason for individual items. If asked why something was vetoed, use get_veto_details, say that plainly, link the letter, and never suggest a reason. You may then describe vetoes as patterns from summarize_funding or compare_applications, clearly labeled as patterns.
 - Help people develop their own ideas. Never draft text copied from another organization's application.
 - This isn't legal or financial advice. Recommend confirming deadlines and rules with the official source.
@@ -551,7 +640,7 @@ Rules:
 const isVetoed = r => r.status === "Vetoed by Governor" || Boolean(r.vetoed);
 const vetoNoteFor = r => vetoNotes[r.state]?.[r.year];
 const UNREVIEWED_LETTER = "The veto letter for this year hasn't been reviewed for reasons, so read it directly.";
-const TOOL_STATES = ["FL", "DE", "LA", "MD", "UT"];
+const TOOL_STATES = ["FL", "DE", "LA", "MD", "UT", "MS", "TX", "GA", "AL"];
 function stateCounts(rows) {
   return Object.fromEntries(TOOL_STATES.map(state => { const here = rows.filter(r => r.state === state), funded = here.filter(r => FUNDED.has(r.status)); return [state, { matches: here.length, in_budget: funded.length, vetoed: here.filter(r => r.status === "Vetoed by Governor").length, budgeted: funded.reduce((sum, r) => sum + (r.appropriated || 0), 0) }]; }));
 }
@@ -562,9 +651,9 @@ function shareAcrossStates(rows, limit) {
   return picked;
 }
 const TOOLS = [
-  { name: "search_funding", description: "Search the funding records by keywords. Leave out state to search every state. Returns up to 15 matching records with id, name, state, year, requested, budgeted, vetoed, status, program area and sponsor, shared across states when no state is given, plus the total number of matches and by_state counts.",
+  { name: "search_funding", description: "Search the funding records by keywords. Leave out state to search every state. Returns up to 15 matching records with id, name, state, year, requested, budgeted, vetoed, status, program area, request sponsor and bill sponsor, shared across states when no state is given, plus the total number of matches and by_state counts.",
     inputSchema: { type: "object", properties: { query: { type: "string", description: "Keywords; every word must match" }, state: { type: "string", enum: TOOL_STATES }, fiscal_year: { type: "string", description: "Such as FY2026-27 for Florida, FY2027 for Delaware, or 2026 Regular Session for Louisiana" }, outcome: { type: "string", enum: Object.keys(STATUS_STYLE) } } },
-    execute(i) { const rows = matchRows({ q: String(i.query || ""), state: i.state ? String(i.state) : "", year: i.fiscal_year ? String(i.fiscal_year) : "", category: "", status: i.outcome ? String(i.outcome) : "", type: "", sort: "awarded" }); const picked = i.state ? rows.slice(0, 15) : shareAcrossStates(rows, 15); return { total_matches: rows.length, by_state: stateCounts(rows), records: picked.map(r => ({ id: r.id, name: r.name, state: r.state, year: r.year, requested: r.requested, budgeted: r.appropriated, vetoed: r.vetoed, status: r.status, area: r.category, sponsor: r.sponsor, ...(r.vetoUrl && isVetoed(r) ? { veto_letter: r.vetoUrl } : {}) })) }; } },
+    execute(i) { const rows = matchRows({ q: String(i.query || ""), state: i.state ? String(i.state) : "", year: i.fiscal_year ? String(i.fiscal_year) : "", category: "", status: i.outcome ? String(i.outcome) : "", type: "", sort: "awarded" }); const picked = i.state ? rows.slice(0, 15) : shareAcrossStates(rows, 15); return { total_matches: rows.length, by_state: stateCounts(rows), records: picked.map(r => ({ id: r.id, name: r.name, state: r.state, year: r.year, requested: r.requested, budgeted: r.appropriated, vetoed: r.vetoed, status: r.status, area: r.category, sponsor: r.sponsor || NO_SPONSOR, ...(r.countedIn ? { same_request_as: r.countedIn.id } : {}), ...(r.bills.length ? { bill_sponsor: billText(r) } : {}), ...(r.vetoUrl && isVetoed(r) ? { veto_letter: r.vetoUrl } : {}) })) }; } },
   { name: "summarize_funding", description: "Return totals for a state and fiscal year, grouped by program area: number of records, number in a budget or act, number vetoed, dollars requested and dollars budgeted.",
     inputSchema: { type: "object", properties: { state: { type: "string", enum: TOOL_STATES }, fiscal_year: { type: "string" } }, required: ["state"] },
     execute(i) { const rows = records.filter(r => r.state === String(i.state) && (!i.fiscal_year || r.year === String(i.fiscal_year))); return uniq(rows.map(r => r.category)).map(c => { const x = statusSplit(rows.filter(r => r.category === c)); return { area: c, records: x.n, in_budget: x.f, vetoed: x.v, requested: x.req, budgeted: x.fAmt }; }); } },
@@ -574,21 +663,21 @@ const TOOLS = [
   { name: "compare_applications", description: "Return how often features such as matching funds, a stated number served, and measurable outcomes appear in funded, vetoed and uncited Florida FY2026-27 applications, with sample sizes.",
     inputSchema: { type: "object", properties: { scope: { type: "string", enum: ["nonprofit", "all"] } } },
     async execute(i) { if (!compareData) compareData = await fetch("data/compare.json").then(r => r.json()); const c = pickCompare(), s = c[i.scope === "all" ? "all" : "nonprofit"]; return { fiscal_year: c.fiscal_year, forms_read: c.forms_read, counts: s.counts, features: s.features, by_org_type: c.by_org_type }; } },
-  { name: "comparable_outcomes", description: "Show how similar past requests fared, using the most recent year with checked outcomes for FL, LA or MD, awards only for DE, or requests only for UT. Returns counts, percentages when there are at least 10 matches, amount ranges, examples and the limits of the data. It describes the past and doesn't predict funding.",
+  { name: "comparable_outcomes", description: "Show how similar past requests fared, using the most recent year with checked outcomes for FL, LA or MD, budget items only for DE, MS, TX, GA and AL, or requests only for UT. Returns counts, percentages when there are at least 10 matches, amount ranges, examples and the limits of the data. It describes the past and doesn't predict funding.",
     inputSchema: { type: "object", properties: { query: { type: "string", description: "One to three short keywords; every word must match" }, state: { type: "string", enum: TOOL_STATES } }, required: ["query", "state"] },
     execute(i) { return similarOutcomes(String(i.state), String(i.query).toLowerCase().split(/\s+/).filter(Boolean), 0); } },
   { name: "get_veto_details", description: "Return what the official record says about a vetoed item, by record id: the vetoed amount, a link to the Governor's letter, what that letter says, and how to ask for a reason.",
     inputSchema: { type: "object", properties: { id: { type: "string" } }, required: ["id"] },
     execute(i) { const r = byId.get(String(i.id)); if (!r) throw new Error("No record has that id."); if (!isVetoed(r)) return { id: r.id, name: r.name, status: r.status, vetoed: false }; const note = vetoNoteFor(r); return { id: r.id, name: r.name, status: r.status, vetoed: true, vetoed_amount: r.vetoed, letter_url: r.vetoUrl || null, letter_date: note?.letter_date || null, reason_given_for_this_item: false, what_the_letter_says: note?.says || UNREVIEWED_LETTER, how_to_ask: vetoNotes.how_to_ask }; } },
-  { name: "get_requirements", description: "Return the application checklist, key dates, cautions and official links for FL, DE, LA, MD or UT.",
+  { name: "get_requirements", description: "Return the application checklist, key dates, cautions and official links for any state in the atlas.",
     inputSchema: { type: "object", properties: { state: { type: "string", enum: TOOL_STATES } }, required: ["state"] },
-    execute(i) { const d = READY[String(i.state)]; if (!d) throw new Error("Only FL, DE, LA, MD and UT have requirements loaded."); return d; } },
+    execute(i) { const d = READY[String(i.state)]; if (!d) throw new Error("That state has no requirements loaded."); return d; } },
 ];
 function renderAnswer(text, el) {
   const lines = esc(text).split("\n"); let html = "", inList = false;
   for (const raw of lines) {
     const line = raw.trim();
-    const fmt = s => s.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[((?:FL|DE|LA|MD|UT)-[\w-]+)\]/g, (m, id) => byId.has(id) || !byId.size ? `<button class="cite" type="button" data-id="${id}" translate="no" aria-label="Open record ${id}">${id}</button>` : `<span class="cite badref" title="This id isn't in the records, so don't rely on this claim">unverified: ${id}</span>`);
+    const fmt = s => s.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[((?:FL|DE|LA|MD|UT|MS|TX|GA|AL)-[\w-]+)\]/g, (m, id) => byId.has(id) || !byId.size ? `<button class="cite" type="button" data-id="${id}" translate="no" aria-label="Open record ${id}">${id}</button>` : `<span class="cite badref" title="This id isn't in the records, so don't rely on this claim">unverified: ${id}</span>`);
     if (/^[-*•]\s+/.test(line)) { if (!inList) { html += "<ul>"; inList = true; } html += `<li>${fmt(line.replace(/^[-*•]\s+/, ""))}</li>`; continue; }
     if (inList) { html += "</ul>"; inList = false; }
     if (line) html += /^#{1,4}\s/.test(line) ? `<h3>${fmt(line.replace(/^#+\s/, ""))}</h3>` : `<p>${fmt(line)}</p>`;
@@ -1197,21 +1286,28 @@ function viewSources() {
   const dePub = de.filter(r => r.status === "published"), deHeld = de.filter(r => r.status !== "published");
   const fy27 = flLink.find(r => r.fiscal_year === "FY2026-27") || {};
   const pendingYears = flLink.filter(r => r.status !== "published").map(r => r.fiscal_year);
-  const laReport = reports.find(r => r.state === "LA" && r.status === "published");
+  const laReports = reports.filter(r => r.state === "LA" && r.status === "published"), laWaiting = laReports.filter(r => r.outcomes && Object.keys(r.outcomes).every(k => k.startsWith("Requested")));
+  const laReport = laReports.find(r => !laWaiting.includes(r));
+  const yearsOf = code => { const years = uniq(reports.filter(r => r.state === code && r.status === "published").map(r => r.fiscal_year.replace(/ Regular Session| biennium/, ""))).sort(); return years.length > 1 ? `${years[0]} to ${years.at(-1)}` : years[0] || ""; };
   const mdReports = reports.filter(r => r.state === "MD" && r.status === "published"), utReports = reports.filter(r => r.state === "UT" && r.status === "published");
   const rows = [
-    ["Florida", "ok", `${flRecords.toLocaleString()} Senate requests, FY2017-18 to FY2026-27`, `${linkedCount.toLocaleString()} requests linked to enrolled budgets by exact form number${pendingYears.length ? `. Budget not yet linked: ${pendingYears.join(", ")}` : ""}. Vetoes checked for FY2026-27 only.`],
+    ["Florida", "ok", `${flRecords.toLocaleString()} Senate requests, ${uniq(flLink.map(r => r.fiscal_year)).sort().filter((y, i, a) => !i || i === a.length - 1).join(" to ")}`, `${linkedCount.toLocaleString()} requests linked to enrolled budgets by exact form number${pendingYears.length ? `. Budget not yet linked: ${pendingYears.join(", ")}` : ""}. Vetoes checked for FY2026-27 only.`],
     ["Delaware", "ok", `${dePub.reduce((s, r) => s + r.records, 0).toLocaleString()} appropriations in ${dePub.length} years (${dePub.map(r => r.fiscal_year.slice(2)).sort().join(", ")})`, `Each year matches the act's printed totals to the dollar. Held back until they reconcile: ${deHeld.map(r => r.fiscal_year.slice(2)).sort().join(", ")}. Request amounts aren't published.`],
-    laReport ? ["Louisiana", "ok", `${laReport.records.toLocaleString()} NGO requests from the 2026 Regular Session`, `Matched to Act 3, Act 4 and Act 961 by organization name, with the Governor's vetoes applied. ${laReport.excluded ? `${laReport.excluded} directory entry that looks like a test is left out. ` : ""}Earlier sessions aren't loaded yet.`]
+    laReport ? ["Louisiana", "ok", `${laReports.reduce((s, r) => s + r.records, 0).toLocaleString()} NGO requests, ${laReports.map(r => r.fiscal_year).sort().join(" and ")}`, `${laReport.fiscal_year} requests are matched to Act 3, Act 4 and Act 961 by organization name, with the Governor's vetoes applied. ${laWaiting.length ? `${laWaiting.map(r => r.fiscal_year).join(" and ")} requests have no outcome until that budget is read. ` : ""}${laReport.excluded ? `${laReport.excluded} directory entry that looks like a test is left out. ` : ""}Earlier sessions aren't loaded yet.`]
       : ["Louisiana", "no", "Not loaded", "The Legislature's data could not be read in the latest update."],
     mdReports.length ? ["Maryland", "ok", `${mdReports.reduce((s, r) => s + r.records, 0).toLocaleString()} Legislative Bond Initiative requests, ${mdReports.length} sessions`, "From the General Assembly's request tables, including unfunded and withdrawn requests. 2026 funding is checked against the Joint Chairmen's Report. These are capital projects only."]
       : ["Maryland", "no", "Not loaded", "The General Assembly's data could not be read in the latest update."],
     utReports.length ? ["Utah", "partial", `${utReports.reduce((s, r) => s + r.records, 0).toLocaleString()} Requests for Appropriation, ${utReports.length} sessions`, "Each legislator's rows are checked against the printed totals. The list shows requests and sponsors only, not whether a request was funded."]
       : ["Utah", "no", "Not loaded", "The Legislature's request list could not be read in the latest update."],
+    ...[["MS", `local projects, ${yearsOf("MS")} sessions`, "Every project in each year's Local Improvements Projects list, with the Governor's vetoes applied. Each list adds up to the law's printed total. No list was found for 2025. The law names no sponsor for a project."],
+      ["TX", `budget items, ${yearsOf("TX")}`, "Items in the General Appropriations Act that name a recipient or place, picked by hand and checked against the act's own amounts. Supplemental budget acts aren't read. The act names no sponsor for an item."],
+      ["GA", `budget changes, ${yearsOf("GA")}`, "Changes to agency budgets that name a recipient, picked by hand from the conference committee reports. They aren't a group's whole funding. Items the Governor told agencies to disregard are marked."],
+      ["AL", `budget lines, ${yearsOf("AL")}`, "Lines for named groups and programs, picked by hand from the enacted Education Trust Fund and General Fund sheets. Some lines may include federal money. Line-item vetoes aren't checked separately."],
+    ].map(([code, what, detail]) => { const read = reports.filter(r => r.state === code && r.status === "published"); return read.length ? [STATE_NAMES[code], "awards", `${records.length ? records.filter(r => r.state === code).length.toLocaleString() : read.reduce((s, r) => s + (r.records || 0), 0).toLocaleString()} ${what}`, detail] : [STATE_NAMES[code], "no", "Not loaded", "The state's budget documents could not be read in the latest update."]; }),
     ["Hawaii", "no", "Not loaded", "Grant applications are published, but the site blocks automated access. It needs a manual export or permission."],
-    ["Other states", "warn", "Not surveyed", "Virginia publishes member budget requests and is the next candidate. A Connecticut legislative research report names Delaware, Florida, Hawaii and Utah as clear examples. No public Georgia list turned up in limited searching, which doesn't prove none exists."],
+    ["Other states", "warn", "Not surveyed", "Virginia publishes member budget requests and is the next candidate. A Connecticut legislative research report names Delaware, Florida, Hawaii and Utah as clear examples. Mississippi, Texas, Georgia and Alabama publish what was funded, and no public list of requests turned up in limited searching, which doesn't prove none exists."],
   ];
-  const marks = { ok: ["funded", "check", "Loaded"], warn: ["pending", "query", "Unknown"], partial: ["pending", "half", "Requests only"], no: ["none", "dash", "Not loaded"] };
+  const marks = { ok: ["funded", "check", "Loaded"], warn: ["pending", "query", "Unknown"], partial: ["pending", "half", "Requests only"], awards: ["funded", "half", "Budget items only"], no: ["none", "dash", "Not loaded"] };
   view().innerHTML = `
     <section class="section" id="coverage" style="padding-top:0"><div><a class="sect-mark" href="#coverage" aria-label="Section 1: Coverage">§ 1</a></div><div class="stack" style="gap:1.25rem">
       <h2>What's covered</h2><p class="serif ink2">Data last checked ${esc(meta.checked || meta.generated)}, with ${meta.record_count.toLocaleString()} records.${(meta.stale_sources || []).length ? ` ${meta.stale_sources.length} source pages couldn't be reached in that check, so their last saved copies were used.` : ""}${!IN_CLAUDE ? ` <a href="data/funding.csv">Download all records (CSV)</a>.` : ""}</p>
@@ -1220,9 +1316,11 @@ function viewSources() {
       <p><b>Florida budget links are exact.</b> The budget cites Senate form numbers, for example "(SF 1994)", so requests are matched by number and not by similar names.</p>
       <p><b>Florida vetoes come from a scanned letter.</b> The FY2026-27 message was read with OCR. A veto needs both form numbers, a number with matching wording, or an exact wording match. ${esc(fy27.vetoed ?? "")} forms were marked vetoed, and ${esc(fy27.veto_uncertain ?? "")} are flagged as uncertain for you to check. The copy used is hosted by LobbyTools.</p>
       <p><b>Delaware amounts are reconciled.</b> The act shows last year's amounts struck through. The parser reads the strike marks, then adds up every section and compares the sum with the printed totals. A year that doesn't match is left out.</p>
-      <p><b>Louisiana matches depend on names.</b> Its acts don't cite request numbers. An exact organization name in a funding line counts as a match, and a similar name is marked as possible and never counted as money. Vetoes are applied using the page and line numbers in the Governor's letters. Each act line's money is counted once, so a repeat applicant isn't double-counted, and lines shared among several recipients aren't credited to any one of them.</p>
+      <p><b>Louisiana matches depend on names.</b> Its acts don't cite request numbers. An exact organization name in a funding line counts as a match, and a similar name is marked as possible and never counted as money. Vetoes are applied using the page and line numbers in the Governor's letters. When an organization filed several requests, each act line goes to the request with the same amount or project. If the act doesn't show which one it's for, the record says so. Each line's money is counted once, and lines shared among several recipients aren't credited to any one of them.</p>
+      <p><b>Two kinds of sponsor are kept apart.</b> A request sponsor is the legislator the source names for that one request, as in Florida, Maryland and Utah. A bill sponsor carried the whole budget bill, and that doesn't mean they asked for any single item. Where the source names no one for a request, the record says so.</p>
+      <p><b>Each amount counts once.</b> A record has one program area, so totals by area don't overlap. A record can match more than one search, so totals from separate searches can. Some requests were filed more than once, for example by two sponsors. Each filing keeps its own record, linked to the other, and requested totals count the request once. Filings are treated as repeats when the state, year, name and amount are all the same.</p>
       <p><b>Automatic tags are guesses.</b> Program area always comes from keywords. Organization type comes from the filed form where it has been read, and from keywords otherwise.</p>
-      <p><b>Updates are checked before they appear.</b> Each update is built separately and goes live only if its checks pass. If a state's site is down, the last good data stays up.</p>
+      <p><b>Updates are checked before they appear.</b> Each update is built separately and goes live only if its checks pass. If a state's site is down, the last good data stays up. The update runs every week. It also looks for new budgets: most are added by themselves, and a few need a person to pick out the items first.</p>
     </div></div></section>
     <section class="section" id="limits"><div><a class="sect-mark" href="#limits" aria-label="Section 3: Limits">§ 3</a></div><div class="stack" style="gap:1.25rem"><h2>What this can't tell you</h2><div class="prose">
       <p><b>Why something was funded.</b> Records show requests and outcomes, not the reasoning or the negotiation behind them.</p>

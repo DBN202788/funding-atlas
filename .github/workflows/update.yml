@@ -35,7 +35,7 @@ jobs:
         run: pip install pymupdf
 
       - name: Run logic tests
-        run: python -I tests/test_update.py
+        run: python -I tests/test_update.py && python -I tests/test_new_budgets.py
 
       # New request forms, at the site's 10-second crawl delay, within GitHub's time limit for a job.
       - name: Download new request forms
@@ -79,6 +79,25 @@ jobs:
             gh issue edit "$number" --body-file data/out/review.md
           else
             gh issue create --title "Atlas review list" --label review --body-file data/out/review.md
+          fi
+
+      # Most states add new budgets by themselves. A few need a person to pick the items, so the owner is told once.
+      - name: Tell the owner about a new budget
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh issue list --label new-budget --state open --json number --jq '.[0].number // empty')
+          awk '/^## New budget to add/{on=1; next} /^## /{on=0} on' data/out/review.md > new_budgets.txt
+          if grep -q '^- ' new_budgets.txt; then
+            gh label create new-budget --force --description "A state budget someone needs to add"
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file new_budgets.txt
+            else
+              gh issue create --title "New state budget to add to the atlas" --label new-budget --assignee "${{ github.repository_owner }}" --body-file new_budgets.txt
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "Every known budget has been added."
           fi
 
       # Keeps going until every form is read. A run that reads nothing stops the chain until the next schedule.

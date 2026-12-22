@@ -26,6 +26,7 @@ ROOT = HERE.parent
 PUBLISHED_WEB = ROOT / "web" / "data"
 PUBLISHED_OUT = ROOT / "data" / "out"
 STAGING = ROOT / "data" / "staging"
+NEW_BUDGET = "New budget to add"  # The update workflow looks for this heading and opens an issue.
 WATCH_FILE = ROOT / "data" / "derived" / "watched_pages.json"
 
 # Publication stops if the data shrinks by more than this, which would suggest a broken parser.
@@ -39,6 +40,8 @@ WATCHED_PAGES = {
     "Louisiana NGO instructions": "https://legis.la.gov/legis/NGO/NgoInstructions.htm",
     "Maryland bond initiatives": "https://mgaleg.maryland.gov/pubs-current/LBI_Submission_Guidelines_2025.pdf",
     "Utah RFA guide": "https://budget.utah.gov/the-abcs-of-rfas/",
+    "Mississippi project fund provisions": "https://www.dfa.ms.gov/dfa-legislative-provisions",
+    "Georgia nonprofit audit law": "https://www.audits2.ga.gov/wp-content/uploads/2022/02/OCGA-50_20_3.pdf",
     "Florida request form": "https://flsenate.gov/PublishedContent/Session/Appropriations/Links/LocalFundingInitiativeRequestForm_2026_27.pdf",
 }
 
@@ -118,6 +121,8 @@ def review_items(reports, stale, watched_changed, watched_unreachable, diff, pro
         fiscal_year, state = report.get("fiscal_year"), report.get("state")
         if report.get("status") == "held_back":
             items.append(("Year held back because totals don't match", f"{state} {fiscal_year}"))
+            if report.get("found_bill"):
+                items.append((NEW_BUDGET, f"{state} {fiscal_year} was found but not published. {report.get('reason') or 'Its totals do not match.'} {report.get('source', '')}".strip()))
         if report.get("status") == "requests_only":
             items.append(("Budget not linked yet", f"{state} {fiscal_year}: add it in florida_budget.py once it has passed"))
         if report.get("stage") == "budget_link" and report.get("veto_check") == "pending":
@@ -132,8 +137,16 @@ def review_items(reports, stale, watched_changed, watched_unreachable, diff, pro
         for bill, act in report.get("acts", {}).items():
             if act.get("vetoes_not_placed"):
                 items.append(("Veto lines that aren't standard funding lines", f"{state} {bill}: {act['vetoes_not_placed']}"))
+        if report.get("stage") == "bill_sponsors":
+            items.append(("Bill sponsor not recorded", f"{state} {fiscal_year}: {report['records']} records. Add the bill to BILLS in bills.py"))
+        if report.get("left_out"):
+            items.append(("Lines left out because they couldn't be read", f"{state} {fiscal_year}: {'; '.join(report['left_out'][:5])}"))
+        if report.get("unlisted"):
+            items.append(("New named lines to consider adding", f"{state} {fiscal_year}: {'; '.join(report['unlisted'][:10])}"))
         if report.get("refresh_problem"):
             items.append(("Source failed, so saved data was used", f"{state} {fiscal_year}: {report['refresh_problem']}"))
+        if report.get("new_budget"):
+            items.insert(0, (NEW_BUDGET, report["new_budget"]))
         if report.get("status") in ("unreachable", "reachable_parser_needed"):
             items.append(("State not loaded", f"{state}: {report.get('reason')}"))
     for url, reason in stale:

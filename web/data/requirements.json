@@ -33,7 +33,7 @@
   "notes": [
    "Submitting the form is required for consideration but does not guarantee funding.",
    "Completed forms are published online, including board names and addresses, so assume everything you enter becomes public.",
-   "Of the 227 requests in 2026, 26 had every named line vetoed, so plan for that risk."
+   "Of the 227 requests in 2026, 20 had every line naming them vetoed, so plan for that risk."
   ],
   "links": [
    [
@@ -251,6 +251,217 @@
    [
     "Requests by legislator",
     "https://le.utah.gov/sessions/requestsAppropSpon.jsp"
+   ]
+  ]
+ },
+ "MS": {
+  "title": "Mississippi: Local Improvements Projects",
+  "status": "Dates are from the Legislature's 2027 timetable. No public request form or filing window was found, so ask your legislators how they collect project requests.",
+  "dates": [
+   [
+    "January 5, 2027",
+    "The regular session begins at noon."
+   ],
+   [
+    "January 13, 2027",
+    "Last day for legislators to ask for general bills to be drafted."
+   ],
+   [
+    "February 22, 2027",
+    "Last day for legislators to ask for appropriation bills to be drafted."
+   ],
+   [
+    "March 29, 2027",
+    "Deadline for final adoption of conference reports on appropriation bills."
+   ],
+   [
+    "April 4, 2027",
+    "The regular session ends."
+   ]
+  ],
+  "items": [
+   "A legislator to carry the project, because projects are written into a bill",
+   "One sentence that says what the project is, where it is, and what costs the money would pay for",
+   "A single dollar amount",
+   "The exact legal name of the organization, city or county that would receive the money",
+   "What the money would pay for in plain terms, such as repairs, equipment or matching funds, because the law names the cost it covers",
+   "A contact who can work with the Department of Finance and Administration, which pays out the fund"
+  ],
+  "notes": [
+   "In 2026 the project list was in Senate Bill 2189. The Governor's message says it followed the deadlines for general bills, not appropriation bills, so ask which deadlines apply this year.",
+   "The Governor can veto single projects. The 2026 message struck seven.",
+   "The law pays for named projects. This atlas shows funded and vetoed projects only, because no public list of unsuccessful requests was found."
+  ],
+  "links": [
+   [
+    "2027 session timetable",
+    "https://billstatus.ls.state.ms.us/htms/timetable2027.pdf"
+   ],
+   [
+    "2026 project list, Senate Bill 2189",
+    "https://billstatus.ls.state.ms.us/documents/2026/html/SB/2100-2199/SB2189SG.htm"
+   ],
+   [
+    "Finance and Administration: laws it carries out",
+    "https://www.dfa.ms.gov/dfa-legislative-provisions"
+   ]
+  ]
+ },
+ "TX": {
+  "title": "Texas: items in the General Appropriations Act",
+  "status": "Dates are from the Texas Legislative Council and the Legislative Budget Board's July 2026 instructions. Texas has no public request form for one community project, so confirm the route with your legislators.",
+  "dates": [
+   [
+    "August to September 2026",
+    "Budget staff held joint hearings on state agencies' requests for 2028-29."
+   ],
+   [
+    "November 9, 2026",
+    "Legislators could begin filing bills."
+   ],
+   [
+    "January 12, 2027",
+    "The regular session begins at noon."
+   ],
+   [
+    "January 2027",
+    "The Legislative Budget Board sends its budget recommendations to the Legislature."
+   ],
+   [
+    "January to May 2027",
+    "The Legislature considers and passes the 2028-29 budget."
+   ]
+  ],
+  "items": [
+   "The state agency whose budget would hold the money, because items sit inside an agency's budget",
+   "A House member and a senator willing to propose the item",
+   "Short wording for the item, called a rider, with an amount and what it pays for",
+   "Whether the money would be on top of the agency's budget or set aside from it",
+   "The exact legal name and place of the organization or project",
+   "The two-year budget period you are asking for. Texas budgets run two years"
+  ],
+  "notes": [
+   "Texas writes one budget every two years. If you miss this session, the next regular budget is two years away.",
+   "Many items in the act direct an agency to spend part of its own budget on a project. They don't always add new money.",
+   "Some items depend on another bill passing. Read the full wording in the act.",
+   "The atlas doesn't read supplemental budget acts, so some projects may be missing."
+  ],
+  "links": [
+   [
+    "Dates of interest, Texas Legislative Council",
+    "https://tlc.texas.gov/docs/legref/Dates-of-Interest.pdf"
+   ],
+   [
+    "Instructions for agency budget requests, 2028-29",
+    "https://lbb.texas.gov/Documents/Instructions/LAR/9311_90R_Legislative_Appropriations_Detailed_Instructions_State_Agencies.pdf"
+   ],
+   [
+    "Legislative Budget Board: state budgets",
+    "https://www.lbb.texas.gov/budget.aspx"
+   ]
+  ]
+ },
+ "GA": {
+  "title": "Georgia: changes to a state agency's budget",
+  "status": "From the Governor's Office of Planning and Budget and state law. No public form for community budget requests was found, so confirm the route with your legislators.",
+  "dates": [
+   [
+    "Each September",
+    "State agencies send their budget requests to the Governor's budget office."
+   ],
+   [
+    "January",
+    "The Governor's budget report is due within five days of the session's start."
+   ],
+   [
+    "During the session",
+    "The House acts first, then the Senate. A conference committee usually settles the differences."
+   ],
+   [
+    "Within 40 days of receiving it",
+    "The Governor signs the budget or strikes parts of it."
+   ],
+   [
+    "July 1",
+    "The new fiscal year begins."
+   ]
+  ],
+  "items": [
+   "The state agency and program your work fits, because money is added to an agency's budget",
+   "A conversation with that agency before September, when its request is due",
+   "A House member and a senator to raise the item with the Appropriations committees",
+   "A clear amount, and whether you want it for one year or every year",
+   "Financial statements and your IRS tax-exempt letter, which the agency may ask for before it signs an agreement",
+   "An annual audit if you spend $100,000 or more in state funds in a year, or financial statements if you spend less",
+   "A plan to send those within 180 days after your fiscal year ends",
+   "A policy against political activity, which state law requires of nonprofits that receive state funds"
+  ],
+  "notes": [
+   "Each year has two budget bills: one adjusts the current year, and one sets the next year.",
+   "The Governor can leave an item in the budget but tell the agency to disregard it. The atlas marks those items, and it can't show whether the money was spent.",
+   "Records here are changes to an agency's budget, not a group's whole funding."
+  ],
+  "links": [
+   [
+    "Georgia's budget process",
+    "https://opb.georgia.gov/budget-information/budget-process"
+   ],
+   [
+    "State law on nonprofit audits, 50-20-3",
+    "https://www.audits2.ga.gov/wp-content/uploads/2022/02/OCGA-50_20_3.pdf"
+   ],
+   [
+    "Nonprofit contract reporting guide",
+    "https://www.audits2.ga.gov/wp-content/uploads/2024/08/NPO-Contract-Data-Submission-Guidelines-August-2024.pdf"
+   ]
+  ]
+ },
+ "AL": {
+  "title": "Alabama: named lines in the two state budgets",
+  "status": "The session date is from the Alabama Legislature. No public request form was found, so ask your legislators and the agency that would hold the money how to ask.",
+  "dates": [
+   [
+    "February 2, 2027",
+    "The regular session begins."
+   ],
+   [
+    "During the session",
+    "The House and Senate each pass a version of the two budgets. Either chamber can start a bill."
+   ],
+   [
+    "October 1",
+    "The new fiscal year begins."
+   ]
+  ],
+  "items": [
+   "Which budget fits: the Education Trust Fund for education work, or the General Fund for other services",
+   "The state agency that would hold the money, because most named lines sit inside an agency's budget",
+   "A House member and a senator to ask for the line",
+   "The exact name you want printed, and one amount",
+   "Readiness to report on the money. The 2027 General Fund act lets an agency require reports for some lines",
+   "Broad support. An appropriation to a charity the state doesn't control needs two-thirds of all members in each chamber"
+  ],
+  "notes": [
+   "Some groups are funded by a bill of their own instead of a line in the main budget.",
+   "A few lines mix state money with federal money.",
+   "The atlas shows selected named lines, not every group that received state money. It doesn't check line-item vetoes separately."
+  ],
+  "links": [
+   [
+    "2027 Education Trust Fund act, House Bill 238",
+    "https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2026RS/HB238-enr.pdf"
+   ],
+   [
+    "2027 General Fund act, Senate Bill 146",
+    "https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2026RS/SB146-enr.pdf"
+   ],
+   [
+    "Alabama Supreme Court on the two-thirds rule",
+    "https://cases.justia.com/alabama/supreme-court/2019-1170795.pdf"
+   ],
+   [
+    "Alabama Legislature",
+    "https://alison.legislature.state.al.us/news"
    ]
   ]
  }

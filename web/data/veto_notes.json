@@ -11,5 +11,19 @@
    "letter_date": "June 24, 2026",
    "says": "The Governor's letters list each veto by page and line number. They give no reason for any veto."
   }
+ },
+ "MS": {
+  "2026 Regular Session": {
+   "letter_date": "April 13, 2026",
+   "says": "The Governor's message lists each vetoed project and argues at length that the bill is an appropriations bill, so parts of it can be vetoed. It gives no reason for vetoing any single item."
+  },
+  "2023 Regular Session": {
+   "letter_date": "April 21, 2023",
+   "says": "The Governor's message lists each vetoed project. It also objects to how and when the bill was passed. It gives no reason for vetoing any single item."
+  },
+  "2022 Regular Session": {
+   "letter_date": "April 28, 2022",
+   "says": "The Governor's message lists each vetoed project and cites the constitutional power to veto parts of an appropriations bill. It gives no reason for vetoing any single item."
+  }
  }
 }

@@ -26,8 +26,8 @@ Built from the legislatures' own records, request by request, with each record l
 
 ## Operating Context
 
-- States loaded: Florida (requests, budget links, FY2026-27 vetoes and application forms), Delaware (awards), Louisiana (2026 requests matched to acts, with vetoes), Maryland (bond initiatives, 2019–2026), Utah (requests only, 2016–2026). Hawaii and Virginia are candidates.
-- Data refreshes weekly on GitHub. The member server runs on Vercel, with Supabase for accounts and drafts.
+- States loaded: Florida (requests, budget links, FY2026-27 vetoes and application forms), Delaware (awards), Louisiana (2026 requests matched to acts, with vetoes, and 2027 requests), Maryland (bond initiatives, 2019–2026), Utah (requests only, 2016–2026), Mississippi (local projects with vetoes, 2022–2026 except 2025), Texas (budget items, 2022–2027), Georgia (budget changes, FY2022–FY2027), Alabama (named budget lines, FY2021–FY2027). Hawaii and Virginia are candidates.
+- Data refreshes weekly on GitHub. New budgets are found automatically, and an issue tells the owner when one needs a person. The member server runs on Vercel, with Supabase for accounts and drafts.
 - Sign-in methods: email and password, email link, and Google once it's enabled.
 
 ## Capabilities and Constraints
@@ -45,7 +45,7 @@ Built from the legislatures' own records, request by request, with each record l
 
 ## Evidence on Hand
 
-- 28,599 records across five states, with source links, in `web/data/`.
+- 31,288 records across nine states, with source links, in `web/data/`.
 - No testimonials, customer logos, usage figures or press exist. Don't invent any.
 
 ## Product Principles

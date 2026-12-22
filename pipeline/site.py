@@ -15,14 +15,22 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
 DIST = ROOT / "dist"
-STATE_NAMES = {"FL": "Florida", "DE": "Delaware", "LA": "Louisiana", "MD": "Maryland", "UT": "Utah"}
-STATE_ORDER = ["FL", "LA", "MD", "DE", "UT"]
+STATE_NAMES = {"FL": "Florida", "DE": "Delaware", "LA": "Louisiana", "MD": "Maryland", "UT": "Utah",
+               "MS": "Mississippi", "TX": "Texas", "GA": "Georgia", "AL": "Alabama"}
+STATE_ORDER = ["FL", "LA", "MD", "DE", "UT", "MS", "TX", "GA", "AL"]
+# The front page opens with one line from each of these, so the sheet stays one screen long.
+OPENING_LINES = {"FL", "LA", "MD", "MS", "TX"}
+NO_SPONSOR = "Sponsor not listed in source."
 STATE_NOTES = {
     "FL": "Senate project requests, linked to the enrolled budget by form number.",
     "DE": "Grant-in-Aid awards, reconciled to the act's printed totals.",
     "LA": "NGO requests, matched to the acts by organization name.",
     "MD": "Legislative Bond Initiative capital requests, with funding.",
     "UT": "Requests for Appropriation with sponsors. Outcomes aren't published.",
+    "MS": "Local projects written into law, with vetoes applied.",
+    "TX": "Budget act items that name a recipient or place.",
+    "GA": "Selected changes to agency budgets.",
+    "AL": "Selected lines from the enacted budget sheets.",
 }
 FUNDED = {"Funded", "Appropriated", "Appropriated (name match)", "Funded (veto check uncertain)", "In enrolled budget (veto check pending)"}
 
@@ -73,8 +81,7 @@ def line_item(r, styles, paths):
     meta = f'<span>{esc(STATE_NAMES.get(r["state"], r["state"]))} · {esc(r["year"])}</span>'
     if asked:
         meta += "<span>Amount asked</span>"
-    if r["sponsor"]:
-        meta += f'<span>Sponsor: {esc(r["sponsor"])}</span>'
+    meta += f'<span>{"Sponsor: " + esc(r["sponsor"]) if r["sponsor"] else NO_SPONSOR}</span>'
     meta += f'<span class="cite-ref" translate="no">{esc(r["id"])}</span>'
     return (f'<li{" class=\"vetoed\"" if vetoed else ""}><button class="line-title" type="button" data-id="{esc(r["id"])}">{esc(r["name"])}</button>'
             f'<span class="line-amt">{"<span class=\"sr-only\">Vetoed amount </span>" if vetoed else ""}{money(amount)}</span>'
@@ -95,7 +102,8 @@ def home_parts():
         latest = [r for r in rows if r["year"] == years[-1]]
         funded = [r for r in latest if r["status"] in FUNDED and r["appropriated"]]
         pick = max(funded, key=lambda r: r["appropriated"]) if funded else max(latest, key=lambda r: r["requested"] or 0)
-        lines.append(pick)
+        if state in OPENING_LINES:
+            lines.append(pick)
         if state == "FL":
             vetoed = [r for r in latest if r["status"] == "Vetoed by Governor" and r["vetoed"]]
             if vetoed:

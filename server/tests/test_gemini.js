@@ -66,7 +66,7 @@ describe("Gemini advisor", () => {
 
   it("returns a tool error for bad input, without running it", async () => {
     const { requests, ask } = await setup([
-      [chunk([{ functionCall: { name: "get_requirements", args: { state: "TX" } } }], { finishReason: "STOP" })],
+      [chunk([{ functionCall: { name: "get_requirements", args: { state: "CA" } } }], { finishReason: "STOP" })],
       [chunk([{ text: "Texas isn't covered." }], { finishReason: "STOP" })],
     ]);
     assert.equal((await ask()).status, "answered");

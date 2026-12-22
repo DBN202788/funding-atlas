@@ -1,0 +1,1919 @@
+{
+ "FY2027": {
+  "items_read": 1873,
+  "totals_checked": 307,
+  "mismatched": [],
+  "items": {
+   "15.3.11": {
+    "program": "Adult Developmental Disabilities Services",
+    "agency": "Behavioral Health and Developmental Disabilities,",
+    "page": 29,
+    "amounts": {
+     "Governor": 0,
+     "House": 100000,
+     "Senate": -100000,
+     "Conference": 0
+    },
+    "text": "Increase funds for Citizen Advocacy to expand services.(S:Reduce funds for Citizen Advocacy.) (CC:No)"
+   },
+   "15.4.6": {
+    "program": "Adult Forensic Services",
+    "agency": "Behavioral Health and Developmental Disabilities,",
+    "page": 29,
+    "amounts": {
+     "Governor": 250000,
+     "House": 250000,
+     "Senate": 250000,
+     "Conference": 250000
+    },
+    "text": "Restore funds for jail-based competency restoration in Cobb County Jail."
+   },
+   "16.6.2": {
+    "program": "Housing Initiatives",
+    "agency": "Community Affairs, Department of",
+    "page": 35,
+    "amounts": {
+     "Governor": 0,
+     "House": 170000,
+     "Senate": 0,
+     "Conference": 0
+    },
+    "text": "Provide funds for the Southern Georgia Area Agency on Aging.(S:No) (CC:No)"
+   },
+   "16.8.2": {
+    "program": "Payments to Georgia Environmental Finance Authority",
+    "agency": "Community Affairs, Department of",
+    "page": 35,
+    "amounts": {
+     "Governor": 0,
+     "House": 0,
+     "Senate": 2000000,
+     "Conference": 2000000
+    },
+    "text": "Increase funds for one-time funding for the Metropolitan North Georgia Water Planning District for matching funds for a study related to the levels and causes of Geosmin, Methylisoborneol (MIB), and algae/bacteria in Lake Lanier. (CC:Provide one-time matching funds for a study and implement findings related to the levels and causes of Geosmin, Methylisoborneol (MIB), and algae/bacteria in Lake Lanier.)"
+   },
+   "17.12.5": {
+    "program": "Georgia Board of Health Care Workforce: Graduate",
+    "agency": "Community Health, Department of",
+    "page": 45,
+    "amounts": {
+     "Governor": 0,
+     "House": 734438,
+     "Senate": 0,
+     "Conference": 734438
+    },
+    "text": "Increase funds and utilize existing funds ($432,338) for the Rural Surgery Initiative and child and adolescent psychiatry slots at Augusta University.(S:No) (CC:Increase funds and utilize existing funds ($432,338) for the Rural Surgery Initiative and child and adolescent psychiatry slots at Augusta University.)"
+   },
+   "17.14.1": {
+    "program": "Georgia Board of Health Care Workforce: Morehouse",
+    "agency": "Community Health, Department of",
+    "page": 46,
+    "amounts": {
+     "Governor": 0,
+     "House": 4000000,
+     "Senate": 2000000,
+     "Conference": 3000000
+    },
+    "text": "Provide funds to the Phoebe Health-Morehouse Consortium for the creation of a regional campus and graduate medical education program."
+   },
+   "17.16.1": {
+    "program": "Georgia Board of Health Care Workforce: Healthcare",
+    "agency": "Community Health, Department of",
+    "page": 46,
+    "amounts": {
+     "Governor": 2417940,
+     "House": 2417940,
+     "Senate": 2417940,
+     "Conference": 2417940
+    },
+    "text": "Increase funds for medical student capitation for 380 certified Georgia residents at the Philadelphia College of Osteopathic Medicine (PCOM)."
+   },
+   "17.16.3": {
+    "program": "Georgia Board of Health Care Workforce: Healthcare",
+    "agency": "Community Health, Department of",
+    "page": 46,
+    "amounts": {
+     "Governor": 0,
+     "House": 150000,
+     "Senate": 138000,
+     "Conference": 138000
+    },
+    "text": "Provide funds to support the nursing program at Andrew College."
+   },
+   "23.10.6": {
+    "program": "Tourism",
+    "agency": "Economic Development, Department of",
+    "page": 64,
+    "amounts": {
+     "Governor": 0,
+     "House": 188000,
+     "Senate": 0,
+     "Conference": 62000
+    },
+    "text": "Increase funds for Georgia Humanities.(S:No) (CC:Increase funds for Georgia Humanities.)"
+   },
+   "24.1.8": {
+    "program": "Agricultural Education",
+    "agency": "Education, Department of",
+    "page": 65,
+    "amounts": {
+     "Governor": 0,
+     "House": 325051,
+     "Senate": 0,
+     "Conference": 325051
+    },
+    "text": "Provide funds for annual major repairs and rehabilitation at youth camps.(S:No) (CC:Provide funds for annual major repairs and rehabilitation at ThE youth camps.)"
+   },
+   "28.2.6": {
+    "program": "Child Abuse and Neglect Prevention",
+    "agency": "Human Services, Department of",
+    "page": 86,
+    "amounts": {
+     "Governor": 0,
+     "House": 0,
+     "Senate": 0,
+     "Conference": 1213402
+    },
+    "text": "Increase funds ($1,213,402) and utilize Children Trust Funds ($786,598) for the court appointed special advocates (CASA) to enhance statewide capacity (Total funds: $2,000,000)."
+   },
+   "28.9.4": {
+    "program": "Elder Community Living Services",
+    "agency": "Human Services, Department of",
+    "page": 88,
+    "amounts": {
+     "Governor": 0,
+     "House": 3320000,
+     "Senate": 3320000,
+     "Conference": 3320000
+    },
+    "text": "Increase funds for Georgia Memory Net for service and treatment expansion."
+   },
+   "30.6.5": {
+    "program": "Criminal Justice Coordinating Council: Council of",
+    "agency": "Investigation, Georgia Bureau of",
+    "page": 98,
+    "amounts": {
+     "Governor": 0,
+     "House": 93602,
+     "Senate": 93602,
+     "Conference": 93602
+    },
+    "text": "Increase funds for a veterans treatment court in Rockdale county."
+   },
+   "30.7.3": {
+    "program": "Criminal Justice Coordinating Council: Family Violence",
+    "agency": "Investigation, Georgia Bureau of",
+    "page": 99,
+    "amounts": {
+     "Governor": 0,
+     "House": 9400000,
+     "Senate": 9400000,
+     "Conference": 9400000
+    },
+    "text": "Increase funds for domestic violence shelters to support vulnerable men, women, and children seeking refuge from violence."
+   },
+   "30.7.4": {
+    "program": "Criminal Justice Coordinating Council: Family Violence",
+    "agency": "Investigation, Georgia Bureau of",
+    "page": 99,
+    "amounts": {
+     "Governor": 0,
+     "House": 3300166,
+     "Senate": 3300166,
+     "Conference": 3300166
+    },
+    "text": "Increase funds for sexual assault centers to support vulnerable men, women, and children."
+   },
+   "30.7.5": {
+    "program": "Criminal Justice Coordinating Council: Family Violence",
+    "agency": "Investigation, Georgia Bureau of",
+    "page": 99,
+    "amounts": {
+     "Governor": 0,
+     "House": 1821946,
+     "Senate": 1821946,
+     "Conference": 1821946
+    },
+    "text": "Transfer funds ($1,000,000) from the Department of Human Services to Criminal Justice Coordinating Council: Family Violence program and increase funds ($821,946) for child advocacy centers."
+   },
+   "30.7.6": {
+    "program": "Criminal Justice Coordinating Council: Family Violence",
+    "agency": "Investigation, Georgia Bureau of",
+    "page": 99,
+    "amounts": {
+     "Governor": 0,
+     "House": 5273778,
+     "Senate": 5273778,
+     "Conference": 5273778
+    },
+    "text": "Transfer funds from the Criminal Justice Coordinating Council program ($3,125,000) and increase funds for child advocacy centers to support vulnerable children."
+   },
+   "30.7.7": {
+    "program": "Criminal Justice Coordinating Council: Family Violence",
+    "agency": "Investigation, Georgia Bureau of",
+    "page": 99,
+    "amounts": {
+     "Governor": 0,
+     "House": 912641,
+     "Senate": 912641,
+     "Conference": 912641
+    },
+    "text": "Increase funds for eight child advocacy centers and 20 satellite child advocacy centers not receiving state funding."
+   },
+   "38.1.6": {
+    "program": "Adolescent and Adult Health Promotion",
+    "agency": "Public Health, Department of",
+    "page": 114,
+    "amounts": {
+     "Governor": 0,
+     "House": 561000,
+     "Senate": 0,
+     "Conference": 247587
+    },
+    "text": "Provide funds and recognize $1,752,413 in base funds for the Sickle Cell Foundation of Georgia.(S:No) (CC:Provide funds and recognize $1,752,413 in base funds for the Sickle Cell Foundation of Georgia.)"
+   },
+   "38.4.8": {
+    "program": "Emergency Preparedness/Trauma System Improvement",
+    "agency": "Public Health, Department of",
+    "page": 115,
+    "amounts": {
+     "Governor": 0,
+     "House": 1500000,
+     "Senate": 0,
+     "Conference": 750000
+    },
+    "text": "Provide funds to sustain core clinical staff who operate the Trauma Recovery Center.(S:No) (CC:Provide funds to sustain core clinical staff who operate the Trauma Recovery Center.)"
+   },
+   "38.5.7": {
+    "program": "Epidemiology",
+    "agency": "Public Health, Department of",
+    "page": 115,
+    "amounts": {
+     "Governor": 0,
+     "House": 280000,
+     "Senate": 140000,
+     "Conference": 140000
+    },
+    "text": "Provide funds to the Georgia Poison Center."
+   },
+   "39.10.10": {
+    "program": "Georgia Peace Officer Standards and Training Council",
+    "agency": "Public Safety, Department of",
+    "page": 123,
+    "amounts": {
+     "Governor": 0,
+     "House": 634989,
+     "Senate": 0,
+     "Conference": 300000
+    },
+    "text": "Increase funds for statutory training for the Chiefs of Police ($309,979) and Georgia Sheriffs' Association ($325,000).(S:No; Recognize funding for statutory training for the Chiefs of Police and Georgia Sheriffs' Association in amended budgets.) (CC:Increase funds for statutory training.)"
+   },
+   "41.9.3": {
+    "program": "Georgia Research Alliance",
+    "agency": "Regents, University System of Georgia Board of",
+    "page": 129,
+    "amounts": {
+     "Governor": 0,
+     "House": 4871918,
+     "Senate": 3671918,
+     "Conference": 3671918
+    },
+    "text": "Provide additional funds to Georgia Research Alliance (GRA) member institutions and expand membership to two additional institutions."
+   },
+   "41.15.6": {
+    "program": "Public Service/Special Funding Initiatives",
+    "agency": "Regents, University System of Georgia Board of",
+    "page": 131,
+    "amounts": {
+     "Governor": 0,
+     "House": 0,
+     "Senate": 8333333,
+     "Conference": 8333333
+    },
+    "text": "Increase funds to strengthen research infrastructure and expand clinical trial capacity at the Georgia Cancer Center at Augusta University."
+   },
+   "41.15.8": {
+    "program": "Public Service/Special Funding Initiatives",
+    "agency": "Regents, University System of Georgia Board of",
+    "page": 131,
+    "amounts": {
+     "Governor": 0,
+     "House": 0,
+     "Senate": 0,
+     "Conference": 1000000
+    },
+    "text": "Increase funds for security and amenities at the State Botanical Garden."
+   },
+   "46.5.10": {
+    "program": "Technical Education",
+    "agency": "Technical College System of Georgia",
+    "page": 148,
+    "amounts": {
+     "Governor": 0,
+     "House": 950000,
+     "Senate": 950000,
+     "Conference": 950000
+    },
+    "text": "Provide one-time funds for start-up costs associated with aviation welding programming at Southern Crescent Technical College to support the aerospace community in the region."
+   },
+   "46.5.11": {
+    "program": "Technical Education",
+    "agency": "Technical College System of Georgia",
+    "page": 148,
+    "amounts": {
+     "Governor": 0,
+     "House": 2615950,
+     "Senate": 5000000,
+     "Conference": 5000000
+    },
+    "text": "Increase funds for equipment needs at Central Georgia Technical College to support Georgia's healthcare workforce. (CC:Increase funds for equipment needs at Central Georgia Technical College to support Georgia's healthcare workforce and reflect project completion.)"
+   }
+  }
+ },
+ "FY2025": {
+  "items_read": 1759,
+  "totals_checked": 283,
+  "mismatched": [],
+  "items": {
+   "15.4.4": {
+    "program": "Adult Forensic Services",
+    "agency": "Behavioral Health and Developmental Disabilities,",
+    "page": 26,
+    "amounts": {
+     "Governor": 0,
+     "House": 1993384,
+     "Senate": 1993384,
+     "Conference": 1993384
+    },
+    "text": "Increase funds for an additional 30-bed jail-based competency restoration program pilot in Dodge County."
+   },
+   "15.4.5": {
+    "program": "Adult Forensic Services",
+    "agency": "Behavioral Health and Developmental Disabilities,",
+    "page": 26,
+    "amounts": {
+     "Governor": 0,
+     "House": 1250000,
+     "Senate": 0,
+     "Conference": 500000
+    },
+    "text": "Increase funds for the expansion of the Cobb County jail-based restoration program.(S:No; The Senate is not confident that the provider will remain even at the current $125,000 per-bed proposed rate.) (CC:Increase funds for the expansion of jail-based restoration programs.)"
+   },
+   "15.5.7": {
+    "program": "Adult Mental Health Services",
+    "agency": "Behavioral Health and Developmental Disabilities,",
+    "page": 27,
+    "amounts": {
+     "Governor": 3792613,
+     "House": 5688919,
+     "Senate": 3792613,
+     "Conference": 3792613
+    },
+    "text": "Increase funds to annualize the operations of a behavioral health crisis center in Fulton County."
+   },
+   "15.5.8": {
+    "program": "Adult Mental Health Services",
+    "agency": "Behavioral Health and Developmental Disabilities,",
+    "page": 27,
+    "amounts": {
+     "Governor": 1586056,
+     "House": 1586056,
+     "Senate": 1586056,
+     "Conference": 1586056
+    },
+    "text": "Increase funds to annualize the operations of a behavioral health crisis center for the Community Service Board of Middle Georgia in Dublin."
+   },
+   "15.5.9": {
+    "program": "Adult Mental Health Services",
+    "agency": "Behavioral Health and Developmental Disabilities,",
+    "page": 27,
+    "amounts": {
+     "Governor": 1221116,
+     "House": 1221116,
+     "Senate": 1221116,
+     "Conference": 1221116
+    },
+    "text": "Increase funds to annualize the operations of a behavioral health crisis center for Serenity Behavioral Health Systems in Augusta."
+   },
+   "15.9.5": {
+    "program": "Child and Adolescent Mental Health Services",
+    "agency": "Behavioral Health and Developmental Disabilities,",
+    "page": 29,
+    "amounts": {
+     "Governor": 0,
+     "House": 225795,
+     "Senate": 0,
+     "Conference": 125000
+    },
+    "text": "Increase funds for operations of the new Gateway child and adolescent crisis stabilization unit in Savannah.(S:No)"
+   },
+   "16.12.2": {
+    "program": "Payments to Georgia Environmental Finance Authority",
+    "agency": "Community Affairs, Department of",
+    "page": 32,
+    "amounts": {
+     "Governor": 0,
+     "House": 100000,
+     "Senate": 0,
+     "Conference": 0
+    },
+    "text": "Increase funds for the Metropolitan North Georgia Water Planning District.(S:No) (CC:No)"
+   },
+   "17.4.6": {
+    "program": "Health Care Access and Improvement",
+    "agency": "Community Health, Department of",
+    "page": 36,
+    "amounts": {
+     "Governor": 0,
+     "House": 750000,
+     "Senate": 750000,
+     "Conference": 750000
+    },
+    "text": "Provide funds for three federally qualified health center start-up grants for primary care in Union County, behavioral health expansion in Cobb County, and a dental service expansion for multiple counties."
+   },
+   "17.13.1": {
+    "program": "Georgia Board of Health Care Workforce: Mercer",
+    "agency": "Community Health, Department of",
+    "page": 42,
+    "amounts": {
+     "Governor": 850055,
+     "House": 850055,
+     "Senate": 850055,
+     "Conference": 850055
+    },
+    "text": "Increase funds for the fifth year of the seven-year plan for Mercer School of Medicine's medical school campus in Columbus."
+   },
+   "17.13.2": {
+    "program": "Georgia Board of Health Care Workforce: Mercer",
+    "agency": "Community Health, Department of",
+    "page": 42,
+    "amounts": {
+     "Governor": 0,
+     "House": 150000,
+     "Senate": 75000,
+     "Conference": 75000
+    },
+    "text": "Provide one-time funds for the expansion of the Valdosta Campus.(S:Increase funds to provide one-time matching funds to recognize private fundraising for the expansion of the Valdosta Campus.) (CC:Increase funds to provide one- time matching funds to recognize private fundraising for the expansion of the Valdosta Campus.)"
+   },
+   "24.1.10": {
+    "program": "Agricultural Education",
+    "agency": "Education, Department of Gov's",
+    "page": 58,
+    "amounts": {
+     "Governor": 0,
+     "House": 192000,
+     "Senate": 96000,
+     "Conference": 192000
+    },
+    "text": "Increase funds for two young farmer positions in Barrow and Peach counties.(S:Increase funds for one young farmer position in Peach County.) (CC:Increase funds for two young farmer positions in Barrow and Peach counties.)"
+   },
+   "24.3.7": {
+    "program": "Central Office",
+    "agency": "Education, Department of Gov's",
+    "page": 59,
+    "amounts": {
+     "Governor": 0,
+     "House": 200000,
+     "Senate": 100000,
+     "Conference": 100000
+    },
+    "text": "Provide funds for adaptive sports program.(S:Increase funds to increase the base funding by 33% for an adaptive sports program.) (CC:Increase funds to increase the base funding by 33% for an adaptive sports program.)"
+   },
+   "24.5.1": {
+    "program": "Communities in Schools",
+    "agency": "Education, Department of Gov's",
+    "page": 60,
+    "amounts": {
+     "Governor": 0,
+     "House": 1579900,
+     "Senate": 1579900,
+     "Conference": 1000000
+    },
+    "text": "Increase funds to leverage matching grant funds for program expansion.(S:Provide one-time funding to leverage matching grant funds for program expansion.) (CC:Provide one-time funding to leverage matching grant funds for program expansion.)"
+   },
+   "27.11.9": {
+    "program": "Governor's Office of Student Achievement",
+    "agency": "Governor, Office of the",
+    "page": 75,
+    "amounts": {
+     "Governor": 0,
+     "House": 0,
+     "Senate": 500000,
+     "Conference": 0
+    },
+    "text": "Increase funds for the Literacy Lab. (CC:No)"
+   },
+   "28.2.3": {
+    "program": "Child Abuse and Neglect Prevention",
+    "agency": "Human Services, Department of",
+    "page": 76,
+    "amounts": {
+     "Governor": 0,
+     "House": 0,
+     "Senate": 0,
+     "Conference": 1000000
+    },
+    "text": "Increase funds for child advocacy centers to expand mental health services and forensic interviewing for children who have experienced abuse, neglect, exploitation, and trafficking."
+   },
+   "28.8.5": {
+    "program": "Elder Community Living Services",
+    "agency": "Human Services, Department of",
+    "page": 78,
+    "amounts": {
+     "Governor": 0,
+     "House": 0,
+     "Senate": 225000,
+     "Conference": 225000
+    },
+    "text": "Increase funds for Georgia Memory Net to extend brain health awareness campaign to younger audiences, specifically those aged 40 and above."
+   },
+   "28.24.1": {
+    "program": "Safe Harbor for Sexually Exploited Children Fund",
+    "agency": "Human Services, Department of",
+    "page": 81,
+    "amounts": {
+     "Governor": 4746840,
+     "House": 4746840,
+     "Senate": 4746840,
+     "Conference": 4746840
+    },
+    "text": "Increase funds for the full cost of the Gwinnett Commercial Sexual Exploitation Recovery Center funded by HB 19 (2023 Session)."
+   },
+   "30.8.6": {
+    "program": "Criminal Justice Coordinating Council: Family Violence",
+    "agency": "Investigation, Georgia Bureau of",
+    "page": 89,
+    "amounts": {
+     "Governor": 0,
+     "House": 4014296,
+     "Senate": 4014296,
+     "Conference": 4379232
+    },
+    "text": "Provide funds for sexual assault nurse examiner (SANE) coordinators and improve access to SANE resources for sexual assault centers."
+   },
+   "30.8.7": {
+    "program": "Criminal Justice Coordinating Council: Family Violence",
+    "agency": "Investigation, Georgia Bureau of",
+    "page": 89,
+    "amounts": {
+     "Governor": 0,
+     "House": 895785,
+     "Senate": 895785,
+     "Conference": 895785
+    },
+    "text": "Increase funds for six sexual assault centers ($325,740) and 21 satellite sexual assault centers ($570,045)."
+   },
+   "34.1.5": {
+    "program": "Coastal Resources",
+    "agency": "Natural Resources, Department of Gov's",
+    "page": 96,
+    "amounts": {
+     "Governor": 0,
+     "House": 0,
+     "Senate": 2000000,
+     "Conference": 4000000
+    },
+    "text": "Increase funds for one-time funding for Tybee Island beach restoration."
+   },
+   "38.5.6": {
+    "program": "Epidemiology",
+    "agency": "Public Health, Department of",
+    "page": 105,
+    "amounts": {
+     "Governor": 0,
+     "House": 358931,
+     "Senate": 130000,
+     "Conference": 130000
+    },
+    "text": "Provide funds for the Georgia Poison Center."
+   },
+   "39.9.9": {
+    "program": "Georgia Peace Officer Standards and Training Council",
+    "agency": "Public Safety, Department of",
+    "page": 112,
+    "amounts": {
+     "Governor": 0,
+     "House": 200000,
+     "Senate": 0,
+     "Conference": 100000
+    },
+    "text": "Provide additional funds for Georgia Association of Chiefs of Police sponsored training ($80,972) and Sheriffs' Training Academy ($119,028).(S:No; Maintain traditional inclusion of funding in the Amended FY 2025 budget as actual program participant counts become known.) (CC:Provide additional funds for Georgia Association of Chiefs of Police sponsored training and Sheriffs' Training Academy.)"
+   },
+   "47.15.4": {
+    "program": "Transit",
+    "agency": "Transportation, Department of Gov's",
+    "page": 141,
+    "amounts": {
+     "Governor": 0,
+     "House": 0,
+     "Senate": 0,
+     "Conference": 500000
+    },
+    "text": "Provide one-time funds for Chatham area transit infrastructure."
+   }
+  }
+ },
+ "FY2023": {
+  "items_read": 1872,
+  "totals_checked": 368,
+  "mismatched": [],
+  "items": {
+   "13.3.7": {
+    "program": "Departmental Administration (DOA)",
+    "agency": "Agriculture, Department of Gov's",
+    "page": 22,
+    "amounts": {
+     "Governor": 800000,
+     "House": 800000,
+     "Senate": 800000,
+     "Conference": 800000
+    },
+    "text": "Provide funds and recognize matching funds for the Georgia Grown Farm to Food Bank program to combat agricultural waste and address fresh produce shortages in regional food banks. (Total Funds:"
+   },
+   "15.1.6": {
+    "program": "Adult Addictive Diseases Services",
+    "agency": "Behavioral Health and Developmental Disabilities,",
+    "page": 27,
+    "amounts": {
+     "Governor": 0,
+     "House": 0,
+     "Senate": 50000,
+     "Conference": 50000
+    },
+    "text": "Increase funds for Hope House to support addiction recovery services."
+   },
+   "15.5.6": {
+    "program": "Adult Mental Health Services",
+    "agency": "Behavioral Health and Developmental Disabilities,",
+    "page": 29,
+    "amounts": {
+     "Governor": 3792613,
+     "House": 3792613,
+     "Senate": 3792613,
+     "Conference": 3792613
+    },
+    "text": "Increase funds to convert an existing 16-bed crisis stabilization unit in Augusta to a 24-bed and 16 temporary observation chair behavioral health crisis center."
+   },
+   "15.5.7": {
+    "program": "Adult Mental Health Services",
+    "agency": "Behavioral Health and Developmental Disabilities,",
+    "page": 29,
+    "amounts": {
+     "Governor": 2383911,
+     "House": 2383911,
+     "Senate": 3117423,
+     "Conference": 3117423
+    },
+    "text": "Increase funds for the operational costs of 13 additional crisis stabilization unit beds at The Bradley Center of St. Francis Hospital. (S:Increase funds for the operational costs of 17 additional crisis stabilization unit beds at The Bradley Center of St. Francis Hospital.) (CC:Increase funds for the operational costs of 17 additional crisis stabilization unit beds at The Bradley Center of St. Francis Hospital.)"
+   },
+   "15.5.23": {
+    "program": "Adult Mental Health Services",
+    "agency": "Behavioral Health and Developmental Disabilities,",
+    "page": 30,
+    "amounts": {
+     "Governor": 0,
+     "House": 6300000,
+     "Senate": 2000000,
+     "Conference": 6300000
+    },
+    "text": "Increase funds for the new 18-bed adult medical psychiatric unit at Grady Memorial Hospital. (S:Increase funds for one-time startup costs for reopening an 18-bed adult medical psychiatric unit at Grady Memorial Hospital.) (CC:Increase funds for the new 18-bed adult medical psychiatric unit at Grady Memorial Hospital.)"
+   },
+   "15.7.4": {
+    "program": "Child and Adolescent Developmental Disabilities",
+    "agency": "Behavioral Health and Developmental Disabilities,",
+    "page": 30,
+    "amounts": {
+     "Governor": 0,
+     "House": 600000,
+     "Senate": 600000,
+     "Conference": 600000
+    },
+    "text": "Provide funds to Extra Special People (ESP) to expand services."
+   },
+   "15.7.6": {
+    "program": "Child and Adolescent Developmental Disabilities",
+    "agency": "Behavioral Health and Developmental Disabilities,",
+    "page": 31,
+    "amounts": {
+     "Governor": 0,
+     "House": 100000,
+     "Senate": 200000,
+     "Conference": 200000
+    },
+    "text": "Provide funds for Matthew Reardon Center for Autism."
+   },
+   "16.12.1": {
+    "program": "Payments to Georgia Environmental Finance Authority",
+    "agency": "Community Affairs, Department of Gov's",
+    "page": 37,
+    "amounts": {
+     "Governor": 0,
+     "House": 110000,
+     "Senate": 110000,
+     "Conference": 110000
+    },
+    "text": "Provide funds for the Resource Conservation and Development Councils."
+   },
+   "16.12.2": {
+    "program": "Payments to Georgia Environmental Finance Authority",
+    "agency": "Community Affairs, Department of Gov's",
+    "page": 37,
+    "amounts": {
+     "Governor": 0,
+     "House": 250000,
+     "Senate": 250000,
+     "Conference": 250000
+    },
+    "text": "Provide funds for the Georgia Rural Water Association to meet additional demands of state emergency response and resource fulfillment needs."
+   },
+   "17.4.6": {
+    "program": "Health Care Access and Improvement",
+    "agency": "Community Health, Department of Gov's",
+    "page": 39,
+    "amounts": {
+     "Governor": 0,
+     "House": 500000,
+     "Senate": 500000,
+     "Conference": 500000
+    },
+    "text": "Provide funds for two federally qualified health center behavioral health expansion start-up grants at Coastal Community Health Services and South Central Primary Care."
+   },
+   "17.12.4": {
+    "program": "HB 81",
+    "agency": "Community Health, Department of Gov's",
+    "page": 43,
+    "amounts": {
+     "Governor": 0,
+     "House": 350000,
+     "Senate": 150000,
+     "Conference": 350000
+    },
+    "text": "Provide funds to support a new residency program at Archbold Medical Center."
+   },
+   "17.12.5": {
+    "program": "HB 81",
+    "agency": "Community Health, Department of Gov's",
+    "page": 43,
+    "amounts": {
+     "Governor": 0,
+     "House": 375000,
+     "Senate": 250000,
+     "Conference": 250000
+    },
+    "text": "Provide funds for fellowship positions at Augusta University for gynecologic oncology, public health- focused medicine, and rural primary care. (S:Increase funds for fellowship positions at Augusta University for gynecologic oncology and rural primary care.) (CC:Increase funds for fellowship positions at Augusta University for gynecologic oncology and rural primary care.)"
+   },
+   "17.12.7": {
+    "program": "HB 81",
+    "agency": "Community Health, Department of Gov's",
+    "page": 43,
+    "amounts": {
+     "Governor": 0,
+     "House": 50000,
+     "Senate": 0,
+     "Conference": 0
+    },
+    "text": "Utilize existing funds ($150,000) and provide funds for Southern Regional Medical Center for continued planning and start-up of a new residency program. (S:Yes; Utilize existing funds ($150,000) for Southern Regional Medical Center for continued planning and start-up of a new residency program.) (CC:Yes; Utilize existing funds ($150,000) for Southern Regional Medical Center for continued planning and start-up of a new residency program.)"
+   },
+   "17.12.8": {
+    "program": "HB 81",
+    "agency": "Community Health, Department of Gov's",
+    "page": 43,
+    "amounts": {
+     "Governor": 0,
+     "House": 50000,
+     "Senate": 0,
+     "Conference": 0
+    },
+    "text": "Utilize existing funds ($150,000) and provide funds for Southeast Georgia Health Systems for continued planning and start-up of a new residency program. (S:Yes; Utilize existing funds ($150,000) for Southeast Georgia Health Systems for continued planning and start-up of a new residency program.) (CC:Yes; Utilize existing funds ($150,000) for Southeast Georgia Health Systems for continued planning and start- up of a new residency program.)"
+   },
+   "17.12.9": {
+    "program": "HB 81",
+    "agency": "Community Health, Department of Gov's",
+    "page": 43,
+    "amounts": {
+     "Governor": 0,
+     "House": 109323,
+     "Senate": 109323,
+     "Conference": 109323
+    },
+    "text": "Provide capitation funds for seven residency slots at Emory University."
+   },
+   "17.12.10": {
+    "program": "HB 81",
+    "agency": "Community Health, Department of Gov's",
+    "page": 43,
+    "amounts": {
+     "Governor": 0,
+     "House": 0,
+     "Senate": 150000,
+     "Conference": 150000
+    },
+    "text": "Increase funds for Memorial Health Meadows Hospital for planning and start-up of a new residency fellowship program."
+   },
+   "17.12.11": {
+    "program": "HB 81",
+    "agency": "Community Health, Department of Gov's",
+    "page": 43,
+    "amounts": {
+     "Governor": 0,
+     "House": 0,
+     "Senate": 150000,
+     "Conference": 150000
+    },
+    "text": "Increase funds for Coffee Regional Hospital for planning and start-up of a new residency program."
+   },
+   "17.13.1": {
+    "program": "HB 81",
+    "agency": "Community Health, Department of Gov's",
+    "page": 43,
+    "amounts": {
+     "Governor": 1073231,
+     "House": 1073231,
+     "Senate": 1073231,
+     "Conference": 1073231
+    },
+    "text": "Increase funds for the third year of the seven-year plan for Mercer School of Medicine's medical school campus in Columbus."
+   },
+   "17.14.1": {
+    "program": "HB 81",
+    "agency": "Community Health, Department of Gov's",
+    "page": 43,
+    "amounts": {
+     "Governor": 0,
+     "House": 2000000,
+     "Senate": 0,
+     "Conference": 0
+    },
+    "text": "Provide funds for the start-up and operating support for the new nursing program at Morehouse School of Medicine. (S:No) (CC:No)"
+   },
+   "17.14.3": {
+    "program": "HB 81",
+    "agency": "Community Health, Department of Gov's",
+    "page": 43,
+    "amounts": {
+     "Governor": 0,
+     "House": 0,
+     "Senate": 0,
+     "Conference": 3000000
+    },
+    "text": "Increase funds for Morehouse School of Medicine clinical campus expansion."
+   },
+   "17.16.1": {
+    "program": "HB 81",
+    "agency": "Community Health, Department of Gov's",
+    "page": 44,
+    "amounts": {
+     "Governor": 0,
+     "House": 375000,
+     "Senate": 375000,
+     "Conference": 375000
+    },
+    "text": "Provide funds for the Philadelphia College of Osteopathic Medicine South Georgia campus to support growth."
+   },
+   "23.9.5": {
+    "program": "Tourism",
+    "agency": "Economic Development, Department of Gov's",
+    "page": 60,
+    "amounts": {
+     "Governor": 0,
+     "House": 2800000,
+     "Senate": 1800000,
+     "Conference": 2800000
+    },
+    "text": "Provide one-time funds for the National Infantry Museum."
+   },
+   "23.9.6": {
+    "program": "Tourism",
+    "agency": "Economic Development, Department of Gov's",
+    "page": 60,
+    "amounts": {
+     "Governor": 0,
+     "House": 500000,
+     "Senate": 250000,
+     "Conference": 250000
+    },
+    "text": "Provide one-time funds to the Georgia World Congress Center Authority for public safety and security expenses associated with hosting the Federation International de Football Association (FIFA) World Cup in 2024. (S:Upon selection, provide one-time funds to the Georgia World Congress Center Authority for public safety and security expenses associated with hosting the Federation International de Football (FIFA) World Cup in 2026.) (CC:Upon selection, provide one-time funds to the Georgia World Congress Center Authority for public safety and security expenses associated with hosting the Federation International de Football (FIFA) World Cup in 2026.)"
+   },
+   "23.9.7": {
+    "program": "Tourism",
+    "agency": "Economic Development, Department of Gov's",
+    "page": 60,
+    "amounts": {
+     "Governor": 0,
+     "House": 0,
+     "Senate": 7000000,
+     "Conference": 7000000
+    },
+    "text": "Provide one-time funds for Georgia World Congress Center Authority renovations."
+   },
+   "23.9.8": {
+    "program": "Tourism",
+    "agency": "Economic Development, Department of Gov's",
+    "page": 60,
+    "amounts": {
+     "Governor": 0,
+     "House": 470251,
+     "Senate": 470251,
+     "Conference": 470251
+    },
+    "text": "Provide one-time funds for the Martin Luther King Jr. Center for Nonviolent Social Change for facilities improvements and educational exhibits and utilize $270,000 in current funding."
+   },
+   "24.1.11": {
+    "program": "Agricultural Education",
+    "agency": "Education, Department of Gov's",
+    "page": 62,
+    "amounts": {
+     "Governor": 0,
+     "House": 100000,
+     "Senate": 0,
+     "Conference": 100000
+    },
+    "text": "Provide funds for a Young Farmer program in Floyd County, and additional funds to the Young Farmer programs in Banks County, Barrow County, and Pelham City. (S:Yes; Utilize existing funds from underutilized Young Farmer programs.) (CC:Yes; Provide funds for a Young Farmer program in Floyd County, and additional funds to the Young Farmer programs in Banks County, Barrow County, and Pelham City.)"
+   },
+   "24.1.12": {
+    "program": "Agricultural Education",
+    "agency": "Education, Department of Gov's",
+    "page": 62,
+    "amounts": {
+     "Governor": 0,
+     "House": 140000,
+     "Senate": 100000,
+     "Conference": 140000
+    },
+    "text": "Provide funds for an additional Georgia FFA Association staff member and two agricultural education support staff. (S:Increase funds for grants to the Georgia FFA Association.) (CC:Increase funds for contracts to the Georgia FFA Association.)"
+   },
+   "24.1.13": {
+    "program": "Agricultural Education",
+    "agency": "Education, Department of Gov's",
+    "page": 62,
+    "amounts": {
+     "Governor": 0,
+     "House": 0,
+     "Senate": 90000,
+     "Conference": 90000
+    },
+    "text": "Increase funds for a greenhouse in Calhoun County."
+   },
+   "24.3.7": {
+    "program": "Central Office",
+    "agency": "Education, Department of Gov's",
+    "page": 63,
+    "amounts": {
+     "Governor": 0,
+     "House": 150000,
+     "Senate": 150000,
+     "Conference": 150000
+    },
+    "text": "Increase funds for the American Association of Adapted Sports program."
+   },
+   "24.10.7": {
+    "program": "Information Technology Services",
+    "agency": "Education, Department of Gov's",
+    "page": 66,
+    "amounts": {
+     "Governor": 0,
+     "House": 0,
+     "Senate": 500000,
+     "Conference": 0
+    },
+    "text": "Provide one-time funding for an E-rate match for Meriwether County. (CC:No)"
+   },
+   "28.4.9": {
+    "program": "Child Welfare Services",
+    "agency": "Human Services, Department of Gov's",
+    "page": 81,
+    "amounts": {
+     "Governor": 0,
+     "House": 200000,
+     "Senate": 400000,
+     "Conference": 200000
+    },
+    "text": "Increase funds to the Court Appointed Special Advocates (CASA) to enhance statewide capacity."
+   },
+   "28.23.11": {
+    "program": "HB 81",
+    "agency": "Human Services, Department of Gov's",
+    "page": 86,
+    "amounts": {
+     "Governor": 0,
+     "House": 54000,
+     "Senate": 54000,
+     "Conference": 54000
+    },
+    "text": "Restore funds for Georgia Radio Reading Service."
+   },
+   "28.23.12": {
+    "program": "HB 81",
+    "agency": "Human Services, Department of Gov's",
+    "page": 86,
+    "amounts": {
+     "Governor": 0,
+     "House": 0,
+     "Senate": 100000,
+     "Conference": 0
+    },
+    "text": "Increase funds for Friends of Disabled Adults and Children (FODAC) to expand support services. (CC:Yes; Utilize existing funds for Friends of Disabled Adults and Children (FODAC) to expand support services.)"
+   },
+   "30.8.1": {
+    "program": "Criminal Justice Coordinating Council: Family Violence",
+    "agency": "Investigation, Georgia Bureau of Gov's",
+    "page": 94,
+    "amounts": {
+     "Governor": 53598,
+     "House": 53598,
+     "Senate": 53598,
+     "Conference": 53598
+    },
+    "text": "Increase funds for six partially-funded sexual assault centers to equalize their funding with the other 22 sexual assault centers."
+   },
+   "34.7.8": {
+    "program": "Parks Recreation and Historic Sites",
+    "agency": "Natural Resources, Department of Gov's",
+    "page": 103,
+    "amounts": {
+     "Governor": 0,
+     "House": 300000,
+     "Senate": 300000,
+     "Conference": 300000
+    },
+    "text": "Provide funds to the Southwest Georgia Railroad Excursion Authority for the historic SAM Shortline Railroad."
+   },
+   "34.7.9": {
+    "program": "Parks Recreation and Historic Sites",
+    "agency": "Natural Resources, Department of Gov's",
+    "page": 103,
+    "amounts": {
+     "Governor": 0,
+     "House": 0,
+     "Senate": 0,
+     "Conference": 45000
+    },
+    "text": "Provide funds for Georgia State Games Commission."
+   },
+   "38.1.6": {
+    "program": "Adolescent and Adult Health Promotion",
+    "agency": "Public Health, Department of Gov's",
+    "page": 110,
+    "amounts": {
+     "Governor": 0,
+     "House": 265869,
+     "Senate": 265869,
+     "Conference": 538738
+    },
+    "text": "Provide funds for the Sickle Cell Foundation to support care coordination and expanded access to testing in rural areas."
+   },
+   "38.4.6": {
+    "program": "Emergency Preparedness/Trauma System Improvement",
+    "agency": "Public Health, Department of Gov's",
+    "page": 111,
+    "amounts": {
+     "Governor": 0,
+     "House": 350000,
+     "Senate": 175000,
+     "Conference": 330000
+    },
+    "text": "Provide one-time funds for ambulance equipment and repair in McIntosh County. (S:Provide one-time funds for ambulance equipment and repair in McIntosh County and utilize existing county funds to match.) (CC:Provide one-time funds for ambulance equipment and repair in McIntosh County.)"
+   },
+   "38.4.8": {
+    "program": "Emergency Preparedness/Trauma System Improvement",
+    "agency": "Public Health, Department of Gov's",
+    "page": 111,
+    "amounts": {
+     "Governor": 0,
+     "House": 0,
+     "Senate": 0,
+     "Conference": 20000
+    },
+    "text": "Increase funds for fire protection services on Hird Island, McIntosh County."
+   },
+   "41.15.8": {
+    "program": "Public Service/Special Funding Initiatives",
+    "agency": "Regents, University System of Georgia Board of Gov's",
+    "page": 126,
+    "amounts": {
+     "Governor": 0,
+     "House": 0,
+     "Senate": 185000,
+     "Conference": 92500
+    },
+    "text": "Provide funds for the Georgia Aviation Hall of Fame at Middle Georgia State University."
+   }
+  }
+ },
+ "FY2026": {
+  "items_read": 382,
+  "totals_checked": 39,
+  "mismatched": [],
+  "items": {
+   "62.3": {
+    "program": "Adult Addictive Diseases Services",
+    "agency": "Behavioral Health and Developmental Disabilities,",
+    "page": 6,
+    "amounts": {
+     "Senate": 50000,
+     "Conference": 50000
+    },
+    "text": "Increase funds for Hope House. (CC:Increase funds for one-time funding for Hope House)"
+   },
+   "64.9": {
+    "program": "Adult Developmental Disabilities Services",
+    "agency": "Behavioral Health and Developmental Disabilities,",
+    "page": 6,
+    "amounts": {
+     "House": 100000,
+     "Senate": 0,
+     "Conference": 0
+    },
+    "text": "Increase funds for Citizen Advocacy to expand services. (CC:NO)"
+   },
+   "66.10": {
+    "program": "Adult Mental Health Services",
+    "agency": "Behavioral Health and Developmental Disabilities,",
+    "page": 7,
+    "amounts": {
+     "House": 9481532,
+     "Senate": 2370383,
+     "Conference": 9481532
+    },
+    "text": "Increase funds for a North Fulton behavioral health crisis center. (S:Increase funds for a partnership between a nonprofit and the North Fulton behavioral health crisis center)(CC:Increase funds for a North Fulton behavioral health crisis center)"
+   },
+   "94.10": {
+    "program": "Health Care Access and Improvement",
+    "agency": "Community Health, Department of",
+    "page": 9,
+    "amounts": {
+     "House": 100000,
+     "Senate": 0,
+     "Conference": 0
+    },
+    "text": "Increase funds to the Georgia Rural Health Association (GHRA) to support the advancement of access to rural health care. (CC:NO)"
+   },
+   "141.3": {
+    "program": "Tourism",
+    "agency": "Economic Development, Department of",
+    "page": 14,
+    "amounts": {
+     "House": 250000,
+     "Senate": 0,
+     "Conference": 125000
+    },
+    "text": "Increase funds for one-time funding for the Martin Luther King Jr. Center for Nonviolent Social Change for educational exhibits and marketing. (S:YES; Utilize existing funds ($500,000) for the Martin Luther King Jr. Center for Nonviolent Social Change for educational exhibits and marketing)(CC:Increase funds for one-time funding for the Martin Luther King Jr. Center for Nonviolent Social Change for educational exhibits and marketing)"
+   },
+   "141.4": {
+    "program": "Tourism",
+    "agency": "Economic Development, Department of",
+    "page": 15,
+    "amounts": {
+     "House": 7000000,
+     "Senate": 0,
+     "Conference": 0
+    },
+    "text": "Increase funds for the Georgia World Congress Center Authority to prepare for the execution of public safety and infrastructure costs related to the hosting of future major sporting events, including the Super Bowl 62 and 2031 NCAA Men's Final Four. (CC:NO)"
+   },
+   "142.7": {
+    "program": "Agricultural Education",
+    "agency": "Education, Department of",
+    "page": 15,
+    "amounts": {
+     "House": 100000,
+     "Senate": 100000,
+     "Conference": 100000
+    },
+    "text": "Increase funds for a Young Farmer position in Bibb County. (S and CC:Increase funds for a Young Farmer position in Bibb County and recognize total base funding of $4,857,659 for Young Farmers)"
+   },
+   "142.9": {
+    "program": "Agricultural Education",
+    "agency": "Education, Department of",
+    "page": 15,
+    "amounts": {
+     "House": 215710,
+     "Senate": 268157,
+     "Conference": 268157
+    },
+    "text": "Increase funds for camp-affiliated staff."
+   },
+   "144.4": {
+    "program": "Central Office",
+    "agency": "Education, Department of",
+    "page": 15,
+    "amounts": {
+     "House": 500000,
+     "Senate": 0,
+     "Conference": 0
+    },
+    "text": "Increase funds for Plasma Games. (CC:NO)"
+   },
+   "168.4": {
+    "program": "Technology/Career Education",
+    "agency": "Education, Department of",
+    "page": 19,
+    "amounts": {
+     "Governor": 383444,
+     "House": 383444,
+     "Senate": 0,
+     "Conference": 0
+    },
+    "text": "Increase funds for two full-time and two part-time positions and operations to sustain Great Promise Partnership operations as a part of work-based learning programs for at-risk students at the Department of Education. (S and CC:YES; Utilize existing funds to facilitate the move from federal grant funding to state general funds to sustain the Great Promise Partnership)"
+   },
+   "228.2": {
+    "program": "Criminal Justice Coordinating Council",
+    "agency": "Investigation, Georgia Bureau of",
+    "page": 22,
+    "amounts": {
+     "Governor": 400312,
+     "House": 400312,
+     "Senate": 0,
+     "Conference": 400312
+    },
+    "text": "Increase funds to offset the loss of American Rescue Plan Act (ARPA) funds to continue operations at the Receiving Hope Center. (S:YES; Utilize partner resources to offset the loss of American Rescue Plan Act (ARPA) funds to continue operations at the Receiving Hope Center)(CC:Increase funds to offset the loss of American Rescue Plan Act (ARPA) funds to continue operations at the Receiving Hope Center)"
+   },
+   "228.7": {
+    "program": "Criminal Justice Coordinating Council",
+    "agency": "Investigation, Georgia Bureau of",
+    "page": 22,
+    "amounts": {
+     "Conference": 250000
+    },
+    "text": "Increase funds for one-time funding for gang prevention activities in Chatham County."
+   },
+   "246.4": {
+    "program": "Parks, Recreation and Historic Sites",
+    "agency": "Natural Resources, Department of",
+    "page": 24,
+    "amounts": {
+     "House": 300000,
+     "Senate": 0,
+     "Conference": 300000
+    },
+    "text": "Increase funds for operations of the historic SAM shortline railroad. (CC:Increase funds for one-time funding for operations of the historic SAM shortline railroad)"
+   },
+   "262.4": {
+    "program": "Infant and Child Health Promotion",
+    "agency": "Public Health, Department of",
+    "page": 25,
+    "amounts": {
+     "House": 250000,
+     "Senate": 0,
+     "Conference": 50000
+    },
+    "text": "Increase funds for Reach Out and Read Georgia to provide children with books during well-visit appointments."
+   },
+   "277.3": {
+    "program": "Peace Officer Standards and Training Council,",
+    "agency": "Public Safety, Department of",
+    "page": 26,
+    "amounts": {
+     "House": 819000,
+     "Senate": 0,
+     "Conference": 0
+    },
+    "text": "Increase funds for the Chiefs of Police ($319,000) and Georgia Sheriffs' Association ($500,000) for state mandated training. (S and CC:NO; Recognize funds appropriated for the Chiefs of Police ($318,000) and the Georgia Sheriffs' Association ($325,000) in the Amended FY2025 budget)"
+   },
+   "278.8": {
+    "program": "Public Safety Training Center, Georgia",
+    "agency": "Public Safety, Department of",
+    "page": 26,
+    "amounts": {
+     "House": 150000,
+     "Senate": 0,
+     "Conference": 0
+    },
+    "text": "Increase funds for the North Central Georgia Law Enforcement Academy. (CC:NO)"
+   },
+   "300.5": {
+    "program": "Skidaway Institute of Oceanography",
+    "agency": "Regents, University System of Georgia",
+    "page": 28,
+    "amounts": {
+     "House": 326292,
+     "Senate": 0,
+     "Conference": 0
+    },
+    "text": "Increase funds to offset the austerity reduction for Skidaway Institute of Oceanography. (CC:NO)"
+   },
+   "364.1": {
+    "program": "Local Road Assistance Administration",
+    "agency": "Transportation, Department of",
+    "page": 30,
+    "amounts": {
+     "Senate": 2000000,
+     "Conference": 2000000
+    },
+    "text": "Increase funds for one-time funding for pedestrian safety and traffic improvements in the Cumberland Community Improvement District."
+   },
+   "380.93": {
+    "program": "Capital Projects Fund",
+    "agency": "Georgia State Financing and Investment Commission",
+    "page": 32,
+    "amounts": {
+     "House": 900000,
+     "Senate": 900000,
+     "Conference": 0
+    },
+    "text": "Increase funds for one-time funding for addition of the Shurling Library, Middle Georgia Regional Library System, Macon, Bibb County. (CC:NO)[Georgia Public Library Service, University System of Georgia Board of Regents]"
+   },
+   "380.94": {
+    "program": "Capital Projects Fund",
+    "agency": "Georgia State Financing and Investment Commission",
+    "page": 32,
+    "amounts": {
+     "House": 1500000,
+     "Senate": 1500000,
+     "Conference": 0
+    },
+    "text": "Increase funds for one-time funding for addition of the South Cobb Regional Library, Cobb County Library System, Mableton, Cobb County. (CC:NO)[Georgia Public Library Service, University System of Georgia Board of Regents]"
+   },
+   "380.97": {
+    "program": "Capital Projects Fund",
+    "agency": "Georgia State Financing and Investment Commission",
+    "page": 32,
+    "amounts": {
+     "House": 1000000,
+     "Senate": 1000000,
+     "Conference": 2000000
+    },
+    "text": "Increase funds for one-time funding for construction of the East Side Branch, Athens Regional Library System, Athens, Clarke County. [Georgia Public Library Service, University System of Georgia Board of Regents]"
+   }
+  }
+ },
+ "FY2024": {
+  "items_read": 305,
+  "totals_checked": 17,
+  "mismatched": [],
+  "items": {
+   "51.6": {
+    "program": "Departmental Administration (DOA)",
+    "agency": "Agriculture, Department of",
+    "page": 3,
+    "amounts": {
+     "Senate": 25000,
+     "Conference": 25000
+    },
+    "text": "Increase funds for the Georgia Grown Farm to Food Bank Program."
+   },
+   "64.7": {
+    "program": "Adult Mental Health Services",
+    "agency": "Behavioral Health and Developmental Disabilities,",
+    "page": 4,
+    "amounts": {
+     "Governor": 5688919,
+     "House": 6651470,
+     "Senate": 5688919,
+     "Conference": 6651470
+    },
+    "text": "Increase funds for a 15-bed and 18 temporary observation chair behavioral health crisis center in Fulton County. (H:Increase funds for a 24-bed and 16 temporary observation chair behavioral health crisis center in Fulton County)(S:Increase funds for a 15-bed and 18 temporary observation chair behavioral health crisis center in Fulton County)(CC:Increase funds for a 24-bed and 16 temporary observation chair behavioral health crisis center in Fulton County)"
+   },
+   "64.12": {
+    "program": "Adult Mental Health Services",
+    "agency": "Behavioral Health and Developmental Disabilities,",
+    "page": 4,
+    "amounts": {
+     "House": 4558493,
+     "Senate": 0,
+     "Conference": 0
+    },
+    "text": "Increase funds to convert a crisis stabilization unit at Highland Rivers to a 32-bed and 16 temporary observation chair behavioral health crisis center. (CC:NO)"
+   },
+   "64.14": {
+    "program": "Adult Mental Health Services",
+    "agency": "Behavioral Health and Developmental Disabilities,",
+    "page": 4,
+    "amounts": {
+     "House": 2774013,
+     "Senate": 0,
+     "Conference": 1407609
+    },
+    "text": "Increase funds for the Georgia Mental Health Consumer Network for peer services. (S:Utilize existing funds to maintain current funding levels for the Georgia Mental Health Consumer Network respite centers)(CC:Increase funds for the Georgia Mental Health Consumer Network for peer services)"
+   },
+   "64.18": {
+    "program": "Adult Mental Health Services",
+    "agency": "Behavioral Health and Developmental Disabilities,",
+    "page": 4,
+    "amounts": {
+     "House": 277519,
+     "Senate": 277519,
+     "Conference": 0
+    },
+    "text": "Increase funds to create a crisis response team at View Point Health. (S:Increase funds for crisis response teams)(CC:NO)"
+   },
+   "83.6": {
+    "program": "State Community Development Programs",
+    "agency": "Community Affairs, Department of",
+    "page": 5,
+    "amounts": {
+     "House": 200000,
+     "Senate": 0,
+     "Conference": 200000
+    },
+    "text": "Increase funds for the Helping Hands Ending Hunger program expansion to increase access to food,"
+   },
+   "83.7": {
+    "program": "State Community Development Programs",
+    "agency": "Community Affairs, Department of",
+    "page": 5,
+    "amounts": {
+     "House": 250000,
+     "Senate": 200000,
+     "Conference": 0
+    },
+    "text": "Increase funds for enhanced services in McIntosh County. (CC:NO)"
+   },
+   "91.5": {
+    "program": "Health Care Access and Improvement",
+    "agency": "Community Health, Department of",
+    "page": 6,
+    "amounts": {
+     "House": 750000,
+     "Senate": 500000,
+     "Conference": 500000
+    },
+    "text": "Increase funds for three federally qualified health center start-up grants for primary care in Union County, behavioral health expansion at Christ Community Health Services of Augusta, and a school-based health center in Emanuel County. (S:Increase funds for two federally qualified health center start-up grants)(CC:Increase funds for two federally qualified health center start-up grants for behavioral health expansion at Christ Community Health Services of Augusta and a school-based health center in Emanuel County)"
+   },
+   "91.7": {
+    "program": "Health Care Access and Improvement",
+    "agency": "Community Health, Department of",
+    "page": 6,
+    "amounts": {
+     "House": 500000,
+     "Senate": 950000,
+     "Conference": 950000
+    },
+    "text": "Increase funds for Mercy Care Atlanta to support increased patient volume."
+   },
+   "91.9": {
+    "program": "Health Care Access and Improvement",
+    "agency": "Community Health, Department of",
+    "page": 6,
+    "amounts": {
+     "House": 1237910,
+     "Senate": 0,
+     "Conference": 0
+    },
+    "text": "Increase funds for one-time funding for Colquitt Regional Medical Center for medical education training equipment and clinical space. (S:NO; Utilize anticipated increased funds from Directed Payment Program funding which exceeds requested amount for Colquitt Regional Medical Center for medical education training equipment and clinical space)(CC:NO)"
+   },
+   "91.10": {
+    "program": "Health Care Access and Improvement",
+    "agency": "Community Health, Department of",
+    "page": 7,
+    "amounts": {
+     "House": 425000,
+     "Senate": 0,
+     "Conference": 0
+    },
+    "text": "Increase funds for one-time funding for St. Francis Hospital to support graduate medical education facility expansion. (S:NO; Fund residency capitation for St. Francis Hospital in Georgia Board of Healthcare Workforce: Graduate Medical Education Program)(CC:NO)"
+   },
+   "91.11": {
+    "program": "Health Care Access and Improvement",
+    "agency": "Community Health, Department of",
+    "page": 7,
+    "amounts": {
+     "House": 1097538,
+     "Senate": 0,
+     "Conference": 0
+    },
+    "text": "Increase funds for Archbold Medical Center for infrastructure support for new residency programs. (S:NO; Utilize anticipated increased funds from Directed Payment Program funding which exceeds requested amount for Archbold Medical Center for medical education training equipment and clinical space)(CC:NO)"
+   },
+   "91.14": {
+    "program": "Health Care Access and Improvement",
+    "agency": "Community Health, Department of",
+    "page": 7,
+    "amounts": {
+     "Conference": 50000
+    },
+    "text": "Increase funds for the Georgia Council of Lupus Education and Awareness to support research, data collection, awareness, and education."
+   },
+   "99.7": {
+    "program": "Health Care Workforce, Georgia Board of:",
+    "agency": "Community Health, Department of",
+    "page": 9,
+    "amounts": {
+     "House": 648507,
+     "Senate": 216169,
+     "Conference": 432338
+    },
+    "text": "Increase funds for six child and adolescent psychiatry fellows at the Medical College of Georgia. (CC:Increase funds for child and adolescent psychiatry fellows at the Medical College of Georgia)"
+   },
+   "99.9": {
+    "program": "Health Care Workforce, Georgia Board of:",
+    "agency": "Community Health, Department of",
+    "page": 9,
+    "amounts": {
+     "Senate": 240000,
+     "Conference": 240000
+    },
+    "text": "Increase funds to support the start-up of a new rural OB/GYN graduate medical education program to address maternity care deserts in rural Georgia at Morehouse School of Medicine."
+   },
+   "101.4": {
+    "program": "Health Care Workforce, Georgia Board of:",
+    "agency": "Community Health, Department of",
+    "page": 9,
+    "amounts": {
+     "House": 1500000,
+     "Senate": 0,
+     "Conference": 1000000
+    },
+    "text": "Increase funds to support the increase of the Morehouse School of Medicine class size and expand rural clinical training."
+   },
+   "103.2": {
+    "program": "Health Care Workforce, Georgia Board of:",
+    "agency": "Community Health, Department of",
+    "page": 9,
+    "amounts": {
+     "House": 636341,
+     "Senate": 0,
+     "Conference": 0
+    },
+    "text": "Increase funds for Georgia medical student capitation payments to the Philadelphia College of Osteopathic Medicine (PCOM). (CC:NO)"
+   },
+   "144.10": {
+    "program": "Agricultural Education",
+    "agency": "Education, Department of",
+    "page": 12,
+    "amounts": {
+     "House": 288000,
+     "Senate": 96000,
+     "Conference": 288000
+    },
+    "text": "Increase funds for three young farmer positions in Barrow, Lowndes, and Hall counties. (S:Increase funds for an oversight position)(CC:Increase funds for two young farmer positions in Barrow and Hall Counties, and for an oversight position)"
+   },
+   "146.7": {
+    "program": "Central Office",
+    "agency": "Education, Department of",
+    "page": 12,
+    "amounts": {
+     "House": 3000000,
+     "Senate": 0,
+     "Conference": 0
+    },
+    "text": "Increase funds for Plasma Games statewide rollout and evaluate usage and effectiveness after one year. (CC:NO)"
+   },
+   "148.1": {
+    "program": "Communities in Schools",
+    "agency": "Education, Department of",
+    "page": 12,
+    "amounts": {
+     "House": 262000,
+     "Senate": 0,
+     "Conference": 262000
+    },
+    "text": "Increase funds for additional affiliates."
+   },
+   "185.5": {
+    "program": "Student Achievement, Governor’s Office of",
+    "agency": "Governor, Office of the",
+    "page": 14,
+    "amounts": {
+     "Senate": 1251108,
+     "Conference": 1250000
+    },
+    "text": "Increase funds for the Literacy Lab's Leading Men Fellowship program."
+   },
+   "212.6": {
+    "program": "Georgia Vocational Rehabilitation Agency:",
+    "agency": "Human Services, Department of",
+    "page": 15,
+    "amounts": {
+     "House": 128150,
+     "Senate": 128150,
+     "Conference": 128150
+    },
+    "text": "Increase funds for the Georgia Radio Reading Service. (S and CC:Increase funds and recognize base funds of $361,500 for Georgia Radio Reading Services)"
+   },
+   "227.1": {
+    "program": "Criminal Justice Coordinating Council: Family",
+    "agency": "Investigation, Georgia Bureau of",
+    "page": 16,
+    "amounts": {
+     "House": 2525796,
+     "Senate": 0,
+     "Conference": 1262898
+    },
+    "text": "Increase funds for sexual assault nurse examiner (SANE) coordinators and improve access to SANE resources for sexual assault centers."
+   },
+   "252.2": {
+    "program": "Adolescent and Adult Health Promotion",
+    "agency": "Public Health, Department of",
+    "page": 18,
+    "amounts": {
+     "House": 363675,
+     "Senate": 363675,
+     "Conference": 463675
+    },
+    "text": "Increase funds for the Sickle Cell Foundation of Georgia. (S:Increase funds and recognize $750,000 in"
+   },
+   "256.2": {
+    "program": "Epidemiology",
+    "agency": "Public Health, Department of",
+    "page": 18,
+    "amounts": {
+     "House": 250000,
+     "Senate": 150000,
+     "Conference": 150000
+    },
+    "text": "Increase funds for the Georgia Poison Center. (S and CC:Increase funds and recognize $1,222,519 in state funds for poison control center)"
+   },
+   "295.9": {
+    "program": "Public Service / Special Funding Initiatives",
+    "agency": "Regents, University System of Georgia",
+    "page": 22,
+    "amounts": {
+     "House": 814761,
+     "Senate": 1189761,
+     "Conference": 1189761
+    },
+    "text": "Increase funds for Middle Georgia Aviation to support increased enrollment."
+   },
+   "295.10": {
+    "program": "Public Service / Special Funding Initiatives",
+    "agency": "Regents, University System of Georgia",
+    "page": 22,
+    "amounts": {
+     "House": 775000,
+     "Senate": 0,
+     "Conference": 310000
+    },
+    "text": "Increase funds to expand the Archway Partnership into five additional communities. (CC:Increase funds to expand the Archway Partnership into two additional communities)"
+   },
+   "301.4": {
+    "program": "Payments to Georgia Commission on the Holocaust",
+    "agency": "Regents, University System of Georgia",
+    "page": 23,
+    "amounts": {
+     "House": 344500,
+     "Senate": 250000,
+     "Conference": 264500
+    },
+    "text": "Increase funds for the Anne Frank Holocaust Education Center."
+   },
+   "363.5": {
+    "program": "Rail",
+    "agency": "Transportation, Department of",
+    "page": 26,
+    "amounts": {
+     "House": 2357944,
+     "Senate": 0,
+     "Conference": 0
+    },
+    "text": "Increase funds and match other funds for passing track improvement in Henry County. (CC:NO)"
+   }
+  }
+ },
+ "FY2022": {
+  "items_read": 232,
+  "totals_checked": 13,
+  "mismatched": [],
+  "items": {
+   "48.4": {
+    "program": "Marketing and Promotion",
+    "agency": "Agriculture, Department of",
+    "page": 3,
+    "amounts": {
+     "Senate": 75000,
+     "Conference": 100000
+    },
+    "text": "Increase funds for the Southwest Georgia Project (SWGP) for a community food hub to bolster Southwest Georgia's farmers, economy, and public health, and leverage other funds. (CC:Increase funds for one-time funding for the Southwest Georgia Project (SWGP) for a community food hub to bolster Southwest Georgia's farmers, economy, and public health, and leverage other funds)"
+   },
+   "57.11": {
+    "program": "Adult Developmental Disabilities Services",
+    "agency": "Behavioral Health and Developmental Disabilities,",
+    "page": 3,
+    "amounts": {
+     "Senate": 100000,
+     "Conference": 100000
+    },
+    "text": "Increase funds for Rockdale Cares for respite services."
+   },
+   "59.7": {
+    "program": "Adult Mental Health Services",
+    "agency": "Behavioral Health and Developmental Disabilities,",
+    "page": 4,
+    "amounts": {
+     "Senate": 250000,
+     "Conference": 0
+    },
+    "text": "Increase funds for The Bradley Center at St. Francis-Emory Health Care for mental health crisis services. (CC:NO)"
+   },
+   "77.1": {
+    "program": "Special Housing Initiatives",
+    "agency": "Community Affairs, Department of",
+    "page": 4,
+    "amounts": {
+     "House": 168437,
+     "Senate": 0,
+     "Conference": 168437
+    },
+    "text": "Increase funds for the Southern Georgia Regional Commission's Area Agency on Aging."
+   },
+   "78.2": {
+    "program": "State Community Development Programs",
+    "agency": "Community Affairs, Department of",
+    "page": 4,
+    "amounts": {
+     "Senate": 25000,
+     "Conference": 100000
+    },
+    "text": "Increase funds for Community Outreach in Action Food Bank. (CC:Increase funds for food banks)"
+   },
+   "87.2": {
+    "program": "Health Care Access and Improvement",
+    "agency": "Community Health, Department of",
+    "page": 5,
+    "amounts": {
+     "House": 500000,
+     "Senate": 0,
+     "Conference": 500000
+    },
+    "text": "Increase funds for two Federally Qualified Health Center start-up grants in Jeff Davis County and Marion County."
+   },
+   "87.6": {
+    "program": "Health Care Access and Improvement",
+    "agency": "Community Health, Department of",
+    "page": 5,
+    "amounts": {
+     "Senate": 125000,
+     "Conference": 125000
+    },
+    "text": "Increase funds for South Central Primary Care Center dental program."
+   },
+   "95.4": {
+    "program": "Health Care Workforce, Georgia Board of:",
+    "agency": "Community Health, Department of",
+    "page": 7,
+    "amounts": {
+     "House": 180000,
+     "Senate": 350000,
+     "Conference": 300000
+    },
+    "text": "Increase funds for the initial planning work for the establishment of a graduate medical education program at Southeast Georgia Health System. (S:Increase funds for the development and implementation of a formal grant program for new graduate medical education programs in Georgia, and report on the grant process and the evaluation of the need for additional graduate medical education throughout the state to the Chairs of the House Appropriations Health Subcommittee and the Senate Appropriations Community Health Subcommittee and the Chairs of the House and Senate Appropriations Committees)(CC:Increase funds for the initial planning work for the establishment of two graduate medical education programs)"
+   },
+   "96.2": {
+    "program": "Health Care Workforce, Georgia Board of: Mercer",
+    "agency": "Community Health, Department of",
+    "page": 7,
+    "amounts": {
+     "House": 250000,
+     "Senate": 0,
+     "Conference": 500000
+    },
+    "text": "Increase funds for a medical examiner/forensic pathologist at Mercer School of Medicine. (CC:Increase funds for two medical examiner/forensic pathologists at Mercer School of Medicine)"
+   },
+   "134.1": {
+    "program": "Tourism",
+    "agency": "Economic Development, Department of",
+    "page": 9,
+    "amounts": {
+     "Governor": 24000,
+     "House": 24000,
+     "Senate": 50000,
+     "Conference": 50000
+    },
+    "text": "Increase funds to restore funds to the Georgia Historical Society to reflect a 10 percent budget reduction. (S and CC:Increase funds to restore funds for the Georgia Historical Society)"
+   },
+   "134.2": {
+    "program": "Tourism",
+    "agency": "Economic Development, Department of",
+    "page": 9,
+    "amounts": {
+     "House": 2500000,
+     "Senate": 0,
+     "Conference": 0
+    },
+    "text": "Increase funds for one-time funding to the Georgia World Congress Center Authority for operations. (S and CC:Recognize $2,926,789 in business interruption insurance funds to the Georgia World Congress Center Authority)"
+   },
+   "135.4": {
+    "program": "Agricultural Education",
+    "agency": "Education, Department of",
+    "page": 9,
+    "amounts": {
+     "House": 425000,
+     "Senate": 85000,
+     "Conference": 340000
+    },
+    "text": "Increase funds for five young farmer positions in Baldwin County, Fulton County, Pickens County, Ware County, and Worth County. (S:Increase funds for one young farmer position in Ware County)(CC:Increase funds for four young farmer positions in Fulton County, Pickens County, Ware County, and Worth County)"
+   },
+   "140.6": {
+    "program": "Curriculum Development",
+    "agency": "Education, Department of",
+    "page": 10,
+    "amounts": {
+     "Senate": 240000,
+     "Conference": 240000
+    },
+    "text": "Increase funds for rural coding equipment in partnership with Georgia Cyber Center."
+   },
+   "180.2": {
+    "program": "Child Welfare Services",
+    "agency": "Human Services, Department of",
+    "page": 13,
+    "amounts": {
+     "Senate": 200000,
+     "Conference": 200000
+    },
+    "text": "Increase funds for contracts for vocational training services with Broken Shackle Ranch."
+   },
+   "180.3": {
+    "program": "Child Welfare Services",
+    "agency": "Human Services, Department of",
+    "page": 13,
+    "amounts": {
+     "Senate": 65000,
+     "Conference": 65000
+    },
+    "text": "Increase funds for Court Appointed Special Advocates (CASAs) for development and start-up for underserved Echols, Henry and Lowndes Counties."
+   },
+   "199.2": {
+    "program": "Georgia Vocational Rehabilitation Agency:",
+    "agency": "Human Services, Department of",
+    "page": 14,
+    "amounts": {
+     "Senate": 25000,
+     "Conference": 20000
+    },
+    "text": "Increase funds for Friends of Disabled Adults and Children (FODAC) for equipment for disabled individuals."
+   },
+   "212.4": {
+    "program": "Criminal Justice Coordinating Council: Family",
+    "agency": "Investigation, Georgia Bureau of",
+    "page": 15,
+    "amounts": {
+     "Senate": 150000,
+     "Conference": 150000
+    },
+    "text": "Increase funds for sexual assault centers."
+   },
+   "239.1": {
+    "program": "Adolescent and Adult Health Promotion",
+    "agency": "Public Health, Department of",
+    "page": 16,
+    "amounts": {
+     "House": 100000,
+     "Senate": 300000,
+     "Conference": 300000
+    },
+    "text": "Increase funds to Georgia CORE. (S and CC:Increase funds for Georgia CORE for screening for leading cancers, care coordination and navigation, and prevention education)"
+   },
+   "239.2": {
+    "program": "Adolescent and Adult Health Promotion",
+    "agency": "Public Health, Department of",
+    "page": 16,
+    "amounts": {
+     "House": 240000,
+     "Senate": 365000,
+     "Conference": 365000
+    },
+    "text": "Increase funds for the Sickle Cell Foundation of Georgia."
+   },
+   "278.2": {
+    "program": "Medical College of Georgia Hospital and Clinics",
+    "agency": "Regents, University System of Georgia",
+    "page": 18,
+    "amounts": {
+     "Senate": 100000,
+     "Conference": 100000
+    },
+    "text": "Increase funds to pursue a partnership with Clark Atlanta University for prostate cancer research."
+   },
+   "280.4": {
+    "program": "Public Service / Special Funding Initiatives",
+    "agency": "Regents, University System of Georgia",
+    "page": 19,
+    "amounts": {
+     "Senate": 2500000,
+     "Conference": 250000
+    },
+    "text": "Increase funds for Middle Georgia State University aviation career path program. (CC:Increase funds to finalize multi-year implementation plan to establish Middle Georgia State University as the state's flagship aviation career path program)"
+   },
+   "338.1": {
+    "program": "Intermodal",
+    "agency": "Transportation, Department of",
+    "page": 20,
+    "amounts": {
+     "House": 1638448,
+     "Senate": 638448,
+     "Conference": 1638448
+    },
+    "text": "Increase funds to recognize additional revenue from HB105 (2020 Session) for Athens-Clarke County Transit ($1,000,000) and other transit projects ($638,448). (S:Increase funds to recognize additional revenue from HB105 (2020 Session) for transit projects)(CC:Increase funds to recognize additional revenue from HB105 (2020 Session) for Athens-Clarke County Transit ($1,000,000) and other transit projects ($638,448))"
+   },
+   "338.2": {
+    "program": "Intermodal",
+    "agency": "Transportation, Department of",
+    "page": 20,
+    "amounts": {
+     "House": 6000000,
+     "Senate": 0,
+     "Conference": 6000000
+    },
+    "text": "Increase funds for one-time funding from additional revenue from HB105 (2020 Session) to Metropolitan Atlanta Rapid Transit Authority for the rehabilitation of the Bankhead Station to support a regional economic project."
+   },
+   "347.2": {
+    "program": "Georgia Veterans Memorial Cemetery",
+    "agency": "Veterans Service, Department of",
+    "page": 21,
+    "amounts": {
+     "Conference": 1000000
+    },
+    "text": "Provide funds to create a veterans cemetery in Augusta, Richmond County pursuant to HR77 (2021 Session)."
+   }
+  }
+ }
+}

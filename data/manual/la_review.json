@@ -1,9 +1,12 @@
 {
-  "_about": "Decisions made by reading matches by hand. Names are compared in lowercase.",
+  "_about": "Decisions made by reading matches by hand. Names are compared in lowercase. part_of: a request whose project and amount are already inside a larger request from the same organization, read from both forms.",
   "exclude_requests": {
     "ghmfgh": "Looks like a test entry in the Legislature's directory"
   },
   "downgrade_to_possible": {
     "xtreme measures, llc": "The act names Smiley Xtreme Measures, Inc., which may be a different organization"
+  },
+  "part_of": {
+    "3383": "3299"
   }
 }

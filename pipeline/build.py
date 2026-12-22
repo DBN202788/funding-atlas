@@ -16,14 +16,20 @@ import time
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE / "states")]
 
+import alabama  # noqa: E402
+import bills  # noqa: E402
 import compare  # noqa: E402
 import delaware  # noqa: E402
 import fetch as fetch_module  # noqa: E402
 import florida  # noqa: E402
 import florida_budget  # noqa: E402
 import florida_forms  # noqa: E402
+import georgia  # noqa: E402
 import louisiana  # noqa: E402
 import maryland  # noqa: E402
+import mississippi  # noqa: E402
+import repeats  # noqa: E402
+import texas  # noqa: E402
 import utah  # noqa: E402
 
 ROOT = HERE.parent
@@ -33,7 +39,7 @@ WEB = pathlib.Path(STAGING) / "web" if STAGING else ROOT / "web" / "data"
 FORM_YEARS = ["FY2026-27"]
 CSV_FIELDS = [
     "id", "state", "program", "fiscal_year", "name", "group", "category", "recipient_type", "organization", "sponsor",
-    "requested", "appropriated", "vetoed_amount", "status", "form_number", "match_method", "evidence",
+    "bill", "bill_sponsor", "bill_url", "requested", "counted_in_id", "appropriated", "vetoed_amount", "status", "form_number", "match_method", "evidence",
     "source_url", "budget_url", "veto_url", "budget_text",
 ]
 FORM_TYPE_LABEL = {
@@ -84,12 +90,17 @@ def collect_all(refresh=False):
     la_records, la_reports = louisiana.collect(refresh=refresh)
     records += la_records
     reports += la_reports
-    for state in (maryland, utah):
+    for state in (maryland, utah, mississippi, texas, georgia, alabama):
         state_records, state_reports = state.collect(refresh=refresh)
         records += state_records
         reports += state_reports
     all_forms, comparisons, form_reports = apply_forms(records)
     reports += form_reports
+    reports += bills.attach(records, reports, louisiana.LA_DETAILS)
+    repeated = repeats.link(records)
+    for record in records:
+        record["counted_in_id"] = record["counted_in"]["id"] if record["counted_in"] else None
+    print("repeat filings linked", repeated)
     return records, reports, all_forms, comparisons
 
 
@@ -98,7 +109,8 @@ def write_exports(records):
     with open(OUT / "funding.csv", "w", newline="", encoding="utf-8-sig") as handle:
         writer = csv.DictWriter(handle, fieldnames=CSV_FIELDS, extrasaction="ignore")
         writer.writeheader()
-        writer.writerows(records)
+        # Someone reading the spreadsheet alone should see that the source names no one, not a blank.
+        writer.writerows(dict(record, sponsor=record.get("sponsor") or bills.NOT_LISTED) for record in records)
 
     db_path = OUT / "funding.sqlite"
     db_path.unlink(missing_ok=True)
@@ -134,7 +146,7 @@ def write_web(records, reports, all_forms, comparisons):
     WEB.mkdir(parents=True, exist_ok=True)
     names = ["state", "program", "year", "group", "category", "type", "sponsor", "status", "budget", "veto", "prefix"]
     dictionaries = {name: Dictionary() for name in names}
-    rows = []
+    rows, bill_list = [], Dictionary()
     for record in records:
         url = record["source_url"]
         cut = url.rfind("/") + 1
@@ -160,8 +172,12 @@ def write_web(records, reports, all_forms, comparisons):
             record["id"],
             record.get("organization"),
             record.get("search_text"),
+            [bill_list.add(bill) for bill in record["bills"]],
+            # [id of the record that carries this amount, "repeat" or "part", money shown there for this one]
+            [record["counted_in"]["id"], record["counted_in"]["kind"], record["counted_in"]["budgeted"]] if record["counted_in"] else None,
+            1 if record.get("unsure") else 0,
         ])
-    payload = {"dict": {name: dictionaries[name].values for name in names}, "rows": rows}
+    payload = {"dict": {name: dictionaries[name].values for name in names}, "bills": bill_list.values, "rows": rows}
     (WEB / "records.json").write_text(json.dumps(payload, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     for fiscal_year, forms in all_forms.items():
         (WEB / f"forms_{fiscal_year}.json").write_text(json.dumps(forms, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")

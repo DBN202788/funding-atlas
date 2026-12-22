@@ -45,7 +45,7 @@ describe("advisor", () => {
 
   it("returns a tool error to the model for bad input, without running it", async () => {
     const { api, ask } = await setup([
-      replyWith({ content: [{ type: "tool_use", id: "t1", name: "get_requirements", input: { state: "TX" } }], stop_reason: "tool_use" }),
+      replyWith({ content: [{ type: "tool_use", id: "t1", name: "get_requirements", input: { state: "CA" } }], stop_reason: "tool_use" }),
       replyWith({ content: [{ type: "text", text: "Texas isn't covered." }] }),
     ]);
     assert.equal((await ask()).status, "answered");

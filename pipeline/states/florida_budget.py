@@ -277,5 +277,7 @@ def link(records, look_for_new_budgets=False):
             vetoed_amount=vetoed_amount,
             veto_check="applied" if veto_data else "pending",
         )
+        if not veto_data and fiscal_year > max(VETO_OCR):
+            report["new_budget"] = f"Florida's {fiscal_year} budget is linked, but the Governor's veto message is a scan that needs reading by hand."
         reports.append(report)
     return reports

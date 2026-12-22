@@ -1,7 +1,10 @@
 // The advisor's tools. Each one only reads published data, so nothing an application
 // says can make the advisor change anything. These mirror TOOLS in web/assets/atlas.js.
-const STATES = ["FL", "DE", "LA", "MD", "UT"];
-export const OUTCOMES = ["Funded", "Appropriated", "Appropriated (name match)", "Possible match, check source", "No appropriation found by name", "Funded (veto check uncertain)", "In enrolled budget (veto check pending)", "Vetoed by Governor", "No budget citation found", "Requested (budget not yet checked)", "No funding listed", "Withdrawn"];
+import { requestedOnce } from "./data.js";
+
+const STATES = ["FL", "DE", "LA", "MD", "UT", "MS", "TX", "GA", "AL"];
+const NO_SPONSOR = "Sponsor not listed in source.";
+export const OUTCOMES = ["Funded", "Appropriated", "Appropriated (name match)", "Possible match, check source", "No appropriation found by name", "Funded (veto check uncertain)", "In enrolled budget (veto check pending)", "Vetoed by Governor", "No budget citation found", "Requested (budget not yet checked)", "No funding listed", "Withdrawn", "Proposed, not in final budget", "In budget, Governor said to disregard"];
 const IN_BUDGET = new Set(["Funded", "Appropriated", "Appropriated (name match)", "Funded (veto check uncertain)", "In enrolled budget (veto check pending)"]);
 // A single very long application shouldn't be able to use up a question's budget.
 const MAX_RESULT_CHARS = 12000;
@@ -33,13 +36,13 @@ const SCHEMAS = {
 };
 
 const DESCRIPTIONS = {
-  search_funding: "Search the funding records by keywords. Leave out state to search every state. Returns up to 15 matching records with id, name, state, year, requested, budgeted, vetoed, status, program area and sponsor, shared across states when no state is given, plus the total number of matches and by_state counts.",
+  search_funding: "Search the funding records by keywords. Leave out state to search every state. Returns up to 15 matching records with id, name, state, year, requested, budgeted, vetoed, status, program area, request sponsor and bill sponsor, shared across states when no state is given, plus the total number of matches and by_state counts.",
   summarize_funding: "Return totals for a state and fiscal year, grouped by program area: number of records, number in a budget or act, number vetoed, dollars requested and dollars budgeted.",
   get_application: "Return what an application says, by record id, for Florida FY2026-27 and Louisiana 2026: organization, type, budget, description or summary, goals, and outcome. Louisiana records also list the act lines that name the organization.",
   compare_applications: "Return how often features such as matching funds, a stated number served, and measurable outcomes appear in funded, vetoed and uncited Florida FY2026-27 applications, with sample sizes.",
-  comparable_outcomes: "Show how similar past requests fared, using the most recent year with checked outcomes for FL, LA or MD, awards only for DE, or requests only for UT. Returns counts, percentages when there are at least 10 matches, amount ranges, examples and the limits of the data. It describes the past and doesn't predict funding.",
+  comparable_outcomes: "Show how similar past requests fared, using the most recent year with checked outcomes for FL, LA or MD, budget items only for DE, MS, TX, GA and AL, or requests only for UT. Returns counts, percentages when there are at least 10 matches, amount ranges, examples and the limits of the data. It describes the past and doesn't predict funding.",
   get_veto_details: "Return what the official record says about a vetoed item, by record id: the vetoed amount, a link to the Governor's letter, what that letter says, and how to ask for a reason.",
-  get_requirements: "Return the application checklist, key dates, cautions and official links for FL, DE or LA.",
+  get_requirements: "Return the application checklist, key dates, cautions and official links for any state in the atlas.",
 };
 
 export const TOOLS = Object.keys(SCHEMAS).map(name => ({
@@ -70,6 +73,10 @@ const OUTCOME_SCOPE = {
   DE: { year: "FY2027", rates: false, limits: "Delaware publishes awards only, so unsuccessful requests can't be counted." },
   MD: { year: "2026 Regular Session", rates: true, limits: "Maryland's list covers capital projects only." },
   UT: { year: "2026 General Session", rates: false, limits: "Utah's list doesn't show whether a request was funded, so no outcome can be counted." },
+  MS: { year: "2026 Regular Session", rates: false, limits: "Mississippi's act lists funded projects only, so unsuccessful requests can't be counted." },
+  TX: { year: "2026-27 biennium", rates: false, limits: "Texas records are items in the state budget only, so unsuccessful requests can't be counted." },
+  GA: { year: "FY2027", rates: false, limits: "Georgia records are selected changes to agency budgets, not every request, so no success rate can be worked out." },
+  AL: { year: "FY2027", rates: false, limits: "Alabama records are selected lines in the budget sheets, so unsuccessful requests can't be counted." },
 };
 const median = values => {
   if (!values.length) return null;
@@ -105,7 +112,7 @@ const IMPLEMENTATIONS = {
     return {
       total_matches: rows.length,
       by_state: stateCounts(rows),
-      records: (input.state ? rows.slice(0, 15) : shareAcrossStates(rows, 15)).map(r => ({ id: r.id, name: r.name, state: r.state, year: r.year, requested: r.requested, budgeted: r.appropriated, vetoed: r.vetoed, status: r.status, area: r.category, sponsor: r.sponsor, ...(r.vetoUrl && (r.vetoed || r.status === "Vetoed by Governor") ? { veto_letter: r.vetoUrl } : {}) })),
+      records: (input.state ? rows.slice(0, 15) : shareAcrossStates(rows, 15)).map(r => ({ id: r.id, name: r.name, state: r.state, year: r.year, requested: r.requested, budgeted: r.appropriated, vetoed: r.vetoed, status: r.status, area: r.category, sponsor: r.sponsor || NO_SPONSOR, ...(r.countedIn ? { same_request_as: r.countedIn.id } : {}), ...(r.billSponsor ? { bill_sponsor: r.billSponsor } : {}), ...(r.vetoUrl && (r.vetoed || r.status === "Vetoed by Governor") ? { veto_letter: r.vetoUrl } : {}) })),
     };
   },
   async summarize_funding(input, store) {
@@ -115,11 +122,11 @@ const IMPLEMENTATIONS = {
     for (const r of rows) {
       const area = areas.get(r.category) || { area: r.category, records: 0, in_budget: 0, vetoed: 0, requested: 0, budgeted: 0 };
       area.records += 1;
-      area.requested += r.requested || 0;
       if (IN_BUDGET.has(r.status)) { area.in_budget += 1; area.budgeted += r.appropriated || 0; }
       if (r.status === "Vetoed by Governor") area.vetoed += 1;
       areas.set(r.category, area);
     }
+    for (const area of areas.values()) area.requested = requestedOnce(rows.filter(r => r.category === area.area)).total;
     return [...areas.values()];
   },
   async get_application(input, store) {
@@ -170,7 +177,7 @@ const IMPLEMENTATIONS = {
   },
   async get_requirements(input, store) {
     const requirements = await store.requirements();
-    if (!requirements[input.state]) throw new Error("Only FL, DE and LA have requirements loaded.");
+    if (!requirements[input.state]) throw new Error("That state has no requirements loaded.");
     return requirements[input.state];
   },
 };

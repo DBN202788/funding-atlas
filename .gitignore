@@ -3,6 +3,13 @@ data/raw/florida_forms/
 data/raw/florida_veto/
 # Louisiana request pages list board members' and officers' names and addresses.
 data/raw/louisiana_requests/
+# The Texas acts run to about 1,000 pages each. The sections used are in data/derived/tx_sections.json.
+data/raw/texas_gaa/
+# Georgia's budget documents are about 10 MB. The items used are in data/derived/ga_items.json.
+data/raw/georgia/
+
+# Mississippi bills opened only to look for a project list.
+data/raw/mississippi_search/
 
 # Rebuilt on every run
 data/staging/

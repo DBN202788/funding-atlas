@@ -18,6 +18,8 @@ and what to prepare before applying. Everything links back to the source documen
 | `data/manual/` | OCR text of the Florida FY2026-27 veto message. |
 | `data/out/` | `funding.sqlite` and `funding.csv`. |
 | `pipeline/states/maryland.py`, `utah.py` | Maryland bond initiatives and Utah Requests for Appropriation. |
+| `pipeline/states/mississippi.py`, `texas.py`, `georgia.py`, `alabama.py` | Named projects and recipients in those states' budget laws and reports. `common.py` holds what they share. |
+| `pipeline/bills.py` | The sponsor of each budget bill. Add new sessions here by hand, from the bill itself. |
 | `web/*.html` | The website's pages. Public research pages need no account; `signin.html` and `app.html` (the member workspace) appear once accounts are set up. |
 | `web/assets/` | `atlas.js` (one script for every page), `atlas.css`, and the self-hosted fonts. |
 | `web/partials/` | The masthead, footer and dialogs shared by every page, stitched in when the site is built. |
@@ -53,6 +55,10 @@ python -I tests/test_update.py
 ```
 
 ```bash
+python -I tests/test_new_budgets.py
+```
+
+```bash
 python -I tests/test_end_to_end.py
 ```
 
@@ -75,7 +81,23 @@ PDF reading needs PyMuPDF (`pip install --user pymupdf`). See [docs/PUBLIC_LAUNC
 5. Updates `data/out/review.md` and a GitHub issue with anything a person should look at.
 6. Rebuilds and deploys the website. A held-back update redeploys the previous data and emails the owner.
 
-The job finds new Florida years, likely new Florida budgets, and new Delaware acts on its own. It can't process veto letters, write new state adapters or change checklists, so those appear on the review list.
+What it finds on its own, and what needs a person:
+
+| State | By itself | Needs a person |
+|---|---|---|
+| Florida | New request years, forms and enrolled budgets | Reading the scanned veto message, once a year |
+| Delaware | New Grant-in-Aid acts and their sponsors | Only if an act doesn't match its printed totals |
+| Maryland, Utah | New sessions | |
+| Louisiana | New sessions' requests, shown as "Outcome not checked" | Adding the signed budget acts to `SESSION_BILLS`, once a year |
+| Mississippi | New project lists, their vetoes and sponsors | Only if a list doesn't match the law's total |
+| Alabama | New comparison sheets for recipients already in `NAMED` | New names, and sheets with an unusual layout |
+| Texas, Georgia | Notices that a new budget is out | Picking the items that name a recipient, once per budget |
+
+When a budget needs a person, the job opens a GitHub issue titled "New state budget to add to the atlas" and assigns it to the owner, then closes it once nothing is left. It can't write new state adapters or change checklists.
+
+## Requests filed more than once
+
+`pipeline/repeats.py` links filings with the same state, year, name and amount. Each stays as a record, and requested totals count it once. In Louisiana, a budget line goes to the request with the same amount or project words. A request that's part of a larger one is listed under `part_of` in `data/manual/la_review.json`.
 
 ## Rules for every adapter
 
@@ -84,6 +106,7 @@ The job finds new Florida years, likely new Florida budgets, and new Delaware ac
 3. Prefer exact identifiers over name matching. Anything uncertain gets its own status.
 4. An appropriation is not a payment, and vetoes are tracked separately.
 5. Don't copy personal contact details from filed forms into published data.
+6. A budget bill's sponsor didn't necessarily ask for each item in it, so keep request sponsors and bill sponsors apart.
 
 ## Status
 
@@ -91,16 +114,22 @@ The job finds new Florida years, likely new Florida budgets, and new Delaware ac
 |---|---|---|
 | Florida | 19,178 Senate requests, FY2017-18 to FY2026-27. 10,262 linked to enrolled budgets by form number. | Veto messages for years before FY2026-27. House requests. Review 14 uncertain vetoes. |
 | Delaware | 4,575 appropriations for FY2019, 2021, 2022, 2025, 2026, 2027. | Fix parsing for FY2017, 2018, 2020, 2023, 2024, which don't yet match printed totals. |
-| Louisiana | 227 NGO requests from the 2026 session, matched to Acts 3, 4 and 961 by name, with vetoes applied. | Load earlier sessions. Check 8 possible matches by hand. `legis.la.gov` fails DNS lookups on the build machine, so it's read only through GitHub's servers; use the Louisiana setup workflow for manual runs. New sessions need their budget bills added to `SESSION_BILLS`. |
-| Utah | None yet. | `le.utah.gov` could not be reached from the build machine. |
+| Louisiana | 227 NGO requests from the 2026 session, matched to Acts 3, 4 and 961 by name, with vetoes applied. 140 requests for 2027, with no outcome yet. | Load earlier sessions. Check 9 possible matches by hand. `legis.la.gov` fails DNS lookups on the build machine, so it's read only through GitHub's servers; use the Louisiana setup workflow for manual runs. New sessions need their budget bills added to `SESSION_BILLS`. |
+| Maryland | 2,894 bond initiatives, 2019 to 2026, with outcomes. | |
+| Utah | 1,725 requests, 2016 to 2026. | Outcomes aren't in the source list. |
+| Mississippi | 1,401 Local Improvements projects from the 2022, 2023, 2024 and 2026 laws, with vetoes. | No 2025 list was found. A 2026 correction bill for older projects isn't applied. |
+| Texas | 166 items from the 2022-23, 2024-25 and 2026-27 budgets, checked by hand. | Supplemental budget acts aren't read. New budgets need their sections added to `ACTS` in `texas.py`. |
+| Georgia | 164 items from the FY2022 to FY2027 committee reports, including items the Governor said to disregard. | Hand-picked from agency budgets. Amended budgets and bonds aren't read. |
+| Alabama | 818 named lines from the FY2021 to FY2027 comparison sheets. | Hand-picked lines. Line-item vetoes aren't checked separately. |
 | Hawaii | None yet. | The site blocks automated access. Use a manual export or ask for permission. |
 
 ## Known limits
 
 - Florida's request list has project titles, not recipient names. Forms add the recipient and its real type,
   but only FY2026-27 is being read so far. Other years still use keyword guesses.
-- The update job hasn't run on GitHub yet. Sites may treat a data center differently from this computer, so
-  watch the first runs. Florida's site has already returned rate limits and timeouts.
+- The update job has run on GitHub since November 2026, but its searches for new Mississippi, Texas, Georgia
+  and Alabama budgets haven't run there yet. Sites may treat a data center differently from this computer, so
+  watch the first runs.
 - "No budget citation" means no Senate form number was found. A project could still be funded through a
   House request or under other wording.
 - Payment data is not loaded. A next source would be each state's spending or checkbook site.

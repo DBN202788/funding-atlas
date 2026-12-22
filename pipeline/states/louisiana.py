@@ -17,6 +17,7 @@ import urllib.request
 
 import louisiana_acts
 from fetch import USER_AGENT, fetch
+from repeats import same_name
 from tagging import categorize
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -52,7 +53,11 @@ TEXT_LIMITS = {"summary": 900, "purpose": 500, "goals": 700, "time_estimate": 12
 
 # Budget bills to read for each session. A new session needs its supplemental bill added.
 SESSION_BILLS = {"26RS": ["HB1", "HB2", "HB312", "HB313", "HB314", "HB3"]}
-SESSION_LABEL = {"26RS": "2026 Regular Session"}
+MAIN_BILLS = ["HB1", "HB2"]  # The main and capital budgets carry these numbers every year.
+
+
+def session_label(session):
+    return f"20{session[:2]} Regular Session"
 
 
 def sessions(today=None):
@@ -156,7 +161,7 @@ def bill_documents(page):
 def update_acts(session):
     """Save each bill's signed act and veto message, which are public documents."""
     found = {}
-    for bill in SESSION_BILLS.get(session, []):
+    for bill in SESSION_BILLS.get(session, MAIN_BILLS):
         try:
             page = fetch(bill_url(session, bill), "louisiana_bills", refresh=True).decode("utf-8", "replace")
             documents = bill_documents(page)
@@ -181,6 +186,7 @@ STATUS_FUNDED = "Appropriated (name match)"
 STATUS_POSSIBLE = "Possible match, check source"
 STATUS_NONE = "No appropriation found by name"
 STATUS_VETOED = "Vetoed by Governor"
+STATUS_WAITING = "Requested (budget not yet checked)"
 
 
 def entry_wording(entry):
@@ -194,16 +200,83 @@ def is_shared(entry):
     return bool(re.search(r"\bpro rata\b|\bthe following\b", entry["text"], re.I))
 
 
+# Words that describe almost any project, so they can't show which request a line is for.
+GENERIC_WORDS = set("planning construction acquisition renovation renovations project projects phase facility facilities improvements improvement purchase building program programs expenses operating services service center new louisiana orleans city parish community development support state equipment upgrades funding fund office".split())
+UNSURE = "The act doesn't say which of this organization's requests the money is for."
+
+
+def words_of(text):
+    return {w[:-1] if len(w) > 4 and w.endswith("s") else w for w in louisiana_acts.normalize(text).split() if len(w) > 2 and w not in louisiana_acts.STOP_TOKENS}
+
+
+def request_for_line(entry, rivals):
+    """Which of an organization's requests a budget line is for: (ngo_id, reason), or (None, "") if the act doesn't show it."""
+    if len(rivals) == 1:
+        return next(iter(rivals)), "only"
+    names = set().union(*(words_of(f"{r.get('name')} {r.get('listed_name')}") for r in rivals.values()))
+    line_words = words_of(entry_wording(entry)) - names - {w[:-1] if w.endswith("s") else w for w in GENERIC_WORDS} - GENERIC_WORDS
+    texts = {i: words_of(" ".join(str(r.get(k) or "") for k in ("summary", "purpose", "goals"))) for i, r in rivals.items()}
+    shared_by_all = set.intersection(*texts.values())
+    capital = entry["bill"] in louisiana_acts.CAPITAL_BILLS
+    scores = {}
+    for ngo_id, request in rivals.items():
+        amount = request.get("amount") == entry["amount"]
+        wording = len(line_words & (texts[ngo_id] - shared_by_all))
+        kind = 0.5 if capital == ("Capital" in (request.get("request_type") or "")) else 0
+        scores[ngo_id] = (3 * amount + wording + kind, amount, wording)
+    ranked = sorted(scores.items(), key=lambda kv: -kv[1][0])
+    best, runner_up = ranked[0], ranked[1]
+    # The type of budget alone isn't enough to tell two requests apart.
+    if not (best[1][1] or best[1][2]) or best[1][0] <= runner_up[1][0]:
+        return None, ""
+    return best[0], "amount" if best[1][1] else "wording"
+
+
+def assign_lines(usable, matches, counted_in):
+    """Credit each budget line to one request. Returns {line key: (ngo_id, reason)}."""
+    claims = {}
+    for ngo_id in usable:
+        if ngo_id not in counted_in:
+            for entry in matches[ngo_id]["confirmed"]:
+                claims.setdefault((entry["bill"], entry["page"], entry["start"]), (entry, {}))[1][ngo_id] = usable[ngo_id]
+    assigned = {key: request_for_line(entry, rivals) for key, (entry, rivals) in claims.items()}
+    settled = {ngo_id for ngo_id, _ in assigned.values() if ngo_id}
+    for key, (entry, rivals) in claims.items():
+        if assigned[key][0] is None:
+            # Kept on one request so the money still counts once. Prefer one that has no line of its own.
+            waiting = [i for i in rivals if i not in settled] or list(rivals)
+            assigned[key] = (max(waiting, key=lambda i: (rivals[i].get("amount") or 0, i)), "unsure")
+    return assigned
+
+
+def find_counted_in(usable, review):
+    """Requests whose amount is already inside another one: written in la_review.json, or filed twice."""
+    found = {child: {"parent": parent, "kind": "part"} for child, parent in review.get("part_of", {}).items() if child in usable and parent in usable}
+    first = {}
+    for ngo_id in sorted(usable, key=int):
+        request = usable[ngo_id]
+        key = (same_name(request.get("listed_name") or request.get("name")), request.get("amount"))
+        if ngo_id in found or not request.get("amount"):
+            continue
+        if key in first:
+            found[ngo_id] = {"parent": first[key], "kind": "repeat"}
+        else:
+            first[key] = ngo_id
+    return found
+
+
 def build_records(session, requests, entries, review):
-    """Create one record per request, counting each budget line only once."""
+    """Create one record per request, counting each budget line only once. entries is None before the acts are read."""
+    waiting = entries is None
+    entries = entries or []
     excluded = {k.lower(): v for k, v in review.get("exclude_requests", {}).items()}
     downgrade = {k.lower(): v for k, v in review.get("downgrade_to_possible", {}).items()}
     usable = {k: r for k, r in requests.items() if (r.get("name") or "").strip().lower() not in excluded}
     matches = louisiana_acts.match_requests(usable, entries)
-    mentions = louisiana_acts.text_mentions(usable, matches, session)
-    claimed = set()
+    mentions = {} if waiting else louisiana_acts.text_mentions(usable, matches, session)
+    counted_in = find_counted_in(usable, review)
+    assigned = assign_lines(usable, matches, counted_in)
     records, details = [], {}
-    # Larger requests come first, so a repeat applicant's money lands on its main request.
     for ngo_id, request in sorted(usable.items(), key=lambda kv: -(kv[1].get("amount") or 0)):
         found = matches[ngo_id]
         confirmed, possible = found["confirmed"], found["possible"]
@@ -212,34 +285,48 @@ def build_records(session, requests, entries, review):
             note = downgrade[request["name"].strip().lower()]
             possible, confirmed = confirmed + possible, []
 
-        budgeted, vetoed, lines, already_counted, shared = 0, 0, [], False, False
+        inside = counted_in.get(ngo_id)
+        budgeted, vetoed, lines, own, others, shared, unsure = 0, 0, [], [], [], False, False
         for entry in confirmed:
-            key = (entry["bill"], entry["page"], entry["start"])
             line_shared = is_shared(entry)
-            first_claim = key not in claimed
-            if first_claim:
-                claimed.add(key)
+            holder, reason = assigned.get((entry["bill"], entry["page"], entry["start"]), (None, ""))
+            if inside:
+                # The money is counted on the main request. For one piece of it, show only the matching line.
+                mine = inside["kind"] == "repeat" or entry["amount"] == request.get("amount")
             else:
-                already_counted = True
+                mine = holder == ngo_id
             if line_shared:
                 shared = True
-            if first_claim and not line_shared:
-                budgeted += 0 if entry["fully_vetoed"] else entry["amount"]
-                vetoed += entry.get("vetoed_amount") or 0
-            lines.append({
+            line = {
                 "act": louisiana_acts.BILL_LABEL[entry["bill"]], "page": entry["page"], "lines": f"{entry['start']}-{entry['end']}",
-                "amount": entry["amount"],
+                "amount": entry["amount"], "for": holder, "why": reason,
                 "vetoed": entry["fully_vetoed"], "shared": line_shared, "wording": entry_wording(entry), "url": entry["act_url"],
-            })
-        all_vetoed = bool(confirmed) and all(e["fully_vetoed"] for e in confirmed)
-        evidence_lines = "; ".join(f"{x['act']} p. {x['page']}, lines {x['lines']}: \"{x['wording'][:90]}\"{' (vetoed)' if x['vetoed'] else ''}" for x in lines[:4])
+            }
+            lines.append(line)
+            (own if mine else others).append((entry, line))
+            if mine:
+                unsure = unsure or reason == "unsure"
+                if not line_shared:
+                    budgeted += 0 if entry["fully_vetoed"] else entry["amount"]
+                    vetoed += entry.get("vetoed_amount") or 0
+        all_vetoed = bool(confirmed) and all(e["fully_vetoed"] for e, _ in own or others)
+        open_lines = any(line["why"] == "unsure" for _, line in others)
+        cite = lambda pairs: "; ".join(f"{x['act']} p. {x['page']}, lines {x['lines']}: \"{x['wording'][:90]}\"{' (vetoed)' if x['vetoed'] else ''}" for _, x in pairs[:4])
 
-        if all_vetoed:
-            status, evidence = STATUS_VETOED, f"Organization named in {evidence_lines}. Removed by the Governor's veto letter."
-        elif confirmed:
-            status, evidence = STATUS_FUNDED, f"Organization named in {evidence_lines}."
-            if any(x["vetoed"] for x in lines):
+        if waiting:
+            status, evidence = STATUS_WAITING, f"Filed for the {session_label(session)}. This session's budget acts haven't been read yet, so the outcome isn't known here."
+        elif own and all_vetoed:
+            status, evidence = STATUS_VETOED, f"Organization named in {cite(own)}. Removed by the Governor's veto letter."
+        elif own:
+            status, evidence = STATUS_FUNDED, f"Organization named in {cite(own)}."
+            if any(x["vetoed"] for _, x in own):
                 evidence += " Some of its lines were vetoed."
+        elif others and open_lines and all_vetoed:
+            status, evidence = STATUS_VETOED, f"Every line naming this organization was vetoed: {cite(others)}. {UNSURE}"
+        elif others and open_lines:
+            status, evidence = STATUS_POSSIBLE, f"The act names this organization in {cite([p for p in others if p[1]['why'] == 'unsure'])}. {UNSURE} The amounts are counted on another of its requests."
+        elif others:
+            status, evidence = STATUS_NONE, f"The acts name this organization, but the lines fit its other requests: {cite(others)}."
         elif possible:
             near = "; ".join(f"{louisiana_acts.BILL_LABEL[e['bill']]} p. {e['page']}: \"{entry_wording(e)[:90]}\"" for e in possible[:3])
             status, evidence = STATUS_POSSIBLE, f"Similar name, but not an exact match: {near}. {note}".strip()
@@ -249,23 +336,28 @@ def build_records(session, requests, entries, review):
             status, evidence = STATUS_NONE, "The organization's name wasn't found in Act 3, Act 4 or Act 961. It could still be funded under other wording."
         if shared:
             evidence += " At least one line is shared among several recipients, so its amount isn't credited here."
-        if already_counted:
-            evidence += " Some lines are counted on another request from the same organization."
+        if unsure and own:
+            evidence += " " + UNSURE
+        link = None
+        if inside:
+            link = {"id": f"LA-{session}-{inside['parent']}", "kind": inside["kind"], "budgeted": budgeted or None}
+            evidence += f" This money is counted on request {inside['parent']}." if own else ""
+            budgeted, vetoed = 0, 0
 
-        name = request.get("listed_name") or request.get("name")
+        name = (request.get("listed_name") or request.get("name")).replace("¿", "")  # A misprinted character on the site.
         records.append({
             "id": f"LA-{session}-{ngo_id}",
             "state": "LA",
             "program": "NGO Funding Request",
-            "fiscal_year": SESSION_LABEL.get(session, session),
+            "fiscal_year": session_label(session),
             "name": name,
-            "organization": request.get("name"),
+            "organization": (request.get("name") or "").replace("¿", "") or None,
             "group": request.get("request_type"),
             "category": categorize(name, request.get("summary"), request.get("purpose")),
             "recipient_type": TYPE_LABEL.get(request.get("entity_type"), "Other (from form)"),
             "sponsor": None,
             "requested": request.get("amount"),
-            "appropriated": (budgeted if confirmed and budgeted else None) if not all_vetoed else 0,
+            "appropriated": 0 if status == STATUS_VETOED else budgeted or None,
             "vetoed_amount": vetoed or None,
             "status": status,
             "form_number": ngo_id,
@@ -273,12 +365,20 @@ def build_records(session, requests, entries, review):
             "match_method": "Organization name",
             "evidence": evidence,
             "source_url": request_url(ngo_id),
-            "budget_url": confirmed[0]["act_url"] if confirmed else None,
-            "veto_url": next((e["veto_url"] for e in confirmed if e["fully_vetoed"]), None),
+            "budget_url": (own or others)[0][0]["act_url"] if own or others else None,
+            "veto_url": next((e["veto_url"] for e, _ in own or others if e["fully_vetoed"]), None),
+            "counted_in": link,
+            "unsure": unsure and not inside,
         })
         details[ngo_id] = {k: request.get(k) for k in ("entity_type", "request_type", "good_standing", "audit_issues", "summary", "purpose", "goals", "time_estimate", "budget_salaries", "budget_professional", "budget_contracts", "budget_acquisitions", "budget_repairs", "budget_operating", "budget_other")}
         details[ngo_id]["budget_lines"] = lines
     return records, details, excluded
+
+
+def acts_signed(session):
+    path = DERIVED / f"la_acts_{session}.json"
+    found = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    return [f"Act {bill['act']['number']}" for bill in found.values() if bill.get("act")]
 
 
 def collect(refresh=False):
@@ -292,7 +392,7 @@ def collect(refresh=False):
         known = bool(load_requests(session)) or session in SESSION_BILLS
         if not known and not refresh:
             continue
-        report = {"state": "LA", "fiscal_year": SESSION_LABEL.get(session, session), "source": directory_url(session)}
+        report = {"state": "LA", "fiscal_year": session_label(session), "source": directory_url(session)}
         listed = None
         if refresh:
             try:
@@ -301,8 +401,7 @@ def collect(refresh=False):
                     continue  # This session's directory doesn't exist yet.
                 listed = len(rows)
                 report["failures"] = failures[:10]
-                if session in SESSION_BILLS:
-                    update_acts(session)
+                update_acts(session)
             except Exception as error:
                 if session not in SESSION_BILLS:
                     continue
@@ -312,18 +411,21 @@ def collect(refresh=False):
             report.update(status="unreachable", reason=report.get("refresh_problem", "No saved requests yet"))
             reports.append(report)
             continue
-        if session not in SESSION_BILLS:
-            report.update(status="reachable_parser_needed", records=len(requests), reason=f"{session} needs its budget bills added to SESSION_BILLS")
-            reports.append(report)
-            continue
-        entries, act_report = louisiana_acts.load_all_entries(session)
+        if session in SESSION_BILLS:
+            entries, act_report = louisiana_acts.load_all_entries(session)
+        else:
+            # Requests are filed months before the budget passes, so they're shown without an outcome until then.
+            entries, act_report = None, {}
+            signed = acts_signed(session)
+            if signed:
+                report["new_budget"] = f"Louisiana's {session_label(session)} budget acts are signed ({', '.join(signed)}). Add them to SESSION_BILLS so requests get outcomes."
         session_records, details, excluded = build_records(session, requests, entries, review)
         records += session_records
         LA_DETAILS[session] = details
         counts = {}
         for record in session_records:
             counts[record["status"]] = counts.get(record["status"], 0) + 1
-        report.update(status="published", records=len(session_records), listed=listed or len(requests), excluded=len(excluded), outcomes=counts, acts=act_report)
+        report.update(status="published", records=len(session_records), listed=listed or len(requests), excluded=len(requests) - len(session_records), outcomes=counts, acts=act_report)
         reports.append(report)
     return records, reports
 

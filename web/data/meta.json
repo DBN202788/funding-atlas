@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-21",
- "record_count": 28599,
+ "generated": "2026-12-22",
+ "record_count": 31288,
  "form_years": [
   "FY2026-27"
  ],
@@ -1094,16 +1094,15 @@
    "state": "LA",
    "fiscal_year": "2026 Regular Session",
    "source": "https://www.legis.la.gov/legis/NGO/NgoSearch.aspx?s=26RS",
-   "failures": [],
    "status": "published",
    "records": 227,
    "listed": 228,
    "excluded": 1,
    "outcomes": {
-    "Appropriated (name match)": 92,
-    "No appropriation found by name": 101,
-    "Possible match, check source": 8,
-    "Vetoed by Governor": 26
+    "Appropriated (name match)": 86,
+    "No appropriation found by name": 112,
+    "Possible match, check source": 9,
+    "Vetoed by Governor": 20
    },
    "acts": {
     "HB1": {
@@ -1137,12 +1136,16 @@
   },
   {
    "state": "LA",
-   "fiscal_year": "27RS",
+   "fiscal_year": "2027 Regular Session",
    "source": "https://www.legis.la.gov/legis/NGO/NgoSearch.aspx?s=27RS",
-   "failures": [],
-   "status": "reachable_parser_needed",
+   "status": "published",
    "records": 140,
-   "reason": "27RS needs its budget bills added to SESSION_BILLS"
+   "listed": 140,
+   "excluded": 0,
+   "outcomes": {
+    "Requested (budget not yet checked)": 140
+   },
+   "acts": {}
   },
   {
    "state": "MD",
@@ -1313,6 +1316,288 @@
    "requested": 122883844
   },
   {
+   "state": "MS",
+   "fiscal_year": "2026 Regular Session",
+   "source": "https://billstatus.ls.state.ms.us/documents/2026/html/SB/2100-2199/SB2189SG.htm",
+   "records": 361,
+   "total": 253000000,
+   "printed_total": 253000000,
+   "vetoed": 7,
+   "vetoed_total": 4150000,
+   "status": "published"
+  },
+  {
+   "state": "MS",
+   "fiscal_year": "2024 Regular Session",
+   "source": "https://billstatus.ls.state.ms.us/documents/2024/html/SB/2400-2499/SB2468SG.htm",
+   "records": 341,
+   "total": 249375000,
+   "printed_total": 249375000,
+   "vetoed": 0,
+   "vetoed_total": 0,
+   "status": "published"
+  },
+  {
+   "state": "MS",
+   "fiscal_year": "2023 Regular Session",
+   "source": "https://billstatus.ls.state.ms.us/documents/2023/html/HB/0600-0699/HB0603SG.htm",
+   "records": 402,
+   "total": 371896000,
+   "printed_total": 371896000,
+   "vetoed": 6,
+   "vetoed_total": 3900000,
+   "status": "published"
+  },
+  {
+   "state": "MS",
+   "fiscal_year": "2022 Regular Session",
+   "source": "https://billstatus.ls.state.ms.us/documents/2022/html/HB/1300-1399/HB1353SG.htm",
+   "records": 297,
+   "total": 214790300,
+   "printed_total": 214790300,
+   "vetoed": 9,
+   "vetoed_total": 19250000,
+   "status": "published"
+  },
+  {
+   "state": "TX",
+   "fiscal_year": "2026-27 biennium",
+   "source": "https://www.lbb.texas.gov/Documents/GAA/General_Appropriations_Act_2026_2027.pdf",
+   "status": "published",
+   "records": 106,
+   "total": 925555000
+  },
+  {
+   "state": "TX",
+   "fiscal_year": "2024-25 biennium",
+   "source": "https://www.lbb.texas.gov/Documents/GAA/General_Appropriations_Act_2024_2025.pdf",
+   "status": "published",
+   "records": 38,
+   "total": 277324554
+  },
+  {
+   "state": "TX",
+   "fiscal_year": "2022-23 biennium",
+   "source": "https://www.lbb.texas.gov/Documents/GAA/General_Appropriations_Act_2022_2023.pdf",
+   "status": "published",
+   "records": 22,
+   "total": 123661000
+  },
+  {
+   "state": "GA",
+   "fiscal_year": "FY2027",
+   "source": "https://www.legis.ga.gov/api/document/docs/default-source/house-budget-and-research-office-document-library/2027-fiscal-year/fy_2027_track_sheet_conf_cmte_(hb_974).pdf",
+   "items_read": 1873,
+   "totals_checked": 307,
+   "status": "published",
+   "records": 27,
+   "total": 3495980
+  },
+  {
+   "state": "GA",
+   "fiscal_year": "FY2026",
+   "source": "https://www.legis.ga.gov/api/document/docs/default-source/house-budget-and-research-office-document-library/2026-fiscal-year/fy_2026_house_and_senate_agreements_(hb_68).pdf",
+   "items_read": 382,
+   "totals_checked": 39,
+   "status": "published",
+   "records": 21,
+   "total": 14756844
+  },
+  {
+   "state": "GA",
+   "fiscal_year": "FY2025",
+   "source": "https://www.legis.ga.gov/api/document/docs/default-source/house-budget-and-research-office-document-library/previous-fiscal-years/2025-fiscal-year/fy_2025_track_conf_cmte_version_(hb_916).pdf",
+   "items_read": 1759,
+   "totals_checked": 283,
+   "status": "published",
+   "records": 23,
+   "total": 28162081
+  },
+  {
+   "state": "GA",
+   "fiscal_year": "FY2024",
+   "source": "https://www.legis.ga.gov/api/document/docs/default-source/house-budget-and-research-office-document-library/previous-fiscal-years/2024_fiscal_year/fy_2024_conference_committee_agreements_(hb_19.pdf",
+   "items_read": 305,
+   "totals_checked": 17,
+   "status": "published",
+   "records": 29,
+   "total": 6038045
+  },
+  {
+   "state": "GA",
+   "fiscal_year": "FY2023",
+   "source": "https://www.legis.ga.gov/api/document/docs/default-source/house-budget-and-research-office-document-library/previous-fiscal-years/2023_fiscal_year/fy_2023_tracking_sheet_conf_cmte_hb_911.pdf",
+   "items_read": 1872,
+   "totals_checked": 368,
+   "status": "published",
+   "records": 40,
+   "total": 33719177
+  },
+  {
+   "state": "GA",
+   "fiscal_year": "FY2022",
+   "source": "https://www.legis.ga.gov/api/document/docs/default-source/house-budget-and-research-office-document-library/previous-fiscal-years/2022_fiscalyear/fy_2022_conference_committee_agreements_(hb_81).pdf",
+   "items_read": 232,
+   "totals_checked": 13,
+   "status": "published",
+   "records": 24,
+   "total": 12611885
+  },
+  {
+   "state": "AL",
+   "fiscal_year": "FY2027",
+   "stage": "ETF",
+   "source": "https://alaleg.gov/files/pdf/lsa/Fiscal/FY2027/ETF/ETF-FY27-ENACTED.pdf",
+   "rows": 639,
+   "rows_matched": 639,
+   "status": "published",
+   "records": 60,
+   "total": 74301060
+  },
+  {
+   "state": "AL",
+   "fiscal_year": "FY2027",
+   "stage": "SGF",
+   "source": "https://alaleg.gov/files/pdf/lsa/Fiscal/FY2027/SGF/SGF-FY27-ENACTED.pdf",
+   "rows": 428,
+   "rows_matched": 428,
+   "status": "published",
+   "records": 108,
+   "total": 32799070
+  },
+  {
+   "state": "AL",
+   "fiscal_year": "FY2026",
+   "stage": "ETF",
+   "source": "https://alaleg.gov/files/pdf/lsa/Fiscal/FY2026/ETF/ETF-FY2026-ENACTED.pdf",
+   "rows": 599,
+   "rows_matched": 599,
+   "status": "published",
+   "records": 53,
+   "total": 65538528
+  },
+  {
+   "state": "AL",
+   "fiscal_year": "FY2026",
+   "stage": "SGF",
+   "source": "https://alaleg.gov/files/pdf/lsa/Fiscal/FY2026/SGF/SGF-FY2026-ENACTED.pdf",
+   "rows": 423,
+   "rows_matched": 423,
+   "status": "published",
+   "records": 94,
+   "total": 31470368
+  },
+  {
+   "state": "AL",
+   "fiscal_year": "FY2025",
+   "stage": "ETF",
+   "source": "https://alaleg.gov/files/pdf/lsa/Fiscal/FY2025/ETF/ETF_FY_2025_ENACTED.pdf",
+   "rows": 571,
+   "rows_matched": 570,
+   "status": "published",
+   "records": 53,
+   "total": 58164224
+  },
+  {
+   "state": "AL",
+   "fiscal_year": "FY2025",
+   "stage": "SGF",
+   "source": "https://alaleg.gov/files/pdf/lsa/Fiscal/FY2025/SGF/SGF_FY_2025_ENACTED.pdf",
+   "rows": 363,
+   "rows_matched": 362,
+   "status": "published",
+   "records": 90,
+   "total": 42884070
+  },
+  {
+   "state": "AL",
+   "fiscal_year": "FY2024",
+   "stage": "ETF",
+   "source": "https://alaleg.gov/files/pdf/lsa/Fiscal/FY2024/ETF/ETF-FY24-ENACTED.pdf",
+   "rows": 535,
+   "rows_matched": 531,
+   "status": "published",
+   "records": 48,
+   "total": 53362691
+  },
+  {
+   "state": "AL",
+   "fiscal_year": "FY2024",
+   "stage": "SGF",
+   "source": "https://alaleg.gov/files/pdf/lsa/Fiscal/FY2024/SGF/SGF-FY24-ENACTED.pdf",
+   "rows": 319,
+   "rows_matched": 319,
+   "status": "published",
+   "records": 69,
+   "total": 25997070
+  },
+  {
+   "state": "AL",
+   "fiscal_year": "FY2023",
+   "stage": "ETF",
+   "source": "https://alaleg.gov/files/pdf/lsa/Fiscal/FY2023/ETF/ETF-FY23-enacted.pdf",
+   "rows": 487,
+   "rows_matched": 487,
+   "status": "published",
+   "records": 42,
+   "total": 45124334
+  },
+  {
+   "state": "AL",
+   "fiscal_year": "FY2023",
+   "stage": "SGF",
+   "source": "https://alaleg.gov/files/pdf/lsa/Fiscal/FY2023/SGF/SGF-FY23-enacted.pdf",
+   "rows": 314,
+   "rows_matched": 314,
+   "status": "published",
+   "records": 50,
+   "total": 16704070
+  },
+  {
+   "state": "AL",
+   "fiscal_year": "FY2022",
+   "stage": "ETF",
+   "source": "https://alaleg.gov/files/pdf/lsa/Fiscal/FY2022/ETF/ETF-FY-2022-ENACTED.pdf",
+   "rows": 460,
+   "rows_matched": 460,
+   "status": "published",
+   "records": 40,
+   "total": 39610176
+  },
+  {
+   "state": "AL",
+   "fiscal_year": "FY2022",
+   "stage": "SGF",
+   "source": "https://alaleg.gov/files/pdf/lsa/Fiscal/FY2022/SGF/SGF-FY-2022-ENACTED.pdf",
+   "rows": 281,
+   "rows_matched": 281,
+   "status": "published",
+   "records": 40,
+   "total": 13864070
+  },
+  {
+   "state": "AL",
+   "fiscal_year": "FY2021",
+   "stage": "ETF",
+   "source": "https://alaleg.gov/files/pdf/lsa/Fiscal/FY2021/ETF/ETF-FY-2021-ENACTED.pdf",
+   "rows": 432,
+   "rows_matched": 432,
+   "status": "published",
+   "records": 38,
+   "total": 33580716
+  },
+  {
+   "state": "AL",
+   "fiscal_year": "FY2021",
+   "stage": "SGF",
+   "source": "https://alaleg.gov/files/pdf/lsa/Fiscal/FY2021/SGF/SGF-FY-2021-ENACTED.pdf",
+   "rows": 251,
+   "rows_matched": 251,
+   "status": "published",
+   "records": 33,
+   "total": 9995320
+  },
+  {
    "state": "FL",
    "fiscal_year": "FY2026-27",
    "stage": "forms",
@@ -1323,12 +1608,5 @@
    "errors": []
   }
  ],
- "stale_sources": [],
- "checked": "2026-12-21",
- "changes": {
-  "new": [],
-  "new_count": 0,
-  "changed_count": 0,
-  "removed_count": 0
- }
+ "stale_sources": []
 }
