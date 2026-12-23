@@ -46,7 +46,10 @@ bad = db.execute("select count(*) from records where source_url not like 'https:
 check("every source link is a full https address", bad == 0, f"{bad} bad")
 
 # 2. Delaware per-year sums equal the grand totals printed in each act's synopsis.
-PRINTED = {"FY2027": 99407051, "FY2026": 98283625, "FY2025": 98498026, "FY2022": 63248262, "FY2021": 54454798, "FY2019": 52145638}
+# FY2017 prints no grand total, so its four section totals were added by hand. FY2020's lines add up to $12 more than
+# the act's total, because the act rounds a line that's repeated 38 times.
+PRINTED = {"FY2027": 99407051, "FY2026": 98283625, "FY2025": 98498026, "FY2024": 71992624, "FY2023": 69393906, "FY2022": 63248262,
+           "FY2021": 54454798, "FY2020": 55053772 + 12, "FY2019": 52145638, "FY2018": 37248905, "FY2017": 23228686 + 16470687 + 5889906 + 305287}
 for year, printed in PRINTED.items():
     parsed = db.execute("select sum(appropriated) from records where state='DE' and fiscal_year=?", (year,)).fetchone()[0]
     check(f"Delaware {year} sum equals printed grand total", parsed == printed, f"{parsed:,} vs {printed:,}")
@@ -66,6 +69,19 @@ for row in random.sample(list(sample), 60):
     if not re.search(rf"\(SF\s+{form}\)", text) or (amount not in text and len(page_numbers) == 1):
         misses.append((form, amount, page_numbers))
 check("60 random funded Florida records verify against the budget page", len(misses) <= 3, f"misses: {misses}")
+
+# 3b. Florida vetoes, read by eye from the signed laws' pages. The last three were wrong when a scanned letter was used.
+EYE = {("FY2023-24", "3207"): (0, 500000), ("FY2023-24", "3208"): (0, 34152450), ("FY2023-24", "2713"): (0, 4000000), ("FY2023-24", "2958"): (0, 11000000),
+       ("FY2023-24", "1037"): (9000000, None), ("FY2023-24", "2739"): (20000000, None), ("FY2023-24", "3198"): (75000000, None),
+       ("FY2026-27", "2319"): (0, 750000), ("FY2026-27", "3176"): (0, 80060), ("FY2026-27", "3565"): (0, 500000), ("FY2026-27", "2938"): (350000, None), ("FY2026-27", "3711"): (450000, None)}
+wrong = []
+for (year, form), expected in EYE.items():
+    row = db.execute("select appropriated, vetoed_amount from records where state='FL' and fiscal_year=? and form_number=?", (year, form)).fetchone()
+    if not row or tuple(row) != expected:
+        wrong.append((year, form, tuple(row) if row else None))
+check("Florida outcomes match the signed laws' pages", not wrong, str(wrong))
+unchecked = [r[0] for r in db.execute("select distinct fiscal_year from records where state='FL' and status like 'In enrolled%' and fiscal_year <= 'FY2026-27'")]
+check("every Florida year through FY2026-27 has its vetoes", not unchecked, str(unchecked))
 
 # 4. Vetoed records: nothing counted as money in the budget, and each has a veto source.
 leak = db.execute("select count(*) from records where status='Vetoed by Governor' and appropriated > 0").fetchone()[0]
@@ -105,6 +121,10 @@ if la_total:
     check("Louisiana: a vetoed line doesn't mark an organization's other requests as vetoed", la["3303"]["status"] == "Vetoed by Governor" and la["3305"]["status"] != "Vetoed by Governor")
     waiting = db.execute("select count(*) from records where state='LA' and status like 'Requested%' and (appropriated is not null or vetoed_amount is not null)").fetchone()[0]
     check("Louisiana: requests waiting for a budget carry no budget money", waiting == 0)
+    # Read by hand in the acts, from names the acts spell differently and from the table on p. 198 of Act 3.
+    hand = {"3253": (4220853, None), "3254": (1000000, None), "3426": (250000, None), "3449": (150000, None), "3316": (6871958, None), "3442": (0, 500000), "3335": (0, 18050), "3468": (0, 6550000)}
+    got = {r["form_number"]: (r["appropriated"], r["vetoed_amount"]) for r in db.execute("select form_number, appropriated, vetoed_amount from records where state='LA' and fiscal_year='2026 Regular Session'")}
+    check("Louisiana: matches settled by hand have the acts' amounts", all(got.get(k) == v for k, v in hand.items()), str({k: got.get(k) for k in hand if got.get(k) != hand[k]}))
     overstated = db.execute("select sum(appropriated) from records where state='LA' and status like 'Possible%'").fetchone()[0]
     check("Louisiana: possible matches never count as money", not overstated)
     # Only approved fields may appear, so a new personal field can't slip through.

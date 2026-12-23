@@ -56,7 +56,7 @@ Buy a domain from any registrar, then add it under **Settings > Pages > Custom d
 - **Automatic:** a check every Monday for new applications, new budgets and new Delaware acts. Updates go live only if their checks pass.
 - **Your review list:** an issue named **Atlas review list** is updated after each run.
 - **Failed updates:** GitHub emails the owner, and the site keeps showing the last good data.
-- **By hand, about once a year:** process each new Florida veto letter with `pipeline/ocr_windows.ps1`, and update checklists when a rules page changes.
+- **By hand, about once a year:** update checklists when a rules page changes. The other yearly jobs are listed under "What it finds on its own" in the README.
 
 ## Before you announce it
 

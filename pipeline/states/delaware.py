@@ -36,8 +36,18 @@ AMOUNT = re.compile(r"^\$?\d{1,3}(,\d{3})*$")
 ACCOUNT_CODE = re.compile(r"\((\d{2}-\d{2}-\d{2})\)")
 SECTION_TOTAL = re.compile(r"TOTAL\W*Section\s+(\d)", re.I)
 ROW_TOLERANCE = 4.0
+# The FY2024 act's table cells cut through the last digit of some amounts. The default flags drop a cut character.
+TEXT_FLAGS = pymupdf.TEXT_PRESERVE_LIGATURES | pymupdf.TEXT_PRESERVE_WHITESPACE
+LINE_NUMBER_X = 72.5
 AMOUNT_COLUMN_X = 430  # Amounts in prose or page footers sit left of the money columns.
 LAST_SECTION = 4
+FOOTER = re.compile(r"(?:state |one[- ]times? )?totals?$", re.I)
+# Differences that are in the act itself, checked by hand. They have to match exactly.
+# FY2020: 38 fire companies are each printed at a rounded $5,504 for ladder trucks, but the printed total is $209,140.
+KNOWN_DIFFERENCES = {("FY2020", 3): 12}
+# Amounts printed in a signed act that look like its own mistake. They're shown as printed, with this note.
+DOUBTFUL = {("FY2018", 419211): "the act prints this same amount on three lines and as another section's total, so it may be a misprint"}
+INTRODUCTION = re.compile(r"appropriated to (?:the )?(.+?),? the following sums? to be used for:$")
 
 
 def find_act_pdf(detail_html):
@@ -75,6 +85,19 @@ def is_struck(word, lines):
     return covered >= (x1 - x0) * 0.6
 
 
+def join_split_amounts(words):
+    """Rejoin an amount printed in touching pieces, such as "10,10" and "9,451". Whole amounts that touch stay apart."""
+    joined = []
+    for word in (tuple(w[:5]) for w in words):
+        last = joined[-1] if joined else None
+        if last and last[0] >= AMOUNT_COLUMN_X and -4 < word[0] - last[2] < 1.5 and re.fullmatch(r"[$\d,]+", last[4]) and re.fullmatch(r"[\d,]+", word[4]) \
+                and not (AMOUNT.match(last[4]) and AMOUNT.match(word[4]) and "," in last[4]):
+            joined[-1] = (last[0], last[1], word[2], last[3], last[4] + word[4])
+        else:
+            joined.append(word)
+    return joined
+
+
 def bold_bands(page):
     bands = []
     for block in page.get_text("dict")["blocks"]:
@@ -89,7 +112,7 @@ def page_rows(page):
     """Group a page's words into rows, recording struck words and bold text."""
     lines = horizontal_lines(page)
     bands = bold_bands(page)
-    words = sorted(page.get_text("words"), key=lambda w: (w[1], w[0]))
+    words = sorted(page.get_text("words", flags=TEXT_FLAGS), key=lambda w: (w[1], w[0]))
     rows, current, anchor = [], [], None
     for word in words:
         if anchor is None or word[1] - anchor <= ROW_TOLERANCE:
@@ -106,20 +129,18 @@ def page_rows(page):
         row = sorted(row, key=lambda w: w[0])
         y_mid = (row[0][1] + row[0][3]) / 2
         text_words, amounts = [], []
-        for word in row:
+        if row and row[0][4].isdigit() and row[0][0] < LINE_NUMBER_X and (row[0][0] < 72 or len(row[0][4]) <= 2):
+            row = row[1:]  # bill line number
+        for word in join_split_amounts([w for w in row if not is_struck(w, lines)]):
             token = word[4]
-            if word[0] < 72 and token.isdigit():
-                continue  # bill line number
             if token == "$":
                 continue
             if AMOUNT.match(token) and word[0] >= AMOUNT_COLUMN_X:
-                if not is_struck(word, lines):
-                    amounts.append((word[0], int(token.replace("$", "").replace(",", ""))))
+                amounts.append((word[0], int(token.replace("$", "").replace(",", ""))))
                 continue
-            if not is_struck(word, lines):
-                text_words.append(token)
+            text_words.append(token)
         parsed.append({
-            "text": " ".join(text_words).strip(),
+            "text": " ".join(text_words).replace("\u2011", "-").strip(),
             "amounts": amounts,
             "bold": any(low - 1 <= y_mid <= high + 1 for low, high in bands),
         })
@@ -130,7 +151,7 @@ def parse_act(pdf_bytes):
     """Return (items, printed_section_totals, grand_total)."""
     doc = pymupdf.open(stream=pdf_bytes, filetype="pdf")
     items, printed, grand = [], {}, None
-    section, heading, pending, started = None, None, "", False
+    section, heading, pending, started, under = None, None, "", False, None
 
     for page_number, page in enumerate(doc, start=1):
         for row in page_rows(page):
@@ -151,7 +172,7 @@ def parse_act(pdf_bytes):
             if not started:
                 continue
 
-            if re.search(r"^TOTAL\b", text, re.I):
+            if re.search(r"^TOTAL\b", text, re.I) or FOOTER.match(text):
                 match = SECTION_TOTAL.search(text)
                 if match and amounts:
                     printed[int(match.group(1))] = amounts[-1][1]
@@ -163,7 +184,14 @@ def parse_act(pdf_bytes):
             if not text and not amounts:
                 pending = ""
                 continue
-            if not text or re.match(r"(Account Code|Category/Description|Organization/Description|Amount\b|Page \d+ of|CG:|Released:|\d{10})", text):
+            if not text or re.match(r"(Account(?:ing)? Code|Category/Description|Organization/Description|Amount\b|Page \d+ of|CG ?:|Released:|\d{10})", text):
+                continue
+
+            if text.endswith(":") and not amounts:
+                # The end of an introduction. It may name who gets the lines below it.
+                named = INTRODUCTION.search((pending + " " + text).strip())
+                under = named.group(1).strip() if named and "listed" not in named.group(1) else None
+                pending = ""
                 continue
 
             if amounts:
@@ -178,6 +206,7 @@ def parse_act(pdf_bytes):
                     "amount": amounts[-1][1],
                     "account_code": code.group(1) if code else None,
                     "page": page_number,
+                    "under": under,
                 })
             elif row["bold"] or ACCOUNT_CODE.match(text):
                 heading = ACCOUNT_CODE.sub("", text).strip()
@@ -187,18 +216,22 @@ def parse_act(pdf_bytes):
     return items, printed, grand
 
 
-def reconcile(items, printed, grand):
+def reconcile(items, printed, grand, fiscal_year=None):
     """Compare parsed sums with the totals printed in the act."""
     report = {"sections": {}, "grand_printed": grand, "ok": True}
     for number, total in sorted(printed.items()):
         parsed = sum(i["amount"] for i in items if i["section"] == number)
         report["sections"][number] = {"printed": total, "parsed": parsed, "difference": parsed - total}
-        if parsed != total:
+        known = KNOWN_DIFFERENCES.get((fiscal_year, number), 0)
+        if known and parsed - total == known:
+            report["sections"][number]["known_difference"] = known
+        elif parsed != total:
             report["ok"] = False
     parsed_all = sum(i["amount"] for i in items)
     report["grand_parsed"] = parsed_all
     # Some acts print no grand total, so the section totals have to cover all four sections.
-    if len(printed) != LAST_SECTION or (grand is not None and parsed_all != grand):
+    allowed = sum(s.get("known_difference", 0) for s in report["sections"].values())
+    if len(printed) != LAST_SECTION or (grand is not None and parsed_all - allowed != grand):
         report["ok"] = False
     return report
 
@@ -222,14 +255,15 @@ HEADING_CATEGORY = {
 SENIOR_CENTER_HEADINGS = {"new castle county", "kent county", "sussex county", "city of wilmington"}
 
 
-def clean_name(name, last_recipient):
+def clean_name(name, last_recipient, under=None):
     """Turn prose-style lines from the veterans and fire sections into readable names."""
     named = re.search(r"appropriated to (?:the )?(.+?)(?: the following| for |,? to be used)", name)
     if named:
         return named.group(1).strip(" ,")
-    purpose = re.match(r"\([ivx]+\)\s*(?:the\s+)?(.+)", name)
+    name = re.sub(r"^\d+ ambulances (?=[A-Z])", "", name)
+    purpose = re.match(r"\([ivx]+\)\s*(?:t ?he\s+)?(.+)", re.sub(r"\ba(?=\d+ )", "", name))
     if purpose:
-        return f"{last_recipient}: {purpose.group(1).rstrip('.')}"[:140]
+        return f"{under or last_recipient}: {purpose.group(1).rstrip('.')}"[:140]
     return name
 
 
@@ -274,7 +308,7 @@ def collect(refresh=False):
             reports.append(report)
             continue
 
-        check = reconcile(items, printed, grand)
+        check = reconcile(items, printed, grand, fiscal_year)
         report.update(status="published" if check["ok"] else "held_back", reconcile=check, records=len(items), document=label, pdf=pdf_url)
         reports.append(report)
         if not check["ok"]:
@@ -282,7 +316,7 @@ def collect(refresh=False):
 
         last_recipient = ""
         for index, item in enumerate(items):
-            item["name"] = clean_name(item["name"], last_recipient)
+            item["name"] = clean_name(item["name"], last_recipient, item["under"])
             if not item["name"].startswith(last_recipient + ":") or not last_recipient:
                 last_recipient = item["name"]
             heading = (item["heading"] or "").strip()
@@ -294,8 +328,12 @@ def collect(refresh=False):
                     category = "Seniors & Veterans"
                 else:
                     category = categorize(item["name"], heading)
-            kind = "State program or account" if item["account_code"] else recipient_type(item["name"])
-            if item["section"] == 3:
+            kind = "State program or account" if item["account_code"] else recipient_type(item["under"] if item["under"] and item["name"].startswith(item["under"]) else item["name"])
+            if heading.startswith("Department of") and kind == "Not determined":
+                kind = "Government (auto-tagged)"
+            if item["section"] == 3 and "Mayor and Council" in item["name"]:
+                kind = "Government (auto-tagged)"
+            elif item["section"] == 3:
                 kind = "Fire or ambulance company"
             elif item["section"] == 4:
                 kind = "Likely nonprofit (auto-tagged)"
@@ -312,7 +350,9 @@ def collect(refresh=False):
                 "requested": None,
                 "appropriated": item["amount"],
                 "status": "Appropriated",
-                "evidence": f"{bill} ({label}), p. {item['page']}; section totals reconciled",
+                "evidence": f"{bill} ({label}), p. {item['page']}; section totals reconciled"
+                            + (f", except ${rounding} the act lost to rounding" if (rounding := check["sections"][item["section"]].get("known_difference")) else "")
+                            + (f"; {doubt}" if (doubt := DOUBTFUL.get((fiscal_year, item["amount"]))) else ""),
                 "source_url": pdf_url,
             })
     return records, reports

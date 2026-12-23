@@ -508,6 +508,21 @@ ol.clauses.pairs { grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100
 @keyframes insert-in { from { opacity: 0; transform: translateY(4px); } }
 @keyframes insert-under { from { text-decoration-color: var(--navy); } to { text-decoration-color: transparent; } }
 
+/* Terms, privacy and refunds */
+.legal .clauses > li { grid-template-columns: 2.6rem minmax(0, 1fr); scroll-margin-top: 5rem; }
+.legal h2.clause-t { margin: 0 0 0.2rem; font-size: 1.45rem; line-height: 1.25; }
+.legal .clause-d { font-size: 1.1rem; } .legal .clause-d p + p { margin-top: 0.7em; }
+.legal .split { gap: 3.5rem; } .legal aside h2 { font-size: 1.15rem; margin-bottom: 0.6rem; }
+.legal aside ol { margin: 0; padding-left: 1.4rem; display: grid; gap: 0.4rem; } .legal aside ol::marker, .legal aside li::marker { color: var(--ink-3); }
+@media (min-width: 961px) { .legal aside { position: sticky; top: 5rem; } }
+.legal .page-head .notice { max-width: var(--measure); }
+.legal mark.blank { background: var(--navy-soft); color: var(--ink); padding: 0 0.2em; border-radius: 2px; }
+.legal .table-wrap { margin-bottom: 2.5rem; }
+.legal .legal-table thead th:nth-child(n), .legal .legal-table th, .legal .legal-table td { text-align: left; width: auto; vertical-align: top; }
+.legal .page-head + .split { margin-top: -1rem; } .legal .page-head + .split .clauses > li:first-child { border-top: 0; }
+.legal .legal-table td { font-family: var(--serif); font-size: 1rem; line-height: 1.45; } .legal .legal-table tbody th { width: 27%; font-weight: 600; }
+@media (max-width: 720px) { .legal-table, .legal-table tbody, .legal-table tr, .legal-table th, .legal-table td { display: block; } .legal-table thead { display: none; } .legal .legal-table tr { padding: 0.9rem 0; border-bottom: 1px solid var(--rule); } .legal .legal-table th[scope="row"], .legal .legal-table td { width: auto; padding: 0.15rem 0; border: 0; } .legal-table td::before { content: attr(data-label) ": "; font-family: var(--sans); font-size: 0.86rem; font-weight: 600; color: var(--ink-2); } }
+
 /* Statute-style list for "what this does" */
 ol.clauses { list-style: none; margin: 0; padding: 0; display: grid; }
 ol.clauses > li { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; gap: 0.25rem 1rem; padding: 1.15rem 0; border-bottom: 1px solid var(--rule); align-items: baseline; }

@@ -13,9 +13,8 @@ and what to prepare before applying. Everything links back to the source documen
 | `pipeline/tagging.py` | Keyword tags for program area and recipient type. |
 | `pipeline/build.py` | Builds all outputs. |
 | `pipeline/verify.py` | Independent checks. Run after every build. |
-| `pipeline/ocr_windows.ps1` | OCR for scanned veto messages, using Windows' built-in engine. |
 | `data/raw/` | Cached source documents (can be re-downloaded). |
-| `data/manual/` | OCR text of the Florida FY2026-27 veto message. |
+| `data/manual/` | Decisions made by reading a match by hand, with the reason for each. |
 | `data/out/` | `funding.sqlite` and `funding.csv`. |
 | `pipeline/states/maryland.py`, `utah.py` | Maryland bond initiatives and Utah Requests for Appropriation. |
 | `pipeline/states/mississippi.py`, `texas.py`, `georgia.py`, `alabama.py` | Named projects and recipients in those states' budget laws and reports. `common.py` holds what they share. |
@@ -26,7 +25,7 @@ and what to prepare before applying. Everything links back to the source documen
 | `web/assets/vendor/pdfjs/` | PDF.js, which reads a PDF draft inside the browser. It loads only when someone picks a PDF. |
 | `web/data/coach.json` | The questions, tips and pre-filing steps the application coach uses for each state. Edited by hand when a state changes its form. |
 | `web/partials/` | The masthead, footer and dialogs shared by every page, stitched in when the site is built. |
-| `pipeline/site.py` | Builds the website into `dist/`, stitching in the shared parts and the home page's opening lines. |
+| `pipeline/site.py` | Builds the website into `dist/`, stitching in the shared parts and the home page's opening lines. Add `--drafts` to read the unpublished legal pages. |
 | `pipeline/serve.py` | Serves `web/` on this computer for design work, stitching pages on each request. |
 | `DESIGN.md` | The design system ("The Enrolled Bill"): colours, type, layout and components. |
 | `server/` | The advisor, the application coach, sign-in checks and memberships. See `docs/MEMBERSHIP_SETUP.md`. |
@@ -90,7 +89,7 @@ What it finds on its own, and what needs a person:
 
 | State | By itself | Needs a person |
 |---|---|---|
-| Florida | New request years, forms and enrolled budgets | Reading the scanned veto message, once a year |
+| Florida | New request years, forms, enrolled budgets, and vetoes once the signed law is published | |
 | Delaware | New Grant-in-Aid acts and their sponsors | Only if an act doesn't match its printed totals |
 | Maryland, Utah | New sessions | |
 | Louisiana | New sessions' requests, shown as "Outcome not checked" | Adding the signed budget acts to `SESSION_BILLS`, once a year |
@@ -117,9 +116,9 @@ When a budget needs a person, the job opens a GitHub issue titled "New state bud
 
 | State | Data | Remaining work |
 |---|---|---|
-| Florida | 19,178 Senate requests, FY2017-18 to FY2026-27. 10,262 linked to enrolled budgets by form number. | Veto messages for years before FY2026-27. House requests. Review 14 uncertain vetoes. |
-| Delaware | 4,575 appropriations for FY2019, 2021, 2022, 2025, 2026, 2027. | Fix parsing for FY2017, 2018, 2020, 2023, 2024, which don't yet match printed totals. |
-| Louisiana | 227 NGO requests from the 2026 session, matched to Acts 3, 4 and 961 by name, with vetoes applied. 140 requests for 2027, with no outcome yet. | Load earlier sessions. Check 9 possible matches by hand. `legis.la.gov` fails DNS lookups on the build machine, so it's read only through GitHub's servers; use the Louisiana setup workflow for manual runs. New sessions need their budget bills added to `SESSION_BILLS`. |
+| Florida | 19,178 Senate requests, FY2017-18 to FY2026-27. 10,254 linked to enrolled budgets by form number, with vetoes for every year. | House requests. |
+| Delaware | 8,215 appropriations, FY2017 to FY2027, each year matching the act's printed totals. | |
+| Louisiana | 227 NGO requests from the 2026 session, matched to Acts 3, 4 and 961 by name, with vetoes applied. 140 requests for 2027, with no outcome yet. | Load earlier sessions. One possible match (Xtreme Measures) can't be settled from the act, because it names a slightly different company. `legis.la.gov` fails DNS lookups on the build machine, so it's read only through GitHub's servers; use the Louisiana setup workflow for manual runs. New sessions need their budget bills added to `SESSION_BILLS`. |
 | Maryland | 2,894 bond initiatives, 2019 to 2026, with outcomes. | |
 | Utah | 1,725 requests, 2016 to 2026. | Outcomes aren't in the source list. |
 | Mississippi | 1,401 Local Improvements projects from the 2022, 2023, 2024 and 2026 laws, with vetoes. | No 2025 list was found. A 2026 correction bill for older projects isn't applied. |
@@ -133,8 +132,10 @@ When a budget needs a person, the job opens a GitHub issue titled "New state bud
 - Florida's request list has project titles, not recipient names. Forms add the recipient and its real type,
   but only FY2026-27 has been read so far. Until `florida_history.yml` has run, other years use keyword guesses.
   FY2017-18 forms are scanned paper with different questions, so they aren't read.
-- Vetoes are checked only for FY2026-27. For earlier years the coach says "in the budget lawmakers passed", because
-  some of those items may have been vetoed later.
+- Florida vetoes are read from the signed budget laws, which print vetoed lines struck through (`florida_vetoes.py`).
+  A law is used only if its request numbers and amounts match the enrolled budget. A new year says "In budget, vetoes
+  not checked" until its law is published, and each update looks for it. Some lines print no amount, so vetoed totals are a little low.
+- Back sections of Florida's budget cite an earlier year's request numbers when they move leftover money. Those are skipped unless the project's name matches.
 - The update job has run on GitHub since November 2026, but its searches for new Mississippi, Texas, Georgia
   and Alabama budgets haven't run there yet. Sites may treat a data center differently from this computer, so
   watch the first runs.

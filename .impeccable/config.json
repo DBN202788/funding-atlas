@@ -20,6 +20,17 @@
         ],
         "createdAt": "2026-12-15T15:01:49.233Z",
         "reason": "Saved copies of state legislature pages used as source data, not the site's UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "web/legal/privacy.html",
+          "web/legal/refunds.html",
+          "web/legal/terms.html"
+        ],
+        "createdAt": "2026-12-23T13:45:39.818Z",
+        "reason": "Agent: source templates have no stylesheet until site.py builds them; the built page renders 39/23/18px"
       }
     ]
   }

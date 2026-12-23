@@ -127,15 +127,14 @@ function closest(rows, wordingOf, text, limit) {
   }).filter(x => x.shared >= 2).sort((a, b) => b.score - a.score).filter((x, _, all) => x.score >= all[0].score * CLOSE_ENOUGH).slice(0, limit).map(x => x.record);
 }
 
-const PASSED = new Set([...IN_BUDGET, "Vetoed by Governor", "In enrolled budget (veto check pending)"]);
-/** Florida's earlier years. Those budgets haven't been checked for vetoes, so they're counted apart from the current year. */
+/** Florida's earlier years, counted apart from the current year. */
 async function earlierYears(draft, records, scopeYear, store) {
   if (draft.state !== "FL") return null;
   const wording = await store.floridaDescriptions().catch(() => ({}));
   const rows = records.filter(r => r.state === "FL" && r.year < scopeYear && Object.hasOwn(wording, r.id) && !r.countedIn);
   if (rows.length < EARLIER_ENOUGH) return null;
   const found = closest(rows, r => `${r.hay} ${wording[r.id]}`, draft.text, EARLIER_NEIGHBORS), years = rows.map(r => r.year).sort();
-  return found.length < 10 ? null : { compared: found.length, in_budget: found.filter(r => PASSED.has(r.status)).length, from: years[0], to: years.at(-1) };
+  return found.length < 10 ? null : { compared: found.length, in_budget: found.filter(r => IN_BUDGET.has(r.status)).length, vetoed: found.filter(r => r.status === "Vetoed by Governor").length, from: years[0], to: years.at(-1) };
 }
 
 /** Finds the past requests whose wording is closest to the draft, and counts what happened to them. */

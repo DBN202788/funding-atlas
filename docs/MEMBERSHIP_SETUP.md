@@ -117,14 +117,31 @@ Use those numbers to set `MEMBER_QUESTIONS_PER_MONTH`, `FREE_QUESTIONS_PER_MONTH
 
 These are for you to decide, ideally with a qualified professional:
 
-- [ ] Terms of service, privacy policy and refund policy, with their addresses in `site-config.json`. The upgrade button won't appear in live mode without terms and privacy addresses.
-- [ ] The privacy policy says that questions and drafts are sent to Anthropic to be answered, that payments go through Stripe, and what's stored.
+- [ ] Terms of service, privacy policy and refund policy. Drafts are in `web/legal/`. See "Publishing the legal pages" below. The upgrade button won't appear in live mode without them.
+- [ ] The advisor runs on Anthropic, not Google's free tier. The privacy policy says that questions and drafts go to Anthropic, so it would be wrong until you switch.
 - [ ] Sales tax. If you need it, set up Stripe Tax and set `STRIPE_AUTOMATIC_TAX=yes`.
 - [ ] Whether the "Legislative Funding Atlas" name is available.
 - [ ] A support email address shown on the site.
 - [ ] Your final price and limits, based on step 5.
 
 To go live, create the same product in Stripe's live mode with its own webhook, replace the three Stripe values with the live ones, and set `ALLOW_LIVE_PAYMENTS=yes`. A live key does nothing until that last setting is on.
+
+### Publishing the legal pages
+
+The drafts describe how the code works today, but they aren't legal advice, and nobody qualified has reviewed them yet.
+
+1. Read them on your computer. Run `python -I pipeline/site.py --drafts`, then open `terms.html`, `privacy.html` and `refunds.html` on the test site.
+2. Have a qualified professional review them. Ask about these choices in particular:
+   - A full refund within 14 days of the first payment, and for a renewal nobody has used.
+   - No refund when someone deletes their account partway through a period.
+   - The limit on what you're responsible for, and which state's law applies.
+   - Accounts only for people 18 and over.
+   - Automatic renewal. Some states have rules about how it's shown at checkout and how people cancel.
+3. Fill in `web/legal/details.json`: your legal or business name, mailing address, support email, state and start date. All of these will be public. The site won't publish a page with one missing.
+4. In Stripe's customer portal settings, set cancellation to the end of the billing period, because the refund policy promises that.
+5. In `web/data/site-config.json`, set `termsUrl` to `terms.html`, `privacyUrl` to `privacy.html` and `refundUrl` to `refunds.html`. All three go on together.
+
+If you change what the site stores, or which AI service it uses, update the privacy policy first.
 
 ## Spending limits in the code
 

@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-23",
- "record_count": 31288,
+ "record_count": 34928,
  "form_years": [
   "FY2026-27"
  ],
@@ -139,12 +139,13 @@
      "budget_text": "unds is provided to the State of Florida Police Athletic/Activities League to provide leadership training in their Youth Director’s Program "
     }
    ],
-   "funded_or_pending": 138,
-   "veto_uncertain": 0,
-   "vetoed": 0,
-   "vetoed_by_title_only": 0,
-   "vetoed_amount": 0,
-   "veto_check": "pending",
+   "funded_or_pending": 81,
+   "vetoed": 57,
+   "partly_vetoed": 1,
+   "vetoed_amount": 18395935,
+   "earlier_year_numbers": [],
+   "veto_check": "applied",
+   "law": "https://laws.flrules.org/2017/70",
    "stage": "budget_link"
   },
   {
@@ -201,12 +202,13 @@
      "budget_text": " not available in the Grants and Donations Trust Fund, the State of Florida is not obligated to make payments under this section of proviso "
     }
    ],
-   "funded_or_pending": 490,
-   "veto_uncertain": 0,
-   "vetoed": 0,
-   "vetoed_by_title_only": 0,
-   "vetoed_amount": 0,
-   "veto_check": "pending",
+   "funded_or_pending": 423,
+   "vetoed": 67,
+   "partly_vetoed": 0,
+   "vetoed_amount": 42960892,
+   "earlier_year_numbers": [],
+   "veto_check": "applied",
+   "law": "https://laws.flrules.org/2018/9",
    "stage": "budget_link"
   },
   {
@@ -263,12 +265,13 @@
      "budget_text": "or Adult Learning & Support (Senate Form 2195)(HB 2597).............................. 1,000,000 Easterseals of Brevard and Collier Counties "
     }
    ],
-   "funded_or_pending": 589,
-   "veto_uncertain": 0,
-   "vetoed": 0,
-   "vetoed_by_title_only": 0,
-   "vetoed_amount": 0,
-   "veto_check": "pending",
+   "funded_or_pending": 426,
+   "vetoed": 163,
+   "partly_vetoed": 0,
+   "vetoed_amount": 77035544,
+   "earlier_year_numbers": [],
+   "veto_check": "applied",
+   "law": "https://laws.flrules.org/2019/115",
    "stage": "budget_link"
   },
   {
@@ -278,13 +281,13 @@
    "source": "https://www.flsenate.gov/Session/Bill/2020/5001/BillText/er/PDF",
    "status": "published",
    "forms_cited": 755,
-   "forms_linked": 754,
+   "forms_linked": 753,
    "forms_cited_not_in_listing": [
     "2641"
    ],
    "citations_without_amount": 95,
    "median_title_overlap": 1.0,
-   "weak_title_links": 41,
+   "weak_title_links": 40,
    "weak_examples": [
     {
      "form": "1415",
@@ -327,12 +330,15 @@
      "budget_text": " not available in the Grants and Donations Trust Fund, the State of Florida is not obligated to make payments under this section of proviso "
     }
    ],
-   "funded_or_pending": 754,
-   "veto_uncertain": 0,
-   "vetoed": 0,
-   "vetoed_by_title_only": 0,
-   "vetoed_amount": 0,
-   "veto_check": "pending",
+   "funded_or_pending": 278,
+   "vetoed": 475,
+   "partly_vetoed": 0,
+   "vetoed_amount": 220503301,
+   "earlier_year_numbers": [
+    "1947"
+   ],
+   "veto_check": "applied",
+   "law": "https://laws.flrules.org/2020/111",
    "stage": "budget_link"
   },
   {
@@ -389,12 +395,13 @@
      "budget_text": "unds from the General Revenue Fund (recurring base appropriations project) and $500,000 in nonrecurring funds from the General Revenue Fund "
     }
    ],
-   "funded_or_pending": 664,
-   "veto_uncertain": 0,
-   "vetoed": 0,
-   "vetoed_by_title_only": 0,
-   "vetoed_amount": 0,
-   "veto_check": "pending",
+   "funded_or_pending": 531,
+   "vetoed": 133,
+   "partly_vetoed": 1,
+   "vetoed_amount": 49631592,
+   "earlier_year_numbers": [],
+   "veto_check": "applied",
+   "law": "https://laws.flrules.org/2021/36",
    "stage": "budget_link"
   },
   {
@@ -451,12 +458,13 @@
      "budget_text": "__________________________________________________________ SECTION 3 - HUMAN SERVICES Louise Graham Regeneration Center - Adult Day Program "
     }
    ],
-   "funded_or_pending": 1144,
-   "veto_uncertain": 0,
-   "vetoed": 0,
-   "vetoed_by_title_only": 0,
-   "vetoed_amount": 0,
-   "veto_check": "pending",
+   "funded_or_pending": 783,
+   "vetoed": 361,
+   "partly_vetoed": 2,
+   "vetoed_amount": 502190907,
+   "earlier_year_numbers": [],
+   "veto_check": "applied",
+   "law": "https://laws.flrules.org/2022/156",
    "stage": "budget_link"
   },
   {
@@ -466,11 +474,11 @@
    "source": "https://www.flsenate.gov/Session/Bill/2023/2500/BillText/er/PDF",
    "status": "published",
    "forms_cited": 1504,
-   "forms_linked": 1504,
+   "forms_linked": 1503,
    "forms_cited_not_in_listing": [],
    "citations_without_amount": 128,
    "median_title_overlap": 1.0,
-   "weak_title_links": 39,
+   "weak_title_links": 38,
    "weak_examples": [
     {
      "form": "1507",
@@ -513,12 +521,15 @@
      "budget_text": "the General Revenue Fund (recurring base appropriations project) and $2,000,000 in nonrecurring funds from the Opioid Settlement Trust Fund "
     }
    ],
-   "funded_or_pending": 1504,
-   "veto_uncertain": 0,
-   "vetoed": 0,
-   "vetoed_by_title_only": 0,
-   "vetoed_amount": 0,
-   "veto_check": "pending",
+   "funded_or_pending": 1216,
+   "vetoed": 287,
+   "partly_vetoed": 6,
+   "vetoed_amount": 303791553,
+   "earlier_year_numbers": [
+    "2881"
+   ],
+   "veto_check": "applied",
+   "law": "https://laws.flrules.org/2023/239",
    "stage": "budget_link"
   },
   {
@@ -528,11 +539,11 @@
    "source": "https://www.flsenate.gov/Session/Bill/2024/5001/BillText/er/PDF",
    "status": "published",
    "forms_cited": 1490,
-   "forms_linked": 1490,
+   "forms_linked": 1489,
    "forms_cited_not_in_listing": [],
    "citations_without_amount": 110,
    "median_title_overlap": 1.0,
-   "weak_title_links": 34,
+   "weak_title_links": 33,
    "weak_examples": [
     {
      "form": "1423",
@@ -575,12 +586,15 @@
      "budget_text": "............. 175,000 NAMI Family and Peer Support (HF 3531) (SF 2425).......... 500,000 NAMI Sarasota and Manatee - Family Peer Navigation "
     }
    ],
-   "funded_or_pending": 1490,
-   "veto_uncertain": 0,
-   "vetoed": 0,
-   "vetoed_by_title_only": 0,
-   "vetoed_amount": 0,
-   "veto_check": "pending",
+   "funded_or_pending": 900,
+   "vetoed": 589,
+   "partly_vetoed": 14,
+   "vetoed_amount": 654345500,
+   "earlier_year_numbers": [
+    "1114"
+   ],
+   "veto_check": "applied",
+   "law": "https://laws.flrules.org/2024/231",
    "stage": "budget_link"
   },
   {
@@ -590,13 +604,13 @@
    "source": "https://www.flsenate.gov/Session/Bill/2025/2500/BillText/er/PDF",
    "status": "published",
    "forms_cited": 1636,
-   "forms_linked": 1635,
+   "forms_linked": 1632,
    "forms_cited_not_in_listing": [
     "3624"
    ],
    "citations_without_amount": 118,
    "median_title_overlap": 1.0,
-   "weak_title_links": 24,
+   "weak_title_links": 21,
    "weak_examples": [
     {
      "form": "2929",
@@ -639,12 +653,17 @@
      "budget_text": "tions Committee. The reports must include progress made to date, planned and actual completion dates, and planned and actual costs incurred "
     }
    ],
-   "funded_or_pending": 1635,
-   "veto_uncertain": 0,
-   "vetoed": 0,
-   "vetoed_by_title_only": 0,
-   "vetoed_amount": 0,
-   "veto_check": "pending",
+   "funded_or_pending": 1243,
+   "vetoed": 389,
+   "partly_vetoed": 11,
+   "vetoed_amount": 265512640,
+   "earlier_year_numbers": [
+    "2110",
+    "2735",
+    "1197"
+   ],
+   "veto_check": "applied",
+   "law": "https://laws.flrules.org/2025/198",
    "stage": "budget_link"
   },
   {
@@ -654,11 +673,11 @@
    "source": "https://www.flsenate.gov/Session/Bill/2026E/5001E/BillText/er/PDF",
    "status": "published",
    "forms_cited": 1854,
-   "forms_linked": 1854,
+   "forms_linked": 1852,
    "forms_cited_not_in_listing": [],
    "citations_without_amount": 83,
    "median_title_overlap": 1.0,
-   "weak_title_links": 37,
+   "weak_title_links": 35,
    "weak_examples": [
     {
      "form": "1528",
@@ -701,12 +720,16 @@
      "budget_text": "............................................... 49,500 Association for Development of the Exceptional - Culinary Academy and Senior Program "
     }
    ],
-   "funded_or_pending": 1362,
-   "veto_uncertain": 14,
-   "vetoed": 478,
-   "vetoed_by_title_only": 4,
-   "vetoed_amount": 289285677,
+   "funded_or_pending": 1371,
+   "vetoed": 481,
+   "partly_vetoed": 7,
+   "vetoed_amount": 292318289,
+   "earlier_year_numbers": [
+    "1578",
+    "2987"
+   ],
    "veto_check": "applied",
+   "law": "https://laws.flrules.org/2026/232",
    "stage": "budget_link"
   },
   {
@@ -825,7 +848,7 @@
    "fiscal_year": "FY2024",
    "source": "https://legis.delaware.gov/BillDetail?LegislationId=140762",
    "bill": "HB 197",
-   "status": "held_back",
+   "status": "published",
    "reconcile": {
     "sections": {
      "1": {
@@ -839,16 +862,21 @@
       "difference": 0
      },
      "3": {
-      "printed": 9451,
-      "parsed": 6318351,
-      "difference": 6308900
+      "printed": 10109451,
+      "parsed": 10109451,
+      "difference": 0
+     },
+     "4": {
+      "printed": 608591,
+      "parsed": 608591,
+      "difference": 0
      }
     },
     "grand_printed": 71992624,
-    "ok": false,
-    "grand_parsed": 139585980
+    "ok": true,
+    "grand_parsed": 71992624
    },
-   "records": 748,
+   "records": 769,
    "document": "Signed session law",
    "pdf": "https://legis.delaware.gov/SessionLaws/Chapter/GetPdfDocument?fileAttachmentId=628742"
   },
@@ -857,14 +885,35 @@
    "fiscal_year": "FY2023",
    "source": "https://legis.delaware.gov/BillDetail?LegislationId=129856",
    "bill": "SB 252",
-   "status": "held_back",
+   "status": "published",
    "reconcile": {
-    "sections": {},
+    "sections": {
+     "1": {
+      "printed": 28201165,
+      "parsed": 28201165,
+      "difference": 0
+     },
+     "2": {
+      "printed": 32531876,
+      "parsed": 32531876,
+      "difference": 0
+     },
+     "3": {
+      "printed": 8162724,
+      "parsed": 8162724,
+      "difference": 0
+     },
+     "4": {
+      "printed": 498141,
+      "parsed": 498141,
+      "difference": 0
+     }
+    },
     "grand_printed": 69393906,
-    "ok": false,
-    "grand_parsed": 0
+    "ok": true,
+    "grand_parsed": 69393906
    },
-   "records": 0,
+   "records": 757,
    "document": "Signed session law",
    "pdf": "https://legis.delaware.gov/SessionLaws/Chapter/GetPdfDocument?fileAttachmentId=573029"
   },
@@ -947,7 +996,7 @@
    "fiscal_year": "FY2020",
    "source": "https://legis.delaware.gov/BillDetail?legislationId=47901",
    "bill": "HB 260",
-   "status": "held_back",
+   "status": "published",
    "reconcile": {
     "sections": {
      "1": {
@@ -963,7 +1012,8 @@
      "3": {
       "printed": 6929686,
       "parsed": 6929698,
-      "difference": 12
+      "difference": 12,
+      "known_difference": 12
      },
      "4": {
       "printed": 358646,
@@ -972,7 +1022,7 @@
      }
     },
     "grand_printed": 55053772,
-    "ok": false,
+    "ok": true,
     "grand_parsed": 55053784
    },
    "records": 734,
@@ -1021,18 +1071,18 @@
    "fiscal_year": "FY2018",
    "source": "https://legis.delaware.gov/BillDetail?legislationId=26140",
    "bill": "HB 281",
-   "status": "held_back",
+   "status": "published",
    "reconcile": {
     "sections": {
      "1": {
       "printed": 18608587,
-      "parsed": 31493237,
-      "difference": 12884650
+      "parsed": 18608587,
+      "difference": 0
      },
      "2": {
       "printed": 13684001,
-      "parsed": 13714001,
-      "difference": 30000
+      "parsed": 13684001,
+      "difference": 0
      },
      "3": {
       "printed": 4712084,
@@ -1046,10 +1096,10 @@
      }
     },
     "grand_printed": 37248905,
-    "ok": false,
-    "grand_parsed": 50163555
+    "ok": true,
+    "grand_parsed": 37248905
    },
-   "records": 689,
+   "records": 683,
    "document": "Signed session law",
    "pdf": "https://legis.delaware.gov/SessionLaws/Chapter/GetPdfDocument?fileAttachmentId=353933"
   },
@@ -1058,18 +1108,18 @@
    "fiscal_year": "FY2017",
    "source": "https://legis.delaware.gov/BillDetail?LegislationId=24174",
    "bill": "SB 295",
-   "status": "held_back",
+   "status": "published",
    "reconcile": {
     "sections": {
      "1": {
       "printed": 23228686,
-      "parsed": 39270402,
-      "difference": 16041716
+      "parsed": 23228686,
+      "difference": 0
      },
      "2": {
       "printed": 16470687,
-      "parsed": 16900687,
-      "difference": 430000
+      "parsed": 16470687,
+      "difference": 0
      },
      "3": {
       "printed": 5889906,
@@ -1083,10 +1133,10 @@
      }
     },
     "grand_printed": null,
-    "ok": false,
-    "grand_parsed": 62366282
+    "ok": true,
+    "grand_parsed": 45894566
    },
-   "records": 703,
+   "records": 697,
    "document": "Signed session law",
    "pdf": "https://legis.delaware.gov/SessionLaws/Chapter/GetPdfDocument?fileAttachmentId=354566"
   },
@@ -1099,10 +1149,10 @@
    "listed": 228,
    "excluded": 1,
    "outcomes": {
-    "Appropriated (name match)": 86,
-    "No appropriation found by name": 112,
-    "Possible match, check source": 9,
-    "Vetoed by Governor": 20
+    "Appropriated (name match)": 90,
+    "No appropriation found by name": 113,
+    "Vetoed by Governor": 23,
+    "Possible match, check source": 1
    },
    "acts": {
     "HB1": {

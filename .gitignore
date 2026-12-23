@@ -1,6 +1,8 @@
 # Filed forms contain contact details. Only the extracted data in data/derived is shared.
 data/raw/florida_forms/
 data/raw/florida_veto/
+# Florida's signed budget laws are about 20 MB. The vetoes read from them are in data/derived/fl_vetoes.json.
+data/raw/florida_laws/
 # Louisiana request pages list board members' and officers' names and addresses.
 data/raw/louisiana_requests/
 # The Texas acts run to about 1,000 pages each. The sections used are in data/derived/tx_sections.json.

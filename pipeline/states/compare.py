@@ -18,7 +18,7 @@ FEATURES = [
 ]
 NONPROFIT = {"Nonprofit 501(c)(3)", "Nonprofit 501(c)(4)"}
 GROUPS = {"Funded": "funded", "Vetoed by Governor": "vetoed", "No budget citation found": "uncited"}
-# Earlier budgets haven't been checked for vetoes. What every year can show is whether a request was in the budget lawmakers passed.
+# Vetoes swing widely from year to year, so years are compared on whether a request was in the budget lawmakers passed.
 IN_PASSED_BUDGET = {"Funded", "Vetoed by Governor", "Funded (veto check uncertain)", "In enrolled budget (veto check pending)"}
 MIN_GROUP = 10  # Below this a percentage would mislead, so it's left out.
 

@@ -1,12 +1,13 @@
-"""Links Florida Senate request forms to the enacted budget and the veto message.
+"""Links Florida Senate request forms to the enacted budget and the Governor's vetoes.
 
 Since at least FY2021-22 the General Appropriations Act cites the Senate form
 number beside each project, as "(SF 1994)" or "(Senate Form 1994)". That makes
 these links exact, so no name matching is involved in deciding a project was funded.
 
 The enrolled budget is the version sent to the Governor, so it still contains
-items the Governor later vetoed. Vetoes are applied only for years where a veto
-message has been processed, and other years say that the check is outstanding.
+items the Governor later vetoed. Vetoes come from the signed law, where they're
+struck through (see florida_vetoes.py). Until a year's law is published, its
+records say that the check is outstanding.
 """
 import datetime
 import json
@@ -18,6 +19,7 @@ import sys
 sys.path.append(site.getusersitepackages())
 import pymupdf  # noqa: E402
 
+import florida_vetoes  # noqa: E402
 from fetch import cache_path, fetch  # noqa: E402
 
 B = "https://www.flsenate.gov/Session/Bill"
@@ -34,13 +36,15 @@ BUDGETS = {
     "FY2017-18": ("SB 2500", f"{B}/2017/2500/BillText/er/PDF"),
 }
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-VETO_OCR = {"FY2026-27": ROOT / "data" / "manual" / "fl_fy2026-27_veto_ocr.txt"}
-VETO_SOURCE = {"FY2026-27": "https://static-s3.lobbytools.com/docs/2026/6/29/139263_2026_budget_veto_message.pdf"}
-
-CITATION = re.compile(r"\(\s*(SF|Senate\s+Form|HF|HB)\s+(\d{3,4})\s*\)")
 # Budget amounts always carry commas. A bare number after a citation is the next
 # specific appropriation number, as in "(SF 3349). 2018 SPECIAL CATEGORIES".
 AMOUNT_AFTER = re.compile(r"\s*\.*\s*(\d{1,3}(?:,\d{3})+)\b")
+# Back sections move leftover money, as in "funds in Specific Appropriation 458 of chapter 2023-239,
+# for the Telecare Program (SF 1114) shall revert". That number is an earlier year's request.
+EARLIER_LAW = re.compile(r"chapter\s+\d{4}-\d+", re.I)
+LAW_FOLLOWS = re.compile(r"\s*,?\s*(?:provided\s+|appropriated\s+)?in\s+Specific\s+Appropriations?\s+[\w\s,]{1,40}of\s+chapter\s+\d{4}-\d+", re.I)
+REVERTS = re.compile(r"\brevert")
+NEW_SENTENCE = re.compile(r"\.\s+(?:The|These|This|From|Funds|Of|SECTION|Section|Nonrecurring|Recurring)\b")
 STOP_WORDS = {"the", "of", "and", "for", "in", "to", "a", "at", "on", "program", "project"}
 
 
@@ -104,56 +108,37 @@ def squeeze(text):
     return re.sub(r"[^a-z0-9]", "", (text or "").lower())
 
 
+def earlier_request(before, after=""):
+    """Return the wording that names an earlier year's project, or None if the citation is this year's."""
+    if LAW_FOLLOWS.match(after):
+        return re.split(r"SECTION\s+\d+\.", before)[-1][-250:]
+    laws = list(EARLIER_LAW.finditer(before))
+    tail = before[laws[-1].end():] if laws else ""
+    return tail if laws and not REVERTS.search(tail) and not NEW_SENTENCE.search(tail) else None
+
+
 def parse_budget(pdf_bytes):
     """Return {form_number: item} from the citations in a budget PDF."""
-    doc = pymupdf.open(stream=pdf_bytes, filetype="pdf")
-    items = {}
-    uncited_amounts = 0
-    for page_number, page in enumerate(doc, start=1):
+    items, uncited_amounts, previous = {}, 0, ""
+    for page_number, page in enumerate(pymupdf.open(stream=pdf_bytes, filetype="pdf"), start=1):
         text = page.get_text()
-        matches = list(CITATION.finditer(text))
-        index = 0
-        while index < len(matches):
-            # Adjacent citations such as "(HF 2115) (SF 1994)" describe a single project.
-            cluster = [matches[index]]
-            while index + 1 < len(matches) and not text[cluster[-1].end():matches[index + 1].start()].strip():
-                index += 1
-                cluster.append(matches[index])
-            index += 1
-
-            senate = [m.group(2) for m in cluster if m.group(1).startswith(("SF", "Senate"))]
-            house = [m.group(2) for m in cluster if m.group(1).startswith(("HF", "HB"))]
+        for cluster in florida_vetoes.clusters(text):
+            senate = florida_vetoes.senate_forms(cluster)
             if not senate:
                 continue
             after = AMOUNT_AFTER.match(text[cluster[-1].end():cluster[-1].end() + 160])
             amount = int(after.group(1).replace(",", "")) if after else None
-            if amount is None:
-                uncited_amounts += 1
-            context = text[max(0, cluster[0].start() - 220):cluster[0].start()]
-            for position, form in enumerate(senate):
-                item = items.setdefault(form, {"amount": 0, "pages": [], "house": set(), "context": "", "has_amount": False, "line_text": "", "line_amounts": []})
-                if not item["line_text"]:
-                    item["line_text"] = budget_line_text(context)
-                # One line can cite two forms, so its money is counted once, on the first form.
-                if amount is not None and position == 0:
-                    item["amount"] += amount
-                    item["has_amount"] = True
-                    item["line_amounts"].append(amount)
-                if page_number not in item["pages"]:
-                    item["pages"].append(page_number)
-                item["house"].update(house)
-                item["context"] += " " + context
+            uncited_amounts += amount is None
+            start = cluster[0].start()
+            earlier = earlier_request((previous + text[:start])[-700:], text[cluster[-1].end():]) if amount is None else None
+            for position, match in enumerate(senate):
+                items.setdefault(match.group(2), {"lines": []})["lines"].append({
+                    # One line can cite two forms, so its money is counted once, on the first form.
+                    "page": page_number, "amount": amount if position == 0 else None,
+                    "context": text[max(0, start - 220):start], "earlier": earlier,
+                })
+        previous = text
     return items, uncited_amounts
-
-
-def parse_vetoes(ocr_text):
-    """Return vetoed form numbers read from OCR text, with nearby wording for checking."""
-    senate, house = {}, {}
-    for match in re.finditer(r"\b(SF|HF)\s*\)?\s*(\d{4})", ocr_text):
-        context = ocr_text[max(0, match.start() - 240):match.start()]
-        (senate if match.group(1) == "SF" else house).setdefault(match.group(2), []).append(context)
-    squeezed = re.sub(r"[^a-z0-9]", "", ocr_text.lower())
-    return senate, house, squeezed
 
 
 def link(records, look_for_new_budgets=False):
@@ -190,71 +175,63 @@ def link(records, look_for_new_budgets=False):
                 record["status"] = "Requested (budget not yet checked)"
             continue
 
-        veto_data = None
-        if fiscal_year in VETO_OCR and VETO_OCR[fiscal_year].exists():
-            veto_data = parse_vetoes(VETO_OCR[fiscal_year].read_text(encoding="utf-8"))
+        vetoes, waiting = florida_vetoes.vetoes_for(fiscal_year, url, {form: [line["amount"] for line in item["lines"]] for form, item in items.items()}, look=look_for_new_budgets)
 
         forms = {r["form_number"]: r for r in year_records}
-        overlaps, weak_links, vetoed_count, vetoed_amount, vetoed_by_title, funded, uncertain = [], [], 0, 0, 0, 0, 0
+        overlaps, weak_links, earlier, vetoed_count, vetoed_amount, partly, funded = [], [], [], 0, 0, 0, 0
         for form, item in items.items():
             record = forms.get(form)
             if not record:
                 continue
-            overlap = title_overlap(record["name"], item["context"])
+            struck = vetoes["struck"].get(form, {}) if vetoes else {}
+            lines = [dict(line, struck=struck.get(str(i))) for i, line in enumerate(item["lines"])
+                     if line["earlier"] is None or title_overlap(record["name"], line["earlier"]) >= 0.5]
+            if not lines:
+                earlier.append(form)
+                continue
+            context = " ".join(line["context"] for line in lines)
+            overlap = title_overlap(record["name"], context)
             overlaps.append(overlap)
             if overlap < 0.34:
-                weak_links.append({"form": form, "title": record["name"], "budget_text": re.sub(r"\s+", " ", item["context"])[-140:]})
+                weak_links.append({"form": form, "title": record["name"], "budget_text": re.sub(r"\s+", " ", context)[-140:]})
 
-            record["budget_pages"] = item["pages"]
+            pages = list(dict.fromkeys(line["page"] for line in lines))
+            record["budget_pages"] = pages
             record["match_method"] = "Exact form-number citation"
-            record["appropriated"] = item["amount"] if item["has_amount"] else None
-            pages = ", ".join(str(p) for p in item["pages"][:4])
-            record["evidence"] = f"Request form {form} is cited in {bill} (enrolled), p. {pages}"
+            record["evidence"] = f"Request form {form} is cited in {bill} (enrolled), p. {', '.join(map(str, pages[:4]))}"
             record["budget_url"] = url
+            if vetoes:
+                record["budget_text"] = budget_line_text(lines[0]["context"])
 
-            if veto_data is None:
-                record["status"] = "In enrolled budget (veto check pending)"
-                funded += 1
-                continue
+            def money(chosen):
+                amounts = [line["amount"] for line in chosen if line["amount"] is not None]
+                return sum(amounts) if amounts else None
 
-            senate, house, squeezed = veto_data
-            senate_contexts = senate.get(form, [])
-            house_contexts = [c for h in item["house"] for c in house.get(h, [])]
-            contexts = senate_contexts + house_contexts
-            line_text = item["line_text"]
-            record["budget_text"] = line_text
-
-            # The veto message reuses the budget's wording, which can differ from the request form.
-            # Scanned text can misread a digit, so a lone number hit needs matching wording too.
-            both_numbers = bool(senate_contexts and house_contexts)
-            wording = any(max(title_overlap(record["name"], c), title_overlap(line_text, c)) >= 0.4 for c in contexts)
-            by_title = any(len(squeeze(t)) >= 18 and squeeze(t) in squeezed for t in (record["name"], line_text))
-            # A project can be split across budget lines, and the Governor can veto only some of them.
-            lines = len(item["line_amounts"])
-            hits = max(len(senate_contexts), len(house_contexts))
-            if lines > 1 and hits < lines and (both_numbers or (contexts and wording) or by_title):
-                record["status"] = "Funded (veto check uncertain)"
-                record["evidence"] += f"; this project has {lines} budget lines and the scanned veto message lists {hits}, so it may be partly vetoed. Check the source"
-                record["veto_url"] = VETO_SOURCE.get(fiscal_year)
-                uncertain += 1
-            elif both_numbers or (contexts and wording) or by_title:
-                method = "form numbers" if both_numbers else ("form number and wording" if contexts and wording else "wording")
+            kept, gone = [line for line in lines if not line["struck"]], [line for line in lines if line["struck"]]
+            # Keeping last year's unspent money isn't new funding, so it doesn't turn a veto into an award.
+            carried = [line for line in kept if line["earlier"] is not None and line["amount"] is None]
+            only_carried = bool(gone) and len(carried) == len(kept) > 0
+            if only_carried:
+                kept = []
+            record["appropriated"] = money(kept)
+            if gone:
+                record["vetoed_amount"] = money(gone)
+                record["veto_url"] = vetoes["url"]
+                vetoed_amount += record["vetoed_amount"] or 0
+                where = f"chapter {vetoes['chapter']}, p. {', '.join(map(str, dict.fromkeys(line['struck'] for line in gone)))}"
+            if gone and not kept:
                 record["status"] = "Vetoed by Governor"
-                record["vetoed_amount"] = record["appropriated"]
                 record["appropriated"] = 0
-                record["evidence"] += f"; listed in the Governor's veto message ({method} matched in scanned text)"
-                record["veto_url"] = VETO_SOURCE.get(fiscal_year)
+                record["evidence"] += f"; struck out as vetoed by the Governor in the signed law ({where})"
+                if only_carried:
+                    record["evidence"] += f". Page {carried[0]['page']} separately deals with unspent money from an earlier year and prints no amount for it"
                 vetoed_count += 1
-                vetoed_by_title += 0 if contexts else 1
-                vetoed_amount += record.get("vetoed_amount") or 0
-            elif contexts:
-                record["status"] = "Funded (veto check uncertain)"
-                record["evidence"] += "; a form number in the scanned veto message matched but the wording did not, so check the source"
-                record["veto_url"] = VETO_SOURCE.get(fiscal_year)
-                uncertain += 1
             else:
-                record["status"] = "Funded"
+                record["status"] = "Funded" if vetoes else "In enrolled budget (veto check pending)"
                 funded += 1
+                if gone:
+                    partly += 1
+                    record["evidence"] += f"; the Governor vetoed {'$' + format(record['vetoed_amount'], ',') if record['vetoed_amount'] else 'part'} of it, struck out in the signed law ({where})"
 
         for record in year_records:
             if record["status"] == "Requested":
@@ -271,13 +248,16 @@ def link(records, look_for_new_budgets=False):
             weak_title_links=len(weak_links),
             weak_examples=weak_links[:8],
             funded_or_pending=funded,
-            veto_uncertain=uncertain,
             vetoed=vetoed_count,
-            vetoed_by_title_only=vetoed_by_title,
+            partly_vetoed=partly,
             vetoed_amount=vetoed_amount,
-            veto_check="applied" if veto_data else "pending",
+            earlier_year_numbers=earlier,
+            veto_check="applied" if vetoes else "pending",
         )
-        if not veto_data and fiscal_year > max(VETO_OCR):
-            report["new_budget"] = f"Florida's {fiscal_year} budget is linked, but the Governor's veto message is a scan that needs reading by hand."
+        if vetoes:
+            report["law"] = vetoes["url"]
+        else:
+            report["veto_reason"] = waiting
+            report["new_budget"] = f"Florida's {fiscal_year} budget is linked, but vetoes aren't checked yet: {waiting}. Each update tries again."
         reports.append(report)
     return reports

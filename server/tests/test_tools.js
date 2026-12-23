@@ -163,13 +163,15 @@ describe("advisor tools", () => {
     const form = await call("get_application", { id: record.id }, store);
     assert.equal(form.is_error, undefined);
     assert.ok(form.summary);
+    // Louisiana: 2911 Academy, Heroes of New Orleans and Volunteers of America were settled by hand in December 2026.
     // Six more Community Power South requests were shown as vetoed until lines were credited by project.
     const vetoed = await call("search_funding", { state: "LA", outcome: "Vetoed by Governor" }, store);
-    assert.equal(vetoed.total_matches, 20);
+    assert.equal(vetoed.total_matches, 23);
+    // Florida: counted from the strike marks in chapter 2026-232, not from the scanned letter used before.
     const fl = await call("summarize_funding", { state: "FL", fiscal_year: "FY2026-27" }, store);
     assert.equal(fl.reduce((sum, area) => sum + area.records, 0), 2808);
-    assert.equal(fl.reduce((sum, area) => sum + area.vetoed, 0), 478);
-    assert.equal(fl.reduce((sum, area) => sum + area.in_budget, 0), 1376);
+    assert.equal(fl.reduce((sum, area) => sum + area.vetoed, 0), 481);
+    assert.equal(fl.reduce((sum, area) => sum + area.in_budget, 0), 1371);
     assert.ok((await call("compare_applications", {}, store)).counts);
     assert.ok((await call("get_requirements", { state: "LA" }, store)).items.length > 5);
   });

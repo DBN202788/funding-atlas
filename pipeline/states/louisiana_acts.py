@@ -265,6 +265,24 @@ def load_all_entries(session="26RS"):
     return entries, report
 
 
+def table_entry(name, line, session="26RS"):
+    """Read one amount from a table in an act, such as "Louisiana Bar Foundation $ 4,220,853". Returns None if the act no longer says that."""
+    acts = json.loads((ROOT / "data" / "derived" / f"la_acts_{session}.json").read_text(encoding="utf-8"))
+    bill = line["bill"]
+    if "act" not in acts.get(bill, {}) or not document_path(acts, bill).exists():
+        return None
+    row = next((r for number, rows, _ in read_pages(document_path(acts, bill)) if number == line["page"] for r in rows if r["line"] == line["line"]), None)
+    label = re.sub(r"\s*\$\s*[\d,]+$", "", row["text"]) if row else ""
+    if not row or row["amount"] != line["amount"] or normalize(label) not in _variants(name):
+        return None
+    entry = {"bill": bill, "page": line["page"], "start": line["line"], "end": line["line"], "span": [(line["page"], line["line"])], "amount": row["amount"], "negative": False,
+             "text": label, "act_url": acts[bill]["act"]["url"], "veto_url": acts[bill].get("veto", {}).get("url"), "fully_vetoed": False, "vetoed_amount": 0}
+    if "veto" in acts[bill] and document_path(acts, bill, "veto").exists():
+        lines, ranges, _ = parse_veto_letter(document_path(acts, bill, "veto"))
+        apply_vetoes([entry], lines, ranges)
+    return entry
+
+
 def text_mentions(requests, matches, session="26RS"):
     """Find names in act text outside standard funding lines, such as conditions and notes."""
     acts = json.loads((ROOT / "data" / "derived" / f"la_acts_{session}.json").read_text(encoding="utf-8"))

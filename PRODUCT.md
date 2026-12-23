@@ -26,7 +26,7 @@ Built from the legislatures' own records, request by request, with each record l
 
 ## Operating Context
 
-- States loaded: Florida (requests, budget links, FY2026-27 vetoes and application forms), Delaware (awards), Louisiana (2026 requests matched to acts, with vetoes, and 2027 requests), Maryland (bond initiatives, 2019–2026), Utah (requests only, 2016–2026), Mississippi (local projects with vetoes, 2022–2026 except 2025), Texas (budget items, 2022–2027), Georgia (budget changes, FY2022–FY2027), Alabama (named budget lines, FY2021–FY2027). Hawaii and Virginia are candidates.
+- States loaded: Florida (requests, budget links and vetoes for every year from FY2017-18, and application forms), Delaware (awards, FY2017–FY2027), Louisiana (2026 requests matched to acts, with vetoes, and 2027 requests), Maryland (bond initiatives, 2019–2026), Utah (requests only, 2016–2026), Mississippi (local projects with vetoes, 2022–2026 except 2025), Texas (budget items, 2022–2027), Georgia (budget changes, FY2022–FY2027), Alabama (named budget lines, FY2021–FY2027). Hawaii and Virginia are candidates.
 - Data refreshes weekly on GitHub. New budgets are found automatically, and an issue tells the owner when one needs a person. The member server runs on Vercel, with Supabase for accounts and drafts.
 - Sign-in methods: email and password, email link, and Google once it's enabled.
 
@@ -37,7 +37,7 @@ Built from the legislatures' own records, request by request, with each record l
 - The advisor runs on Gemini's free tier while testing, with Claude planned for launch.
 - **Application coach:** asks each state's questions one at a time or sorts a pasted draft, reads PDF, Word and text files inside the browser, rates each answer strong, needs work or missing, and suggests edits from the person's own facts. Florida is compared with full applications (FY2026-27 now, with FY2018-19 to FY2025-26 added as their forms are read), and Louisiana with form summaries. The other states get their questions, checklist and whatever public outcomes exist. It never adds facts, copies another application, or predicts funding. Sell it as "a stronger, complete, state-ready application".
 - Never present a pattern as a prediction or a chance of funding. Never infer a veto reason.
-- Legal pages (terms, privacy, refunds) are not written yet, and live payments stay off until they are.
+- Legal pages (terms, privacy, refunds) are drafted in `web/legal/` but not published. They need the owner's details and a professional's review, and live payments stay off until they're up.
 
 ## Brand Commitments
 
@@ -46,7 +46,7 @@ Built from the legislatures' own records, request by request, with each record l
 
 ## Evidence on Hand
 
-- 31,288 records across nine states, with source links, in `web/data/`.
+- 34,928 records across nine states, with source links, in `web/data/`.
 - No testimonials, customer logos, usage figures or press exist. Don't invent any.
 
 ## Product Principles

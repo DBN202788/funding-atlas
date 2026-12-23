@@ -41,5 +41,14 @@ check("reads the directory", louisiana.parse_directory(DIRECTORY) == [("3407", "
 docs = louisiana.bill_documents('<a href="ViewDocument.aspx?d=1">HB312 Act 961</a><a href="ViewDocument.aspx?d=2">HB312 Veto Message</a><a href="ViewDocument.aspx?d=3">HB312 Enrolled</a>')
 check("finds the act and veto message only", set(docs) == {"act", "veto"} and docs["act"][1] == "961")
 
+# A person's decision settles which request a line is for, and only for a request that could claim it.
+line = {"bill": "HB2", "page": 5, "start": 7, "amount": 900, "text": "EXAMPLE WORKS: Renovation"}
+two = {i: {"name": "Example Works", "amount": n, "summary": s, "request_type": "Capital"} for i, n, s in (("1", 100, "north"), ("2", 200, "south"))}
+found = {i: {"confirmed": [line]} for i in two}
+key = ("HB2", 5, 7)
+check("an unclear line stays unclear", louisiana.assign_lines(two, found, {})[key][1] == "unsure")
+check("a decision made by hand is used", louisiana.assign_lines(two, found, {}, {"HB2 p. 5 line 7": {"request": "1"}})[key] == ("1", "read by hand"))
+check("a decision for another organization is ignored", louisiana.assign_lines(two, found, {}, {"HB2 p. 5 line 7": {"request": "9"}})[key][1] == "unsure")
+
 print("\nAll Louisiana tests passed" if not failures else f"\n{failures} failed")
 sys.exit(1 if failures else 0)

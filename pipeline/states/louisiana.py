@@ -232,7 +232,7 @@ def request_for_line(entry, rivals):
     return best[0], "amount" if best[1][1] else "wording"
 
 
-def assign_lines(usable, matches, counted_in):
+def assign_lines(usable, matches, counted_in, decided=None):
     """Credit each budget line to one request. Returns {line key: (ngo_id, reason)}."""
     claims = {}
     for ngo_id in usable:
@@ -240,6 +240,10 @@ def assign_lines(usable, matches, counted_in):
             for entry in matches[ngo_id]["confirmed"]:
                 claims.setdefault((entry["bill"], entry["page"], entry["start"]), (entry, {}))[1][ngo_id] = usable[ngo_id]
     assigned = {key: request_for_line(entry, rivals) for key, (entry, rivals) in claims.items()}
+    for (bill, page, start), (entry, rivals) in claims.items():
+        choice = (decided or {}).get(f"{bill} p. {page} line {start}", {}).get("request")
+        if choice in rivals:
+            assigned[(bill, page, start)] = (choice, "read by hand")
     settled = {ngo_id for ngo_id, _ in assigned.values() if ngo_id}
     for key, (entry, rivals) in claims.items():
         if assigned[key][0] is None:
@@ -273,9 +277,20 @@ def build_records(session, requests, entries, review):
     downgrade = {k.lower(): v for k, v in review.get("downgrade_to_possible", {}).items()}
     usable = {k: r for k, r in requests.items() if (r.get("name") or "").strip().lower() not in excluded}
     matches = louisiana_acts.match_requests(usable, entries)
+    same = review.get("same_organization", {})
+    for ngo_id in set(same) & set(matches):
+        # Only the line that was read counts. A similar name on another line can be a different organization.
+        chosen = [e for e in matches[ngo_id]["possible"] if f"{e['bill']} p. {e['page']} line {e['start']}" == same[ngo_id]["line"]]
+        if chosen:
+            matches[ngo_id] = {"confirmed": matches[ngo_id]["confirmed"] + chosen, "possible": []}
+    for ngo_id, line in ({} if waiting else review.get("table_lines", {})).items():
+        entry = louisiana_acts.table_entry(usable[ngo_id].get("name"), line, session) if ngo_id in usable else None
+        if entry:
+            matches[ngo_id]["confirmed"].append(entry)
+    decided = review.get("line_for", {})
     mentions = {} if waiting else louisiana_acts.text_mentions(usable, matches, session)
     counted_in = find_counted_in(usable, review)
-    assigned = assign_lines(usable, matches, counted_in)
+    assigned = assign_lines(usable, matches, counted_in, decided)
     records, details = [], {}
     for ngo_id, request in sorted(usable.items(), key=lambda kv: -(kv[1].get("amount") or 0)):
         found = matches[ngo_id]
@@ -298,7 +313,7 @@ def build_records(session, requests, entries, review):
             if line_shared:
                 shared = True
             line = {
-                "act": louisiana_acts.BILL_LABEL[entry["bill"]], "page": entry["page"], "lines": f"{entry['start']}-{entry['end']}",
+                "act": louisiana_acts.BILL_LABEL[entry["bill"]], "page": entry["page"], "lines": f"{entry['start']}-{entry['end']}" if entry["end"] != entry["start"] else str(entry["start"]),
                 "amount": entry["amount"], "for": holder, "why": reason,
                 "vetoed": entry["fully_vetoed"], "shared": line_shared, "wording": entry_wording(entry), "url": entry["act_url"],
             }
@@ -311,7 +326,7 @@ def build_records(session, requests, entries, review):
                     vetoed += entry.get("vetoed_amount") or 0
         all_vetoed = bool(confirmed) and all(e["fully_vetoed"] for e, _ in own or others)
         open_lines = any(line["why"] == "unsure" for _, line in others)
-        cite = lambda pairs: "; ".join(f"{x['act']} p. {x['page']}, lines {x['lines']}: \"{x['wording'][:90]}\"{' (vetoed)' if x['vetoed'] else ''}" for _, x in pairs[:4])
+        cite = lambda pairs: "; ".join(f"{x['act']} p. {x['page']}, {'lines' if '-' in x['lines'] else 'line'} {x['lines']}: \"{x['wording'][:90]}\"{' (vetoed)' if x['vetoed'] else ''}" for _, x in pairs[:4])
 
         if waiting:
             status, evidence = STATUS_WAITING, f"Filed for the {session_label(session)}. This session's budget acts haven't been read yet, so the outcome isn't known here."
@@ -336,6 +351,9 @@ def build_records(session, requests, entries, review):
             status, evidence = STATUS_NONE, "The organization's name wasn't found in Act 3, Act 4 or Act 961. It could still be funded under other wording."
         if shared:
             evidence += " At least one line is shared among several recipients, so its amount isn't credited here."
+        if confirmed and ngo_id in same:
+            evidence += " " + same[ngo_id]["why"]
+        evidence += "".join(f" {choice['why']}" for choice in decided.values() if own and choice["request"] == ngo_id)
         if unsure and own:
             evidence += " " + UNSURE
         link = None

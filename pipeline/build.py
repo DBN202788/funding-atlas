@@ -59,13 +59,14 @@ def apply_forms(records):
     derived = {p.stem.replace("fl_forms_", "") for p in florida_forms.DERIVED.glob("fl_forms_*.json")} if florida_forms.DERIVED.exists() else set()
     raw_years = {y for y in fl_years if any(florida_forms.cache_path(r["source_url"], "florida_forms").exists() for r in records if r["fiscal_year"] == y and r["state"] == "FL")}
     newest = sorted(fl_years)[-1:]
+    checked = [y for y in sorted(fl_years) if compare.has_outcomes([r for r in records if r["state"] == "FL" and r["fiscal_year"] == y])][-1:]
     for fiscal_year in sorted((set(FORM_YEARS) | derived | raw_years | set(newest)) & fl_years, reverse=True):
         year_records = [r for r in records if r["state"] == "FL" and r["fiscal_year"] == fiscal_year]
         forms, errors = florida_forms.extract_year(fiscal_year, year_records)
         forms = {number: {k: v for k, v in form.items() if k != "reader"} for number, form in forms.items()}
         all_forms[fiscal_year] = forms
         # Only years people search for examples carry descriptions in the main file. Older ones go in a file the coach reads.
-        recent = fiscal_year in newest or compare.has_outcomes(year_records)
+        recent = fiscal_year in newest + checked
         for record in year_records:
             form = forms.get(record["form_number"])
             if not form:
@@ -211,7 +212,7 @@ def main(refresh=False):
     write_web(records, reports, all_forms, comparisons, history)
     print("records", len(records))
     for report in reports:
-        summary = {k: report.get(k) for k in ("state", "fiscal_year", "stage", "status", "records", "forms_linked", "vetoed", "veto_uncertain", "reason") if report.get(k) is not None}
+        summary = {k: report.get(k) for k in ("state", "fiscal_year", "stage", "status", "records", "forms_linked", "vetoed", "partly_vetoed", "veto_reason", "reason") if report.get(k) is not None}
         print(summary)
     return records, reports
 

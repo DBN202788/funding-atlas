@@ -126,9 +126,7 @@ def review_items(reports, stale, watched_changed, watched_unreachable, diff, pro
         if report.get("status") == "requests_only":
             items.append(("Budget not linked yet", f"{state} {fiscal_year}: add it in florida_budget.py once it has passed"))
         if report.get("stage") == "budget_link" and report.get("veto_check") == "pending":
-            items.append(("Veto message not processed", f"{state} {fiscal_year}"))
-        if report.get("veto_uncertain"):
-            items.append(("Uncertain vetoes to check by hand", f"{state} {fiscal_year}: {report['veto_uncertain']} records"))
+            items.append(("Vetoes not checked yet", f"{state} {fiscal_year}: {report.get('veto_reason')}"))
         if report.get("stage") == "forms" and report.get("records", 0) < report.get("listed", 0):
             items.append(("Forms not yet read", f"{state} {fiscal_year}: {report['records']} of {report['listed']}"))
         possible = report.get("outcomes", {}).get("Possible match, check source")

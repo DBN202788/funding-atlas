@@ -4,6 +4,8 @@ Each page in web/ is a full document. Lines like <!--#include masthead--> pull i
 parts from web/partials/, and the home page gets its coverage figures and opening lines from the
 published records, so its first screen shows real data before any script runs.
 Usage: python -I pipeline/site.py
+Add --drafts to also build the legal pages in web/legal/ for reading. Without it, they're left out until
+site-config.json points to them, and a page with a detail still blank stops the build.
 """
 import html
 import json
@@ -149,7 +151,6 @@ def year_drawing(records, paths):
     rows = [r for r in florida if r["year"] == year]
     groups, total = outcome_groups(rows), len(rows)
     funded, vetoed, other = (n for _, n in groups)
-    unsure = sum(1 for r in rows if r["status"] == "Funded (veto check uncertain)")
     names = {"funded": ("Funded after vetoes", "check"), "vetoed": ("Vetoed by the Governor", "x"), "none": ("No budget citation found", "dash")}
     key = "".join(f'<li style="--n:{n}"><b>{n:,}</b><span class="mark {cls}">{drawn(names[cls][1], paths)}{names[cls][0]}</span><span class="small muted">{n / total:.0%} of requests</span></li>' for cls, n in groups)
     label = f"Of {total:,} Florida requests in {year}, {funded:,} were funded after vetoes, {vetoed:,} were vetoed and {other:,} have no budget citation."
@@ -165,7 +166,7 @@ def year_drawing(records, paths):
         words = ", ".join(f"{n:,} {w}" for (_, n), w in zip(sizes[area], ("funded", "vetoed", "with no citation")))
         href = "records.html?" + urllib.parse.urlencode({"state": "FL", "year": year, "area": area})
         items.append(f'<li><a class="area" href="{esc(href)}" data-tip="{esc(area)}: {words}">{drawn(area, paths)}<span class="area-name">{esc(area)}</span><span class="area-n">{count:,}<span class="sr-only"> requests: {words}</span></span><span class="track" aria-hidden="true">{segs}</span></a></li>')
-    return {"stat year": esc(year), "stat filed": f"{total:,}", "stat unsure": f"{unsure:,}", "home-field": field, "home-areas": "".join(items)}
+    return {"stat year": esc(year), "stat filed": f"{total:,}", "home-field": field, "home-areas": "".join(items)}
 
 
 def state_map(records):
@@ -232,14 +233,48 @@ def home_parts():
     }
 
 
-def render(name, parts_cache=None):
+LEGAL_PAGES = {"termsUrl": ("terms.html", "Terms"), "privacyUrl": ("privacy.html", "Privacy"), "refundUrl": ("refunds.html", "Refunds and cancelling")}
+LEGAL_BLANKS = {"operator": "your legal or business name", "address": "your mailing address", "email": "your support email", "law": "your state", "effective": "date", "refundDays": "number"}
+
+
+def legal_pages():
+    """The legal pages site-config.json turns on. They link to each other, so it's all three or none."""
+    config = json.loads((WEB / "data" / "site-config.json").read_text(encoding="utf-8"))
+    chosen = [name for key, (name, _) in LEGAL_PAGES.items() if config.get(key) == name]
+    if chosen and len(chosen) < len(LEGAL_PAGES):
+        raise SystemExit("site-config.json must turn on terms.html, privacy.html and refunds.html together, because they link to each other.")
+    return chosen
+
+
+def fill_legal(name, text, draft):
+    """Puts the owner's details into a legal page. A draft shows what's missing; a published page can't have gaps."""
+    details = json.loads((WEB / "legal" / "details.json").read_text(encoding="utf-8"))
+
+    def detail(match):
+        key = match.group(1)
+        value = str(details.get(key) or "").strip()
+        if value and key == "email":
+            return f'<a href="mailto:{esc(value)}">{esc(value)}</a>'
+        if not value and not draft:
+            raise SystemExit(f"{name} can't be published: fill in \"{key}\" in web/legal/details.json first.")
+        return esc(value) if value else f'<mark class="blank">[{LEGAL_BLANKS[key]}]</mark>'
+    text = re.sub(r"<!--#legal (\w+)-->", detail, text)
+    note = '<p class="notice"><b>Draft, not in effect.</b> Have a qualified professional review it first. Marked gaps are details only you can supply.</p>'
+    return text.replace("<!--#legal-draft-->", note if draft else "")
+
+
+def render(name, parts_cache=None, draft=False):
     """Returns the finished HTML for one page in web/."""
-    text = (WEB / name).read_text(encoding="utf-8")
+    legal = {page for page, _ in LEGAL_PAGES.values()}
+    text = (WEB / "legal" / name if name in legal else WEB / name).read_text(encoding="utf-8")
     partials = {p.stem: p.read_text(encoding="utf-8").rstrip("\n") for p in (WEB / "partials").glob("*.html")}
 
     def include(match):
         return partials[match.group(1)]
     text = re.sub(r"<!--#include ([\w-]+)-->", include, text)
+    text = text.replace("<!--#legal-links-->", "".join(f'<li><a href="{page}">{label}</a></li>' for page, label in LEGAL_PAGES.values() if draft or page in legal_pages()))
+    if name in legal:
+        text = fill_legal(name, text, draft)
     if "<!--#home-" in text or "<!--#stat " in text:
         parts = parts_cache if parts_cache is not None else home_parts()
         text = re.sub(r"<!--#((?:home-[\w-]+)|(?:stat \w+))-->", lambda m: parts[m.group(1)], text)
@@ -266,7 +301,7 @@ def not_found(page: str) -> str:
     return page.replace("<head>", '<head>\n<base href="/funding-atlas/">', 1)
 
 
-def build():
+def build(drafts=False):
     if not (WEB / "data" / "records.json").exists():
         raise SystemExit("Run pipeline/build.py or pipeline/update.py first.")
     shutil.rmtree(DIST, ignore_errors=True)
@@ -274,6 +309,8 @@ def build():
     parts = home_parts()
     for page in sorted(WEB.glob("*.html")):
         (DIST / page.name).write_text(render(page.name, parts), encoding="utf-8")
+    for page in [name for name, _ in LEGAL_PAGES.values()] if drafts else legal_pages():
+        (DIST / page).write_text(render(page, draft=drafts), encoding="utf-8")
     shutil.copytree(WEB / "assets", DIST / "assets")
     for item in (WEB / "data").iterdir():
         if item.is_file():
@@ -289,4 +326,4 @@ def build():
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    build()
+    build(drafts="--drafts" in sys.argv[1:])

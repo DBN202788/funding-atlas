@@ -67,8 +67,11 @@ export function inputProblem(name, input) {
   return null;
 }
 
+/** Vetoed in full or in part. Florida records link the law that strikes them out, even when no amount is printed. */
+const isVetoed = r => r.status === "Vetoed by Governor" || Boolean(r.vetoed) || (r.state === "FL" && Boolean(r.vetoUrl));
+
 export const OUTCOME_SCOPE = {
-  FL: { year: "FY2026-27", rates: true, limits: "Only FY2026-27 has been checked for vetoes." },
+  FL: { year: "FY2026-27", rates: true, limits: "Florida outcomes come from request numbers cited in the signed budget law, so a request it doesn't cite may still have been funded another way." },
   LA: { year: "2026 Regular Session", rates: true, limits: "Louisiana outcomes come from matching organization names, so an act's money may not be for the requested project." },
   DE: { year: "FY2027", rates: false, limits: "Delaware publishes awards only, so unsuccessful requests can't be counted." },
   MD: { year: "2026 Regular Session", rates: true, limits: "Maryland's list covers capital projects only." },
@@ -168,8 +171,8 @@ const IMPLEMENTATIONS = {
     const { byId } = await store.records();
     const r = byId.get(input.id);
     if (!r) throw new Error("No record has that id.");
-    if (r.status !== "Vetoed by Governor" && !r.vetoed) return { id: r.id, name: r.name, status: r.status, vetoed: false };
-    const notes = await store.vetoNotes(), note = notes[r.state]?.[r.year];
+    if (!isVetoed(r)) return { id: r.id, name: r.name, status: r.status, vetoed: false };
+    const notes = await store.vetoNotes(), note = notes[r.state]?.[r.year] || notes[r.state]?.any;
     return {
       id: r.id, name: r.name, status: r.status, vetoed: true, vetoed_amount: r.vetoed, letter_url: r.vetoUrl || null, letter_date: note?.letter_date || null,
       reason_given_for_this_item: false, what_the_letter_says: note?.says || "The veto letter for this year hasn't been reviewed for reasons, so read it directly.", how_to_ask: notes.how_to_ask,

@@ -1,12 +1,54 @@
 {
-  "_about": "Decisions made by reading matches by hand. Names are compared in lowercase. part_of: a request whose project and amount are already inside a larger request from the same organization, read from both forms.",
-  "exclude_requests": {
-    "ghmfgh": "Looks like a test entry in the Legislature's directory"
+ "_about": "Decisions made by reading matches by hand. Names are compared in lowercase. part_of: a request whose project and amount are already inside a larger request from the same organization, read from both forms. same_organization: requests whose name the acts spell a little differently, confirmed from the form and the act's wording, for the one line given. table_lines: money set out in a table instead of a \"Payable out of\" line; the build checks the name and amount against the act. line_for: which of an organization's requests a line is for, when the wording shows it.",
+ "exclude_requests": {
+  "ghmfgh": "Looks like a test entry in the Legislature's directory"
+ },
+ "downgrade_to_possible": {
+  "xtreme measures, llc": "The act names Smiley Xtreme Measures, Inc., which may be a different organization"
+ },
+ "part_of": {
+  "3383": "3299"
+ },
+ "same_organization": {
+  "3442": {
+   "line": "HB312 p. 47 line 3",
+   "why": "The act writes the name as \"29:11 Academy\", and the amount is the one requested."
   },
-  "downgrade_to_possible": {
-    "xtreme measures, llc": "The act names Smiley Xtreme Measures, Inc., which may be a different organization"
+  "3335": {
+   "line": "HB312 p. 40 line 19",
+   "why": "The form misspells its own name as \"New Orlenas\"."
   },
-  "part_of": {
-    "3383": "3299"
+  "3426": {
+   "line": "HB312 p. 57 line 4",
+   "why": "The act writes the name as \"Ascension Parish Council on Aging\", and both are for furniture and equipment."
+  },
+  "3449": {
+   "line": "HB312 p. 47 line 17",
+   "why": "The act leaves the last letter off \"Elie\". The post number and amount are the same."
+  },
+  "3468": {
+   "line": "HB2 p. 146 line 24",
+   "why": "The act adds \"of\" to the name. Both describe an integrated health care hub beside the BioDistrict in New Orleans."
   }
+ },
+ "table_lines": {
+  "3253": {
+   "bill": "HB1",
+   "page": 198,
+   "line": 43,
+   "amount": 4220853
+  },
+  "3254": {
+   "bill": "HB1",
+   "page": 198,
+   "line": 34,
+   "amount": 1000000
+  }
+ },
+ "line_for": {
+  "HB2 p. 122 line 37": {
+   "request": "3316",
+   "why": "The line is for renovation in Orleans Parish. Of this organization's other requests, one has its own line and one is for St. Mary Parish."
+  }
+ }
 }
