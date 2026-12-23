@@ -6,8 +6,10 @@ import Stripe from "stripe";
 import { runAdvisor } from "../lib/advisor.js";
 import { isActive, membershipFields } from "../lib/billing.js";
 import { readConfig } from "../lib/config.js";
-import { advisor, checkout, deleteAccount, health, me, portal, siteConfig, stripeWebhook } from "../lib/handlers.js";
+import { runReview } from "../lib/coach.js";
+import { advisor, checkout, deleteAccount, health, me, portal, review, siteConfig, stripeWebhook } from "../lib/handlers.js";
 import { endpoint, monthKey } from "../lib/http.js";
+import { writeWithClaude } from "../lib/write-json.js";
 import { addUser, fakeAnthropic, fakeStore, makeDatabase, pgDb, replyWith, streamMessage, testConfig } from "./helpers.js";
 
 const ALICE = { id: "00000000-0000-0000-0000-00000000000a", email: "a@example.test" };
@@ -63,6 +65,7 @@ describe("web addresses", () => {
     deps = {
       config, db, store: fakeStore(), stripe,
       ask: args => runAdvisor({ client: new Anthropic({ apiKey: "x", baseURL: api.url, maxRetries: 0 }), store: deps.store, config, ...args }),
+      review: args => runReview({ write: job => writeWithClaude({ client: new Anthropic({ apiKey: "x", baseURL: api.url, maxRetries: 0 }), config, ...job }), store: deps.store, ...args }),
       auth: { userFromToken: async token => tokens[token] || null },
     };
   });
@@ -236,6 +239,51 @@ describe("web addresses", () => {
     it("says so when the advisor has no key yet", async () => {
       deps.ask = null;
       assert.equal((await call(advisor, { body: { question: "Q" } })).status, 503);
+    });
+  });
+
+  describe("reviewing a draft", () => {
+    const body = { state: "FL", sections: { title: "Youth Mentoring", description: "We mentor 40 students in Ward 3 each week, and email us at secret@group.org." } };
+    const reviewed = replyWith({ content: [{ type: "text", text: JSON.stringify({ overview: "A clear start.", sections: [{ key: "title", rating: "strong", finding: "Clear.", add: [], suggested_text: "", paragraphs: [] }], first_fixes: ["purpose"], mismatches: [] }) }] });
+
+    it("streams a review, counts it as one question, and stores no draft text", async () => {
+      api.queue.push(reviewed);
+      const events = await lines(await call(review, { body })), last = events.at(-1);
+      assert.equal(last.type, "done");
+      assert.deepEqual([last.questionsUsed, last.questionLimit, last.state], [1, 2, "FL"]);
+      assert.equal(last.review.first[0], "purpose");
+      assert.equal(last.review.sections.length, 14);
+      assert.ok(last.similar.compared >= 0);
+      const { rows } = await pg.query("select * from advisor_runs");
+      assert.equal(rows.length, 1);
+      assert.equal(rows[0].status, "answered");
+      assert.ok(Number(rows[0].cost_micros) > 0);
+      assert.doesNotMatch(JSON.stringify(rows), /mentor/i);
+      assert.doesNotMatch(JSON.stringify(api.requests[0].body), /secret@group/);
+    });
+    it("shares the advisor's monthly limit", async () => {
+      api.queue.push(reviewed, answer("Hello."));
+      await lines(await call(review, { body }));
+      await lines(await call(advisor, { body: { question: "Q" } }));
+      const refused = await call(review, { body });
+      assert.equal(refused.status, 403);
+      assert.equal((await refused.json()).error, "user_limit");
+    });
+    it("gives the use back when the service fails", async () => {
+      api.queue.push(res => { res.writeHead(529, { "content-type": "application/json" }); res.end(JSON.stringify({ type: "error", error: { type: "overloaded_error", message: "busy" } })); });
+      assert.equal((await lines(await call(review, { body }))).at(-1).type, "error");
+      assert.equal((await (await call(me, { method: "GET" })).json()).questionsUsed, 0);
+    });
+    it("refuses bad requests before spending anything", async () => {
+      const code = async (options, status, error) => { const r = await call(review, options); assert.equal(r.status, status); assert.equal((await r.json()).error, error); };
+      await code({ token: null, body }, 401, "sign_in_required");
+      await code({ body: { ...body, state: "ZZ" } }, 400, "state_required");
+      await code({ body: { state: "FL", sections: {} } }, 400, "draft_too_short");
+      await code({ body: { state: "FL", document: "word ".repeat(7000) } }, 413, "draft_too_long");
+      deps.review = null;
+      await code({ body }, 503, "advisor_not_configured");
+      assert.equal(api.requests.length, 0);
+      assert.equal((await pg.query("select 1 from advisor_runs")).rows.length, 0);
     });
   });
 

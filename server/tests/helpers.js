@@ -106,7 +106,7 @@ export const replyWith = spec => res => streamMessage(res, spec);
 
 export function testConfig(overrides = {}) {
   return {
-    siteUrl: "https://site.test/atlas/", allowedOrigins: ["https://site.test"], model: "claude-opus-5-5", effort: "medium", maxTokens: 8000, maxRounds: 6, timeoutMs: 20000,
+    siteUrl: "https://site.test/atlas/", allowedOrigins: ["https://site.test"], model: "claude-opus-5-5", effort: "medium", maxTokens: 8000, reviewMaxTokens: 16000, maxRounds: 6, timeoutMs: 20000,
     freeQuestions: 2, memberQuestions: 5, monthlyBudgetMicros: 25_000_000, questionReserveMicros: 1_000_000,
     stripeWebhookSecret: "whsec_test", stripePriceId: "price_test", automaticTax: false, paymentsMode: "test", paymentsOpen: true, ...overrides,
   };
@@ -124,7 +124,10 @@ export function fakeStore() {
     records: async () => ({ records, byId: new Map(records.map(r => [r.id, r])) }),
     meta: async () => ({ form_years: ["FY2026-27"] }),
     forms: async key => key === "FY2026-27" ? { 1: { organization: "Mentors Inc", description: "x".repeat(20000) } } : { 3: { organization: "Ward", act_lines: ["Act 4 p.140"] } },
+    floridaYears: async () => [],
+    floridaDescriptions: async () => ({}),
     compare: async () => [{ fiscal_year: "FY2026-27", forms_compared: 500, forms_read: 500, by_org_type: [], nonprofit: { counts: { funded: 40 }, features: [{ key: "has_match", funded: 60 }] }, all: { counts: { funded: 90 }, features: [] } }],
+    coach: async () => JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, "web", "data", "coach.json"), "utf8")),
     requirements: async () => ({ FL: { title: "Florida" }, DE: { title: "Delaware" }, LA: { title: "Louisiana" }, MD: { title: "Maryland" }, UT: { title: "Utah" }, MS: { title: "Mississippi" }, TX: { title: "Texas" }, GA: { title: "Georgia" }, AL: { title: "Alabama" } }),
     vetoNotes: async () => ({ how_to_ask: "Ask your sponsor.", FL: { "FY2026-27": { letter_date: "June 29, 2026", says: "No reason given." } } }),
   };

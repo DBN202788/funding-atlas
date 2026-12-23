@@ -7,8 +7,10 @@ import Stripe from "stripe";
 import { readConfig } from "./config.js";
 import { runAdvisor } from "./advisor.js";
 import { createDataStore } from "./data.js";
-import { runGeminiAdvisor } from "./gemini.js";
+import { runReview } from "./coach.js";
+import { runGeminiAdvisor, writeWithGemini } from "./gemini.js";
 import { endpoint } from "./http.js";
+import { writeWithClaude } from "./write-json.js";
 
 function supabaseServices(config) {
   const supabase = createClient(config.supabaseUrl, config.supabaseSecretKey, { auth: { persistSession: false, autoRefreshToken: false } });
@@ -60,6 +62,18 @@ export function advisorFor(config, store) {
   return args => runAdvisor({ client, store, config, ...args });
 }
 
+/** The application coach uses the same service and key as the advisor. */
+export function reviewerFor(config, store) {
+  if (config.provider === "gemini") {
+    if (!config.geminiKey) return null;
+    const client = new GoogleGenAI({ apiKey: config.geminiKey });
+    return args => runReview({ write: job => writeWithGemini({ client, config, ...job }), store, ...args });
+  }
+  if (!config.anthropicKey) return null;
+  const client = new Anthropic({ apiKey: config.anthropicKey });
+  return args => runReview({ write: job => writeWithClaude({ client, config, ...job }), store, ...args });
+}
+
 let services = null;
 
 export function realDeps() {
@@ -72,6 +86,7 @@ export function realDeps() {
     ...supabaseServices(config),
     store,
     ask: advisorFor(config, store),
+    review: reviewerFor(config, store),
     keepAlive: waitUntil,
     stripe: config.stripeKey ? new Stripe(config.stripeKey) : null,
   };

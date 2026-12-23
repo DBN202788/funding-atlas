@@ -1,0 +1,70 @@
+name: Read Florida's earlier request forms
+
+# Reads about 15,000 forms from FY2018-19 on, at the site's 10-second crawl delay, in runs of up to five hours.
+# Each run saves what it read and starts the next one. The last run starts the data update, which publishes the results.
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "How long this run may download"
+        default: "290"
+
+permissions:
+  actions: write
+  contents: write
+
+# Shared with the weekly update, so the two never download from the Florida Senate at the same time.
+concurrency:
+  group: funding-update
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PDF reader
+        run: pip install pymupdf
+
+      - name: Run logic tests
+        run: python -I tests/test_update.py
+
+      - name: Read forms
+        id: forms
+        run: python -I pipeline/download_forms.py history 100000 "$MINUTES"
+        env:
+          MINUTES: ${{ inputs.minutes || '290' }}
+
+      # The PDFs hold contact details, so only the answers are saved.
+      - name: Save the answers
+        if: always() && steps.forms.outcome != 'skipped'
+        run: |
+          git config user.name "funding-atlas-bot"
+          git config user.email "funding-atlas-bot@users.noreply.github.com"
+          git add data/derived
+          git diff --cached --quiet || git commit -m "Read more of Florida's earlier request forms"
+          git pull --rebase --autostash
+          git push
+
+      # GitHub keeps one waiting run per group, so a weekly update that's waiting goes first. It starts this job again when it ends.
+      - name: Continue, or publish when everything is read
+        if: steps.forms.outputs.done != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DONE: ${{ steps.forms.outputs.done }}
+          REMAINING: ${{ steps.forms.outputs.remaining }}
+        run: |
+          waiting=$(for s in pending queued waiting; do gh run list --workflow update.yml --status "$s" --json databaseId --jq '.[].databaseId'; done)
+          if [ -n "$waiting" ]; then
+            echo "The weekly update is waiting, so it goes first."
+          elif [ "$REMAINING" != "0" ] && [ "$DONE" != "0" ]; then
+            gh workflow run florida_history.yml --ref main
+          else
+            gh workflow run update.yml --ref main -f resume_history=no
+          fi

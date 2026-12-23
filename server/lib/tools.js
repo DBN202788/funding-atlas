@@ -2,10 +2,10 @@
 // says can make the advisor change anything. These mirror TOOLS in web/assets/atlas.js.
 import { requestedOnce } from "./data.js";
 
-const STATES = ["FL", "DE", "LA", "MD", "UT", "MS", "TX", "GA", "AL"];
+export const STATES = ["FL", "DE", "LA", "MD", "UT", "MS", "TX", "GA", "AL"];
 const NO_SPONSOR = "Sponsor not listed in source.";
 export const OUTCOMES = ["Funded", "Appropriated", "Appropriated (name match)", "Possible match, check source", "No appropriation found by name", "Funded (veto check uncertain)", "In enrolled budget (veto check pending)", "Vetoed by Governor", "No budget citation found", "Requested (budget not yet checked)", "No funding listed", "Withdrawn", "Proposed, not in final budget", "In budget, Governor said to disregard"];
-const IN_BUDGET = new Set(["Funded", "Appropriated", "Appropriated (name match)", "Funded (veto check uncertain)", "In enrolled budget (veto check pending)"]);
+export const IN_BUDGET = new Set(["Funded", "Appropriated", "Appropriated (name match)", "Funded (veto check uncertain)", "In enrolled budget (veto check pending)"]);
 // A single very long application shouldn't be able to use up a question's budget.
 const MAX_RESULT_CHARS = 12000;
 
@@ -67,7 +67,7 @@ export function inputProblem(name, input) {
   return null;
 }
 
-const OUTCOME_SCOPE = {
+export const OUTCOME_SCOPE = {
   FL: { year: "FY2026-27", rates: true, limits: "Only FY2026-27 has been checked for vetoes." },
   LA: { year: "2026 Regular Session", rates: true, limits: "Louisiana outcomes come from matching organization names, so an act's money may not be for the requested project." },
   DE: { year: "FY2027", rates: false, limits: "Delaware publishes awards only, so unsuccessful requests can't be counted." },

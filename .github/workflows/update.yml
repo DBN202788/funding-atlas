@@ -8,6 +8,9 @@ on:
       max_forms:
         description: "How many new request forms to download (0 skips them)"
         default: "3000"
+      resume_history:
+        description: "Whether to go back to reading Florida's earlier forms afterwards"
+        default: "yes"
 
 permissions:
   actions: write
@@ -106,6 +109,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run update.yml --ref main
+
+      # Picks Florida's earlier forms back up if they were waiting for this update. It starts nothing until that job has been run once.
+      - name: Continue reading Florida's earlier forms
+        if: always() && inputs.resume_history != 'no' && (steps.forms.outputs.remaining == '0' || steps.forms.outputs.done == '0')
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -I pipeline/download_forms.py history-left && gh workflow run florida_history.yml --ref main
 
       # A held-back update fails the job, so GitHub emails the repository owner.
       - name: Report a held-back update

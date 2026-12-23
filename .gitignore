@@ -20,6 +20,9 @@ __pycache__/
 *.pyc
 .claude/
 
+# The coach's trial results, made by server/scripts/test-coach.js
+server/coach-check*.md
+
 # Server packages and private settings
 node_modules/
 .env

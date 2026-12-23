@@ -18,14 +18,17 @@ FEATURES = [
 ]
 NONPROFIT = {"Nonprofit 501(c)(3)", "Nonprofit 501(c)(4)"}
 GROUPS = {"Funded": "funded", "Vetoed by Governor": "vetoed", "No budget citation found": "uncited"}
+# Earlier budgets haven't been checked for vetoes. What every year can show is whether a request was in the budget lawmakers passed.
+IN_PASSED_BUDGET = {"Funded", "Vetoed by Governor", "Funded (veto check uncertain)", "In enrolled budget (veto check pending)"}
 MIN_GROUP = 10  # Below this a percentage would mislead, so it's left out.
 
 
-def _scope(rows):
-    counts = {g: sum(1 for _, group in rows if group == g) for g in GROUPS.values()}
+def _scope(every):
+    counts = {g: sum(1 for _, group in every if group == g) for g in GROUPS.values()}
     features = []
     for key, label, test in FEATURES:
         entry = {"key": key, "label": label}
+        rows = [(f, g) for f, g in every if f.get(key, "") is not None or key != "has_lobbyist"]
         for group in GROUPS.values():
             members = [form for form, g in rows if g == group]
             entry[group] = round(100 * sum(1 for f in members if test(f)) / len(members)) if len(members) >= MIN_GROUP else None
@@ -35,7 +38,37 @@ def _scope(rows):
         entry["funded_rate_with"] = round(100 * with_feature.count("funded") / len(with_feature)) if len(with_feature) >= MIN_GROUP else None
         entry["funded_rate_without"] = round(100 * without.count("funded") / len(without)) if len(without) >= MIN_GROUP else None
         features.append(entry)
-    return {"counts": counts, "total": len(rows), "features": features}
+    return {"counts": counts, "total": len(every), "features": features}
+
+
+def has_outcomes(records):
+    """Whether a year's budget has been checked for vetoes, so requests can be sorted into funded and vetoed."""
+    return any(r["status"] in ("Funded", "Vetoed by Governor") for r in records)
+
+
+def by_year(records, all_forms):
+    """How often requests with and without each feature were in the budget lawmakers passed, year by year."""
+    years = []
+    for fiscal_year in sorted(all_forms):
+        forms, rows = all_forms[fiscal_year], []
+        for record in records:
+            form = forms.get(record.get("form_number")) if record["state"] == "FL" and record["fiscal_year"] == fiscal_year else None
+            if form and (record["status"] in IN_PASSED_BUDGET or record["status"] == "No budget citation found"):
+                rows.append((form, record["status"] in IN_PASSED_BUDGET))
+        if not any(passed for _, passed in rows):
+            continue
+        entry = {"fiscal_year": fiscal_year}
+        for scope, members in (("all", rows), ("nonprofit", [(f, p) for f, p in rows if f.get("org_type") in NONPROFIT])):
+            features = []
+            for key, label, test in FEATURES:
+                known = [(f, p) for f, p in members if f.get(key, "") is not None or key != "has_lobbyist"]
+                having, lacking = [p for f, p in known if test(f)], [p for f, p in known if not test(f)]
+                features.append({"key": key, "label": label, "with_n": len(having), "without_n": len(lacking),
+                                 "rate_with": round(100 * sum(having) / len(having)) if len(having) >= MIN_GROUP else None,
+                                 "rate_without": round(100 * sum(lacking) / len(lacking)) if len(lacking) >= MIN_GROUP else None})
+            entry[scope] = {"total": len(members), "in_budget": sum(p for _, p in members), "features": features}
+        years.append(entry)
+    return years
 
 
 def compare(records, forms, fiscal_year):

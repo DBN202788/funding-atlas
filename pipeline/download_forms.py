@@ -7,6 +7,8 @@ The PDFs contain contact details, so data/raw/florida_forms is never committed o
 published. Only pipeline/states/florida_forms.py output leaves this machine.
 
 Usage: python -I pipeline/download_forms.py FY2026-27 [max_forms] [max_minutes]
+       python -I pipeline/download_forms.py history [max_forms] [max_minutes]
+"history" reads every year before the newest one, newest first, and saves as it goes.
 On GitHub, it reports how many forms it read and how many remain, so the job can
 run itself again until every form has been read.
 """
@@ -22,6 +24,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE / "states")]
 
 import florida  # noqa: E402
+import florida_forms  # noqa: E402
 from fetch import cache_path, fetch  # noqa: E402
 
 BACKOFF_SECONDS = {429: 310, 503: 120, 522: 120, 524: 120, 520: 120}
@@ -50,14 +53,14 @@ def report_progress(done, remaining):
 
 
 def download(fiscal_year, limit=None, max_minutes=None):
+    """Returns how many forms were downloaded, how many are left, and the year's request list."""
     if fiscal_year == "latest":
         fiscal_year = latest_year()
     url = f"{florida.BASE}/Session/Appropriations/{fiscal_year}/LocalFundingRequests"
     rows = florida.parse_listing(fetch(url, "florida").decode("utf-8", "replace"), fiscal_year)
     random.Random(2026).shuffle(rows)
     # Forms already read need no download, which matters on update servers that don't keep the PDFs.
-    derived = HERE.parent / "data" / "derived" / f"fl_forms_{fiscal_year}.json"
-    read = set(json.loads(derived.read_text(encoding="utf-8"))) if derived.exists() else set()
+    read = florida_forms.finished_forms(fiscal_year)
     pending = [r for r in rows if r["form_number"] not in read and not cache_path(r["source_url"], "florida_forms").exists()]
     print(f"{fiscal_year}: {len(rows)} forms, {len(pending)} to download", flush=True)
 
@@ -90,9 +93,56 @@ def download(fiscal_year, limit=None, max_minutes=None):
             print("Stopping after repeated failures. Rerun later to resume.", flush=True)
             break
     print(f"finished: {done} downloaded, {len(failed)} failed: {failed[:30]}", flush=True)
-    report_progress(done, len(pending) - done)
+    return done, len(pending) - done, rows
+
+
+BATCH = 200
+
+
+def history_years(years):
+    """Every readable year before the newest one with requests, newest first."""
+    newest = latest_year()
+    return [y for y in reversed(years) if florida_forms.OLDEST_YEAR <= y < newest]
+
+
+def download_history(limit=None, max_minutes=None):
+    """Reads earlier years in batches, so a run that stops early still keeps what it read."""
+    deadline = time.monotonic() + (max_minutes or 300) * 60
+    done, remaining = 0, 0
+    for fiscal_year in history_years(florida.fiscal_years()):
+        while True:
+            minutes, room = (deadline - time.monotonic()) / 60, BATCH if limit is None else min(BATCH, limit - done)
+            got, left, rows = download(fiscal_year, max(room, 0), max(minutes, 0.01))
+            if got:
+                forms, errors = florida_forms.extract_year(fiscal_year, rows)
+                print(f"{fiscal_year}: {len(forms)} of {len(rows)} read, {len(errors)} unreadable", flush=True)
+            done += got
+            if not got or not left:
+                break
+        remaining += left
+    return done, remaining
+
+
+def history_unfinished():
+    """Whether earlier years have been started but not finished, judged from what's saved."""
+    records = json.loads((HERE.parent / "web" / "data" / "records.json").read_text(encoding="utf-8"))
+    years, states = records["dict"]["year"], records["dict"]["state"]
+    listed = {}
+    for row in records["rows"]:
+        if states[row[0]] == "FL":
+            listed.setdefault(years[row[2]], set()).add(row[12])
+    older = [y for y in listed if florida_forms.OLDEST_YEAR <= y < max(listed)]
+    finished = {y: florida_forms.finished_forms(y) for y in older}
+    # A handful of forms can't be downloaded at all, so a year counts as finished at 98%.
+    return any(finished.values()) and any(len(listed[y] & finished[y]) < 0.98 * len(listed[y]) for y in older)
 
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    download(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else None, float(sys.argv[3]) if len(sys.argv) > 3 else None)
+    most, minutes = int(sys.argv[2]) if len(sys.argv) > 2 else None, float(sys.argv[3]) if len(sys.argv) > 3 else None
+    if sys.argv[1] == "history-left":
+        sys.exit(0 if history_unfinished() else 1)
+    if sys.argv[1] == "history":
+        report_progress(*download_history(most, minutes))
+    else:
+        report_progress(*download(sys.argv[1], most, minutes)[:2])

@@ -33,8 +33,9 @@ Built from the legislatures' own records, request by request, with each record l
 ## Capabilities and Constraints
 
 - **Free and public:** search, records, comparisons, patterns, state checklists, the program builder's outline, and "how similar requests fared".
-- **Membership:** the advisor (free accounts get a few questions to try it), draft checks with the advisor, saved drafts, and exports. Price is undecided; Stripe is set up in test mode only.
+- **Membership:** the advisor (free accounts get a few questions to try it), the application coach, draft checks with the advisor, saved drafts, and exports. Price is undecided; Stripe is set up in test mode only.
 - The advisor runs on Gemini's free tier while testing, with Claude planned for launch.
+- **Application coach:** asks each state's questions one at a time or sorts a pasted draft, reads PDF, Word and text files inside the browser, rates each answer strong, needs work or missing, and suggests edits from the person's own facts. Florida is compared with full applications (FY2026-27 now, with FY2018-19 to FY2025-26 added as their forms are read), and Louisiana with form summaries. The other states get their questions, checklist and whatever public outcomes exist. It never adds facts, copies another application, or predicts funding. Sell it as "a stronger, complete, state-ready application".
 - Never present a pattern as a prediction or a chance of funding. Never infer a veto reason.
 - Legal pages (terms, privacy, refunds) are not written yet, and live payments stay off until they are.
 

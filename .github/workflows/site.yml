@@ -9,6 +9,7 @@ on:
       - "web/assets/**"
       - "web/partials/**"
       - "web/data/requirements.json"
+      - "web/data/coach.json"
       - "web/data/site-config.json"
       - "web/data/veto_notes.json"
       - "pipeline/site.py"

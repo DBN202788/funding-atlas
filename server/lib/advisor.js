@@ -4,7 +4,7 @@ import { unfinishedCostMicros, usageCostMicros } from "./pricing.js";
 import { RULES } from "./prompt.js";
 import { runTool, TOOLS } from "./tools.js";
 
-const FALLBACK_BETA = "server-side-fallback-2026-07-01";
+export const FALLBACK_BETA = "server-side-fallback-2026-07-01";
 const JSON_RETRIES = 2;
 const MAX_HISTORY = 6;
 const MAX_TURN_CHARS = 4000;
@@ -20,7 +20,7 @@ export function cleanHistory(history) {
   return turns;
 }
 
-function errorCode(error) {
+export function errorCode(error) {
   if (error instanceof Anthropic.AuthenticationError || error instanceof Anthropic.PermissionDeniedError) return "server_config";
   if (error instanceof Anthropic.BadRequestError || error instanceof Anthropic.NotFoundError) return "server_config";
   if (error instanceof Anthropic.RateLimitError) return "provider_busy";

@@ -1,5 +1,6 @@
 // One function per web address. Everything external arrives through deps, so tests can use stand-ins.
 import { MAX_QUESTION_CHARS } from "./advisor.js";
+import { DraftProblem, readDraft } from "./coach.js";
 import { applyEvent, cancelSubscriptions, createCheckout, createPortal, isActive } from "./billing.js";
 import { DataUnavailable } from "./data.js";
 import { HttpError, json, monthKey, readJson, requireUser } from "./http.js";
@@ -28,23 +29,18 @@ export async function me(request, deps) {
 
 const BEGIN_REFUSALS = { user_limit: 403, busy: 429, budget_reached: 503 };
 
-/** Streams an answer as one JSON object per line: text, reset, status, then done or error. */
-export async function advisor(request, deps) {
-  const { config, db } = deps;
-  const user = await requireUser(request, deps);
-  if (!deps.ask) throw new HttpError(503, "advisor_not_configured");
-  const body = await readJson(request);
-  const question = typeof body.question === "string" ? body.question.trim() : "";
-  if (!question) throw new HttpError(400, "question_required");
-  if (question.length > MAX_QUESTION_CHARS) throw new HttpError(413, "question_too_long", { limit: MAX_QUESTION_CHARS });
-
+async function readData(load) {
   try {
-    await deps.store.records();
+    return await load();
   } catch (error) {
     if (error instanceof DataUnavailable) throw new HttpError(503, "data_unavailable");
     throw error;
   }
+}
 
+/** Counts one use against the person's limit, then streams the run as one JSON object per line. */
+async function streamRun(request, deps, user, run, answer) {
+  const { config, db } = deps;
   const membership = await db.membership(user.id);
   const limit = questionLimit(config, membership);
   const month = monthKey();
@@ -69,7 +65,7 @@ export async function advisor(request, deps) {
       };
       let outcome = { status: "failed", code: "server_error", costMicros: 0, toolCalls: 0, model: config.model, tokens: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 } };
       try {
-        outcome = await deps.ask({ question, history: body.history, signal: abort.signal, emit });
+        outcome = await run({ signal: abort.signal, emit });
       } catch (error) {
         console.error("advisor failed", error.name, error.message);
       }
@@ -81,7 +77,7 @@ export async function advisor(request, deps) {
       }
       if (outcome.status === "answered") {
         const used = await db.questionsUsed(user.id, month).catch(() => null);
-        emit({ type: "done", text: outcome.text, truncated: outcome.truncated, questionsUsed: used, questionLimit: limit });
+        emit({ type: "done", ...answer(outcome), questionsUsed: used, questionLimit: limit });
       } else if (outcome.status !== "stopped") {
         emit({ type: "error", code: outcome.code || "server_error" });
       }
@@ -94,6 +90,34 @@ export async function advisor(request, deps) {
     },
   });
   return new Response(stream, { headers: { "content-type": "application/x-ndjson", "cache-control": "no-store", "x-accel-buffering": "no" } });
+}
+
+/** Answers one question. Sends text, reset and status lines, then done or error. */
+export async function advisor(request, deps) {
+  const user = await requireUser(request, deps);
+  if (!deps.ask) throw new HttpError(503, "advisor_not_configured");
+  const body = await readJson(request);
+  const question = typeof body.question === "string" ? body.question.trim() : "";
+  if (!question) throw new HttpError(400, "question_required");
+  if (question.length > MAX_QUESTION_CHARS) throw new HttpError(413, "question_too_long", { limit: MAX_QUESTION_CHARS });
+  await readData(() => deps.store.records());
+  return streamRun(request, deps, user, tools => deps.ask({ question, history: body.history, ...tools }), o => ({ text: o.text, truncated: o.truncated }));
+}
+
+/** Reviews one draft application. Sends status lines, then done with the review, or error. */
+export async function review(request, deps) {
+  const user = await requireUser(request, deps);
+  if (!deps.review) throw new HttpError(503, "advisor_not_configured");
+  const body = await readJson(request);
+  const [guides] = await readData(() => Promise.all([deps.store.coach(), deps.store.records(), deps.store.requirements()]));
+  let draft;
+  try {
+    draft = readDraft(body, guides);
+  } catch (error) {
+    if (error instanceof DraftProblem) throw new HttpError(error.code === "draft_too_long" ? 413 : 400, error.code, error.details);
+    throw error;
+  }
+  return streamRun(request, deps, user, tools => deps.review({ draft, ...tools }), o => o.payload);
 }
 
 export async function checkout(request, deps) {

@@ -429,7 +429,7 @@ async function viewCompare() {
   const c = pickCompare();
   if (!c) { view().innerHTML = `<p class="serif">The comparison isn't available in this copy.</p>`; return; }
   const s = c[compareScope], listed = records.filter(r => r.state === "FL" && r.year === c.fiscal_year).length, partial = c.forms_read < listed;
-  const enough = Math.min(s.counts.funded, s.counts.uncited) >= 30;
+  const enough = Math.min(s.counts.funded, s.counts.uncited) >= 30, lobbyist = s.features.find(f => f.key === "has_lobbyist");
   const miniBar = (v, cls) => v == null ? `<span class="muted small">Too few</span>` : `<span class="mini"><span class="seg ${cls}" style="display:block;width:${v}%"></span></span><span class="small num">${v}%</span>`;
   view().innerHTML = `
     <div class="stack" style="gap:2rem">
@@ -447,7 +447,8 @@ async function viewCompare() {
         <div class="table-wrap" tabindex="0" role="region" aria-label="Features by outcome"><table class="cmp"><thead><tr><th scope="col">On the application</th><th scope="col">Funded</th><th scope="col">Vetoed</th><th scope="col">No citation</th><th scope="col" class="num">Funded when present</th><th scope="col" class="num">Funded when absent</th></tr></thead><tbody>
         ${s.features.map(f => `<tr><td class="serif" style="font-size:1rem">${esc(f.label)}</td><td style="white-space:nowrap">${miniBar(f.funded, "funded")}</td><td style="white-space:nowrap">${miniBar(f.vetoed, "vetoed")}</td><td style="white-space:nowrap">${miniBar(f.uncited, "none")}</td><td class="num">${pctCell(f.funded_rate_with)} <span class="muted small">of ${f.with_n}</span></td><td class="num">${pctCell(f.funded_rate_without)} <span class="muted small">of ${f.without_n}</span></td></tr>`).join("")}
         </tbody></table></div>
-        <p class="small muted">Features like "states how many people it will serve" come from automatic text checks of each form, so treat small differences as noise.</p></section>
+        <p class="small muted">Features like "states how many people it will serve" come from automatic text checks of each form, so treat small differences as noise.</p>
+        ${lobbyist && lobbyist.with_n + lobbyist.without_n < s.total ? `<p class="small ink2">The lobbyist row was corrected in December 2026. It covers the ${(lobbyist.with_n + lobbyist.without_n).toLocaleString()} forms checked again so far, and the rest will follow.</p>` : ""}</section>
       <section class="stack"><h2>Outcome by organization type, as marked on the form</h2>
         <div class="bars">${c.by_org_type.map(t => barRow(t.name, [{ cls: "funded", pct: t.funded / t.total * 100 }, { cls: "vetoed", pct: t.vetoed / t.total * 100 }, { cls: "none", pct: t.uncited / t.total * 100 }], pct(t.funded, t.total) + " of " + t.total, `${t.name}: ${t.funded} funded, ${t.vetoed} vetoed, ${t.uncited} with no citation`)).join("")}</div></section>
       <section class="panel sunk"><h2>Read real applications</h2><p class="serif" style="max-width:62ch">Open funded nonprofit applications to see how they describe their programs, budgets and outcomes. Use them to learn what the form asks for, then write your own.</p>
@@ -711,7 +712,7 @@ function viewBuilder() {
           <label class="field wide">Expected outcome and how you'll measure it<textarea id="bOutcomes">${esc(draft.outcomes)}</textarea></label>
           <label class="field wide">Other funds and partners<textarea id="bMatch">${esc(draft.match)}</textarea></label>
         </form>
-        <div class="row"><button class="btn quiet" type="button" id="bClear">Start blank</button><button class="btn quiet" type="button" id="bSave" hidden>Save to my account</button><span class="small muted" id="bSaved" role="status">${membersWanted() ? "Your draft stays in this browser until you save it to your account." : "Your draft stays in this browser."}</span></div>
+        <div class="row"><button class="btn quiet" type="button" id="bClear">Start blank</button><button class="btn quiet" type="button" id="bSave" hidden>Save to my account</button><button class="btn quiet" type="button" id="bCoach" hidden>Continue in the application coach</button><span class="small muted" id="bSaved" role="status">${membersWanted() ? "Your draft stays in this browser until you save it to your account." : "Your draft stays in this browser."}</span></div>
       </section>
       <div class="stack" style="gap:1.75rem">
         <section class="stack"><div class="row between"><h2>Draft outline</h2><div class="row"><button class="btn quiet" type="button" id="bCopy">Copy</button><button class="btn" type="button" id="bAi" hidden>Check my draft with the advisor</button></div></div>
@@ -747,12 +748,14 @@ function viewBuilder() {
     const sim = comparable(draft);
     $("#bSimilar").innerHTML = sim.length ? sim.map(r => `<div><button class="recname" type="button" data-id="${esc(r.id)}" style="min-width:0;flex:1">${esc(r.name)}</button><span class="small muted num" style="white-space:nowrap">${esc(r.year)} · ${r.appropriated == null ? "not stated" : short(r.appropriated)}</span></div>`).join("") : `<p class="small muted" style="border:0">No similar projects found. Try different wording in the program idea.</p>`;
   };
-  Object.entries(ids).forEach(([k, id]) => { $("#" + id).oninput = e => { draft[k] = e.target.value; isExample = false; store.set("atlas.draft", draft); redraw(); }; });
+  Object.entries(ids).forEach(([k, id]) => { $("#" + id).oninput = e => { draft[k] = e.target.value; isExample = false; store.set("atlas.draft", draft); $("#bCoach").hidden = !membersWanted(); redraw(); }; });
   $("#bSimilar").onclick = e => { const t = e.target.closest("[data-id]"); if (t) openRecord(t.dataset.id); };
   $("#bClear").onclick = () => { draftId = null; store.drop("atlas.draftId"); draft = { state: draft.state, amount: "", idea: "", need: "", population: "", services: "", outcomes: "", match: "" }; isExample = false; store.set("atlas.draft", draft); viewBuilder(); };
   $("#bCopy").onclick = async e => { const text = $("#bOut").textContent; try { await navigator.clipboard.writeText(text); e.target.textContent = "Copied"; const n = $("#bSaved"); if (n) n.textContent = "Outline copied."; } catch { const range = document.createRange(); range.selectNodeContents($("#bOut")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range); e.target.textContent = "Text selected"; } };
   const save = $("#bSave"); save.hidden = !membersWanted();
   save.onclick = () => session ? saveDraft(save) : goSignIn("builder.html");
+  const toCoach = $("#bCoach"); toCoach.hidden = !membersWanted() || isExample;
+  toCoach.onclick = () => { store.set("atlas.toCoach", Object.fromEntries(DRAFT_KEYS.map(k => [k, draft[k] ?? ""]))); if (session) location.href = "app.html#coach"; else goSignIn("app.html#coach"); };
   const ai = $("#bAi"); ai.hidden = !sample && !membersWanted();
   ai.onclick = () => !sample && !session ? goSignIn("builder.html") : askInChat(`Check my draft: ${draft.idea || "Untitled draft"}`, `Check this draft nonprofit program for a ${STATE_NAMES[draft.state]} legislative funding request. Use comparable_outcomes with short keywords to see how similar past requests fared, get_requirements for the state's rules, and compare_applications for common features of funded Florida applications. Then list: (1) how similar requests fared, with counts, amount ranges, citations and limits, (2) what the state's form asks that the draft doesn't yet answer, (3) how the draft compares with those common features, (4) whether the amount is inside the range of similar awards, (5) the three changes most worth making first. Don't estimate its chance of funding. Keep it under 350 words.\n\nDRAFT:\n${$("#bOut").textContent}`);
   redraw();
@@ -827,7 +830,7 @@ function renderAnswer(text, el) {
   if (inList) html += "</ul>";
   el.innerHTML = html;
 }
-const ERR = { sign_in_required: "Sign in to use the advisor.", user_limit: "You've used all your advisor questions for this month.", busy: "Your last question is still finishing. Try again in a few minutes.", budget_reached: "The advisor has reached its spending limit for this month. Search and checklists still work.", question_too_long: "That's too long for one question. Shorten it and try again.", data_unavailable: "The funding records couldn't be loaded. Try again shortly.", advisor_not_configured: "The advisor isn't switched on yet.", provider_busy: "The AI service is busy right now. Try again in a minute. This didn't use up a question.", provider_unreachable: "The AI service couldn't be reached. This didn't use up a question.", provider_error: "The AI service had a problem. This didn't use up a question.", timeout: "That took too long, so it was stopped. Try a narrower question. This didn't use up a question.", offline: "The connection dropped before the answer finished. Check your connection and try again.", too_long: "The answer was too long to finish. Ask for less at a time.", too_many_steps: "That needed too many searches. Try a narrower question. This didn't use up a question.", empty: "No answer came back. Try rewording it.", not_granted: "The advisor needs your permission to use Claude, and that was declined for this visit.", sampling_disabled: "Claude isn't available on this account.", rate_limited: "You've reached a usage limit. Try again later.", session_expired: "Sign in to Claude again, then retry.", refused: "Claude declined that question. Try rewording it.", empty_completion: "No answer came back. Try a simpler question.", tools_unavailable: "This view can't search the records with the advisor." };
+const ERR = { review_too_long: "The review ran out of room. Shorten the longest answers and try again.", draft_too_short: "Write a little more first, so there's something to review.", draft_too_long: "Your draft is too long to review at once. Shorten it to about 30,000 characters.", state_required: "Choose a state first.", too_large: "Your draft is too long to review at once. Shorten it to about 30,000 characters.", sign_in_required: "Sign in to use the advisor.", user_limit: "You've used all your advisor questions for this month.", busy: "Your last question is still finishing. Try again in a few minutes.", budget_reached: "The advisor has reached its spending limit for this month. Search and checklists still work.", question_too_long: "That's too long for one question. Shorten it and try again.", data_unavailable: "The funding records couldn't be loaded. Try again shortly.", advisor_not_configured: "The advisor isn't switched on yet.", provider_busy: "The AI service is busy right now. Try again in a minute. This didn't use up a question.", provider_unreachable: "The AI service couldn't be reached. This didn't use up a question.", provider_error: "The AI service had a problem. This didn't use up a question.", timeout: "That took too long, so it was stopped. Try a narrower question. This didn't use up a question.", offline: "The connection dropped before the answer finished. Check your connection and try again.", too_long: "The answer was too long to finish. Ask for less at a time.", too_many_steps: "That needed too many searches. Try a narrower question. This didn't use up a question.", empty: "No answer came back. Try rewording it.", not_granted: "The advisor needs your permission to use Claude, and that was declined for this visit.", sampling_disabled: "Claude isn't available on this account.", rate_limited: "You've reached a usage limit. Try again later.", session_expired: "Sign in to Claude again, then retry.", refused: "Claude declined that question. Try rewording it.", empty_completion: "No answer came back. Try a simpler question.", tools_unavailable: "This view can't search the records with the advisor." };
 let controller = null;
 async function runAdvisor(question, out, btn, history, stopBtn) {
   if (btn?.getAttribute("aria-disabled") === "true") return null;
@@ -859,7 +862,7 @@ async function runAdvisor(question, out, btn, history, stopBtn) {
   } finally { if (btn) btn.removeAttribute("aria-disabled"); if (stopBtn) { if (stopBtn === document.activeElement && btn) btn.focus(); stopBtn.hidden = true; } out.removeAttribute("aria-busy"); }
 }
 /* The chat is saved in this browser, so it follows people from page to page. */
-const CHAT_KEY = "atlas.chat", PENDING_KEY = "atlas.chatPending", OWNER_KEY = "atlas.chatOwner", MAX_SAVED_TURNS = 30;
+const COACH_KEY = "atlas.coach", CHAT_KEY = "atlas.chat", PENDING_KEY = "atlas.chatPending", OWNER_KEY = "atlas.chatOwner", MAX_SAVED_TURNS = 30;
 let chatLog = store.get(CHAT_KEY, []), chatEl = null, chatRunning = false;
 const advisorWanted = () => IN_CLAUDE || membersWanted();
 function addTurn(label) {
@@ -971,7 +974,7 @@ function openDock() {
   else (dock.querySelector("#dockBody a, #dockBody button") || $("#dockClose")).focus();
 }
 function closeDock() { $("#dock").hidden = true; setBehindDock(false); drawDock(); $("#dockOpen").focus(); }
-addEventListener("beforeunload", e => { if (chatRunning) e.preventDefault(); });
+addEventListener("beforeunload", e => { if (chatRunning || (PAGE === "app" && coachBusy())) e.preventDefault(); });
 
 /* ---------- Accounts and memberships ---------- */
 const SUPABASE_LIBRARY = { src: "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js", integrity: "sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" };
@@ -1048,7 +1051,7 @@ async function startMembers() {
     if (session) await loadAccount();
     else if (chatLog.length && !storedSession()) clearChat();
     // A chat belongs to the account that asked it, so a different sign-in on this browser starts fresh.
-    if (session && store.get(OWNER_KEY, null) !== session.user.id) { if (store.get(OWNER_KEY, null)) clearChat(); store.set(OWNER_KEY, session.user.id); }
+    if (session && store.get(OWNER_KEY, null) !== session.user.id) { if (store.get(OWNER_KEY, null)) { clearChat(); dropCoach(); } store.set(OWNER_KEY, session.user.id); }
     drawSignLink(); drawDock();
     if (PAGE === "builder") viewBuilder();
     if (PAGE === "membership") drawMembership();
@@ -1093,21 +1096,21 @@ function membersClosed(text) {
   target.innerHTML = `<div class="stack"><h1>${PAGE === "app" ? "Member workspace" : "Sign in"}</h1><p class="lede">${esc(text || "Accounts aren't open on this copy of the atlas yet.")}</p><p class="serif">Searching the records, the patterns, the state guides and the program builder all work without an account.</p><div><a class="btn" href="records.html">Search the records</a></div></div>`;
 }
 const BUSY_WAITS = 12, BUSY_WAIT_MS = 10000;
-async function askServer(question, history, out, signal) {
-  let response, text = "", final = null, failure = null, buffer = "";
+/** Sends one request to the member server and reads its reply line by line. Resolves with the last line. */
+async function streamApi(path, payload, signal, { onEvent = () => {}, onWait = () => {} } = {}) {
+  let response, final = null, failure = null, buffer = "";
   try {
     // If an earlier question is still finishing, wait for it instead of failing.
     for (let waits = 0; ; waits++) {
-      response = await callApi("/api/advisor", { method: "POST", body: JSON.stringify({ question, history }), signal });
+      response = await callApi(path, { method: "POST", body: JSON.stringify(payload), signal });
       if (response.status !== 429 || waits >= BUSY_WAITS) break;
-      const hint = out.querySelector(".thinking");
-      if (hint) hint.textContent = "Your last question is still finishing. This one will start right after it.";
+      onWait();
       await new Promise((resolve, reject) => {
         const timer = setTimeout(resolve, BUSY_WAIT_MS);
         signal.addEventListener("abort", () => { clearTimeout(timer); reject(Object.assign(new Error(), { name: "AbortError" })); }, { once: true });
       });
     }
-  } catch (error) { throw error.code ? error : { code: error.name === "AbortError" ? "cancelled" : "offline" }; }
+  } catch (error) { throw error.code && typeof error.code === "string" ? error : { code: error.name === "AbortError" ? "cancelled" : "offline" }; }
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
     throw { code: body.error || "server_error" };
@@ -1122,19 +1125,30 @@ async function askServer(question, history, out, signal) {
       buffer = lines.pop();
       for (const line of lines.filter(Boolean)) {
         const event = JSON.parse(line);
-        if (event.type === "text") { text += event.text; renderAnswer(text, out); }
-        else if (event.type === "reset") { text = ""; }
-        else if (event.type === "status") { const hint = out.querySelector(".thinking"); if (hint) hint.textContent = event.text; }
-        else if (event.type === "error") failure = event.code;
+        if (event.type === "error") failure = event.code;
         else if (event.type === "done") final = event;
+        else onEvent(event);
       }
     }
-  } catch (error) { throw { code: error.name === "AbortError" ? "cancelled" : "offline", text }; }
-  if (final) {
-    if (account && final.questionsUsed != null) { account.questionsUsed = final.questionsUsed; document.querySelectorAll("[data-usage]").forEach(el => { el.textContent = usageLine(); }); }
+  } catch (error) { throw { code: error.name === "AbortError" ? "cancelled" : "offline" }; }
+  if (!final) throw { code: failure || "offline" };
+  if (account && final.questionsUsed != null) { account.questionsUsed = final.questionsUsed; document.querySelectorAll("[data-usage]").forEach(el => { el.textContent = usageLine(); }); }
+  return final;
+}
+async function askServer(question, history, out, signal) {
+  let text = "";
+  const hint = words => { const el = out.querySelector(".thinking"); if (el) el.textContent = words; };
+  try {
+    const final = await streamApi("/api/advisor", { question, history }, signal, {
+      onWait: () => hint("Your last question is still finishing. This one will start right after it."),
+      onEvent(event) {
+        if (event.type === "text") { text += event.text; renderAnswer(text, out); }
+        else if (event.type === "reset") text = "";
+        else if (event.type === "status") hint(event.text);
+      },
+    });
     return { text: final.text, truncated: final.truncated };
-  }
-  throw { code: failure || "offline", text };
+  } catch (error) { throw { code: error.code, text }; }
 }
 const DRAFT_KEYS = ["state", "amount", "idea", "need", "population", "services", "outcomes", "match"];
 async function saveDraft(button) {
@@ -1157,12 +1171,13 @@ async function drawSavedDrafts(box, limit = 100) {
     if (error) { box.innerHTML = `<p class="small bad">Your saved drafts couldn't be loaded. Reload the page to try again.</p>`; return; }
     savedDrafts = data;
   }
-  box.innerHTML = savedDrafts.length ? savedDrafts.slice(0, limit).map(d => `<div><span><span class="t">${esc(d.title)}</span><br><span class="small muted">${esc(STATE_NAMES[d.data?.state] || "")}${d.data?.state ? " · " : ""}Saved ${esc(new Date(d.updated_at).toLocaleDateString())}</span></span><span class="row"><button class="btn quiet" type="button" data-open="${esc(d.id)}">Open in builder</button>${limit > 10 ? `<button class="btn plain" type="button" data-remove="${esc(d.id)}">Delete</button>` : ""}</span></div>`).join("")
-    : `<div><p class="serif muted">Nothing saved yet. Shape a program in the <a href="builder.html">program builder</a>, then choose Save to my account.</p></div>`;
+  box.innerHTML = savedDrafts.length ? savedDrafts.slice(0, limit).map(d => `<div><span><span class="t">${esc(d.title)}</span><br><span class="small muted">${esc(STATE_NAMES[d.data?.state] || "")}${d.data?.state ? " · " : ""}Saved ${esc(new Date(d.updated_at).toLocaleDateString())}</span></span><span class="row"><button class="btn quiet" type="button" data-open="${esc(d.id)}">${d.data?.kind === "coach" ? "Open in coach" : "Open in builder"}</button>${limit > 10 ? `<button class="btn plain" type="button" data-remove="${esc(d.id)}">Delete</button>` : ""}</span></div>`).join("")
+    : `<div><p class="serif muted">Nothing saved yet. Write an application with the <a href="app.html#coach">coach</a>, or shape an idea in the <a href="builder.html">program builder</a>, then save it to your account.</p></div>`;
   box.onclick = async e => {
     const open = e.target.closest("[data-open]"), remove = e.target.closest("[data-remove]");
     if (open) {
       const item = savedDrafts.find(d => d.id === open.dataset.open);
+      if (item.data?.kind === "coach") { openSavedCoach(item); return; }
       draft = Object.fromEntries(DRAFT_KEYS.map(k => [k, String(item.data[k] ?? "")]));
       if (!READY[draft.state]) draft.state = Object.keys(READY)[0] || "FL";
       store.set("atlas.draft", draft); store.set("atlas.draftId", item.id);
@@ -1170,6 +1185,7 @@ async function drawSavedDrafts(box, limit = 100) {
     } else if (remove && confirm("Delete this saved draft? This can't be undone.")) {
       const { error } = await supa.from("saved_items").delete().eq("id", remove.dataset.remove);
       if (error) return;
+      forgetCoachCopy(remove.dataset.remove);
       if (draftId === remove.dataset.remove) { draftId = null; store.drop("atlas.draftId"); }
       savedDrafts = savedDrafts.filter(d => d.id !== remove.dataset.remove);
       drawSavedDrafts(box, limit);
@@ -1182,7 +1198,7 @@ const LEGAL = () => [site.termsUrl && `<a href="${esc(safeUrl(site.termsUrl))}">
 let signMode = new URLSearchParams(location.search).get("mode") === "signup" ? "signup" : "signin", signEmail = "";
 const SIGN_COPY = {
   signin: ["Sign in", "Welcome back. Your drafts and advisor are where you left them.", "Sign in"],
-  signup: ["Create your account", "A free account lets you ask the advisor and save drafts. Research never needs one.", "Create account"],
+  signup: ["Create your account", "A free account lets you use the application coach, ask the advisor and save drafts. Research never needs one.", "Create account"],
   link: ["Email me a sign-in link", "No password needed. If you're new, this also creates your free account.", "Email me a link"],
   forgot: ["Reset your password", "Enter your account's email. We'll send a link to choose a new password.", "Send reset link"],
   reset: ["Choose a new password", "Use at least eight characters. Your browser can suggest a strong one.", "Save password"],
@@ -1262,7 +1278,7 @@ function drawSignIn() {
 }
 
 /* ---------- Member workspace ---------- */
-const APP_ROUTES = { overview: "Overview", advisor: "Advisor", drafts: "Drafts", account: "Account and billing" };
+const APP_ROUTES = { overview: "Overview", coach: "Application coach", advisor: "Advisor", drafts: "Drafts", account: "Account and billing" };
 let appRoute = "overview", focusAppHead = false;
 function initApp() {
   addEventListener("hashchange", () => { focusAppHead = true; routeApp(); });
@@ -1310,18 +1326,21 @@ function showApp(route) {
         <div class="figure"><b id="draftCount">—</b><span>Saved drafts</span></div>
       </div>
       ${a ? `<div class="meter" role="img" aria-label="${esc(usageLine())}"><span style="width:${Math.max(0, (a.questionLimit - a.questionsUsed) / Math.max(1, a.questionLimit) * 100)}%"></span></div>` : ""}
+      <section class="stack"><div class="row between"><h2 style="font-size:1.4rem">Your application</h2><a class="btn" href="#coach">${coachStarted() ? "Continue with the coach" : "Start with the coach"}</a></div>
+        <p class="serif">${coachStarted() ? esc(coachProgress()) : "Write your request one question at a time, or bring a draft. The coach shows what's strong, what's missing and how to fix it."}</p></section>
       <div class="grid2">
-        <section class="stack"><div class="row between"><h2 style="font-size:1.4rem">Ask the advisor</h2><a class="btn" href="#advisor">Open the advisor</a></div>
+        <section class="stack"><div class="row between"><h2 style="font-size:1.4rem">Ask the advisor</h2><a class="btn quiet" href="#advisor">Open the advisor</a></div>
           <p class="serif">Ask in plain language about what your state has funded. Every project it mentions links to its public record.</p>
           ${chatLog.length ? `<div class="list-rows">${chatLog.slice(-3).reverse().map(t => `<div><span class="t" style="font-size:1rem">${esc(t.q)}</span></div>`).join("")}</div>` : `<div class="chips">${SUGGESTED.slice(0, 2).map(s => `<button class="chip" type="button" data-ask="${esc(s)}">${esc(s)}</button>`).join("")}</div>`}</section>
         <section class="stack"><div class="row between"><h2 style="font-size:1.4rem">Recent drafts</h2><a class="btn quiet" href="builder.html">Open the builder</a></div><div id="recentDrafts" class="list-rows"><div><p class="thinking">Loading…</p></div></div></section>
       </div>
-      ${a && !a.member && canUpgrade(a) ? `<section class="panel sunk"><h2 style="font-size:1.35rem">More questions with membership</h2><p class="serif">Members get ${a.memberQuestions} advisor questions a month, including draft reviews.${site.priceLabel ? ` ${esc(cap(site.priceLabel))}.` : ""}</p><div><a class="btn" href="#account">See membership</a></div></section>` : ""}
+      ${a && !a.member && canUpgrade(a) ? `<section class="panel sunk"><h2 style="font-size:1.35rem">More questions with membership</h2><p class="serif">Members get ${a.memberQuestions} questions a month, for the advisor and application reviews.${site.priceLabel ? ` ${esc(cap(site.priceLabel))}.` : ""}</p><div><a class="btn" href="#account">See membership</a></div></section>` : ""}
     </div>`;
     main.querySelectorAll("[data-ask]").forEach(b => b.onclick = () => askInChat(b.dataset.ask, b.dataset.ask));
     drawSavedDrafts($("#recentDrafts"), 3).then(() => { const n = $("#draftCount"); if (n && savedDrafts) n.textContent = savedDrafts.length; });
     return;
   }
+  if (route === "coach") { viewCoach(main); return; }
   if (route === "advisor") {
     main.innerHTML = `<div class="stack advisor-page">${appHead("Advisor", "Searches every record in the atlas and cites each project it mentions. It describes what happened, and never predicts funding.")}<div id="appChat" class="advisor-chat"></div></div>`;
     mountChat($("#appChat"));
@@ -1330,7 +1349,7 @@ function showApp(route) {
     return;
   }
   if (route === "drafts") {
-    main.innerHTML = `<div class="stack" style="gap:1.5rem">${appHead("Drafts", "Programs you've saved from the program builder.")}<div class="row"><a class="btn" href="builder.html">Start a new draft</a></div><div id="savedList" class="list-rows"><div><p class="thinking">Loading your drafts…</p></div></div></div>`;
+    main.innerHTML = `<div class="stack" style="gap:1.5rem">${appHead("Drafts", "Applications from the coach and programs from the builder.")}<div class="row"><a class="btn" href="#coach">Open the application coach</a><a class="btn quiet" href="builder.html">Open the program builder</a></div><div id="savedList" class="list-rows"><div><p class="thinking">Loading your drafts…</p></div></div></div>`;
     drawSavedDrafts($("#savedList"), 100);
     return;
   }
@@ -1347,7 +1366,7 @@ function showApp(route) {
       ${upgrade && a.paymentsMode === "test" ? `<p class="notice">Test mode: no real money moves. Use Stripe's test card, not a real one.</p>` : ""}
       ${!a.member && !upgrade ? `<p class="serif muted">Paid memberships aren't open yet. Your free account keeps working in the meantime.</p>` : ""}
       <div class="row">${upgrade ? `<button class="btn" type="button" id="upgrade">Become a member${site.priceLabel ? ` · ${esc(site.priceLabel)}` : ""}</button>` : ""}${a.canManageBilling ? `<button class="btn quiet" type="button" id="billing">Manage billing</button>` : ""}</div>
-      ${upgrade ? `<p class="small muted">Members get ${a.memberQuestions} advisor questions a month, including draft reviews. Research stays free either way.${LEGAL() ? ` ${LEGAL()}.` : ""}</p>` : ""}
+      ${upgrade ? `<p class="small muted">Members get ${a.memberQuestions} questions a month, for the advisor and application reviews. Research stays free either way.${LEGAL() ? ` ${LEGAL()}.` : ""}</p>` : ""}
       <p id="billMsg" class="form-msg error" role="status"></p>`}
     </section>
     <hr class="rule">
@@ -1375,7 +1394,7 @@ function showApp(route) {
   };
   if ($("#upgrade")) $("#upgrade").onclick = e => billing(e.currentTarget, "/api/checkout");
   if ($("#billing")) $("#billing").onclick = e => billing(e.currentTarget, "/api/portal");
-  $("#signOut").onclick = async () => { leaving = true; forgetLocal(false); accountNotice = ""; recovering = false; await supa.auth.signOut(); location.replace("./"); };
+  $("#signOut").onclick = async () => { if (coachUnsaved() && !confirm("Your application has changes that aren't saved to your account. Signing out removes them from this browser. Sign out anyway?")) return; leaving = true; forgetLocal(false); accountNotice = ""; recovering = false; await supa.auth.signOut(); location.replace("./"); };
   $("#passwordForm").onsubmit = async e => {
     e.preventDefault();
     if (!e.target.reportValidity()) return;
@@ -1402,9 +1421,11 @@ function showApp(route) {
 }
 /** Checkout and billing pages come from Stripe; the local test stand-in serves its own. */
 const isBillingPage = u => { try { const x = new URL(u); return ["checkout.stripe.com", "billing.stripe.com"].includes(x.hostname) || (x.origin === location.origin && x.protocol !== "javascript:"); } catch { return false; } };
+/** The coach only loads in the workspace, so its copy in memory may not exist. */
+function dropCoach() { store.drop(COACH_KEY); store.drop("atlas.toCoach"); if (typeof coach !== "undefined") { coach = readCoach(); coachPaste = ""; coachRun?.controller.abort(); } }
 /** What this browser keeps for an account. Deleting the account also removes the draft in progress. */
 function forgetLocal(includeDraft) {
-  clearChat();
+  clearChat(); dropCoach();
   ["atlas.draftId", "atlas.next", "atlas.resetRequested", OWNER_KEY].forEach(k => store.drop(k));
   if (includeDraft) store.drop("atlas.draft");
 }

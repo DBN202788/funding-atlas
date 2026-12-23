@@ -21,12 +21,15 @@ and what to prepare before applying. Everything links back to the source documen
 | `pipeline/states/mississippi.py`, `texas.py`, `georgia.py`, `alabama.py` | Named projects and recipients in those states' budget laws and reports. `common.py` holds what they share. |
 | `pipeline/bills.py` | The sponsor of each budget bill. Add new sessions here by hand, from the bill itself. |
 | `web/*.html` | The website's pages. Public research pages need no account; `signin.html` and `app.html` (the member workspace) appear once accounts are set up. |
-| `web/assets/` | `atlas.js` (one script for every page), `atlas.css`, and the self-hosted fonts. |
+| `web/assets/` | `atlas.js` (one script for every page), `coach.js` (the application coach, in the workspace only), `atlas.css`, and the self-hosted fonts. |
+| `web/data/fl_years.json`, `fl_descriptions.json` | Yearly patterns and short descriptions from Florida's forms, for the application coach. Built with the rest of the data. |
+| `web/assets/vendor/pdfjs/` | PDF.js, which reads a PDF draft inside the browser. It loads only when someone picks a PDF. |
+| `web/data/coach.json` | The questions, tips and pre-filing steps the application coach uses for each state. Edited by hand when a state changes its form. |
 | `web/partials/` | The masthead, footer and dialogs shared by every page, stitched in when the site is built. |
 | `pipeline/site.py` | Builds the website into `dist/`, stitching in the shared parts and the home page's opening lines. |
 | `pipeline/serve.py` | Serves `web/` on this computer for design work, stitching pages on each request. |
 | `DESIGN.md` | The design system ("The Enrolled Bill"): colours, type, layout and components. |
-| `server/` | The advisor, sign-in checks and memberships. See `docs/MEMBERSHIP_SETUP.md`. |
+| `server/` | The advisor, the application coach, sign-in checks and memberships. See `docs/MEMBERSHIP_SETUP.md`. |
 
 ## Run it
 
@@ -62,7 +65,9 @@ python -I tests/test_new_budgets.py
 python -I tests/test_end_to_end.py
 ```
 
-Download Florida request forms (resumable, about 8 hours per year at the site's crawl delay):
+Florida's request forms download on GitHub, 10 seconds apart, as the site asks. The weekly update reads new ones. `.github/workflows/florida_history.yml` reads the earlier years, FY2018-19 to FY2025-26. Start it once from the Actions tab: it runs for up to 290 minutes at a time, saves as it goes, restarts itself until it's done, and then rebuilds the site. It needs about 42 hours of running time in all.
+
+To read one year on this computer instead (resumable, about 8 hours a year):
 
 ```bash
 python -I pipeline/download_forms.py FY2026-27
@@ -126,7 +131,10 @@ When a budget needs a person, the job opens a GitHub issue titled "New state bud
 ## Known limits
 
 - Florida's request list has project titles, not recipient names. Forms add the recipient and its real type,
-  but only FY2026-27 is being read so far. Other years still use keyword guesses.
+  but only FY2026-27 has been read so far. Until `florida_history.yml` has run, other years use keyword guesses.
+  FY2017-18 forms are scanned paper with different questions, so they aren't read.
+- Vetoes are checked only for FY2026-27. For earlier years the coach says "in the budget lawmakers passed", because
+  some of those items may have been vetoed later.
 - The update job has run on GitHub since November 2026, but its searches for new Mississippi, Texas, Georgia
   and Alabama budgets haven't run there yet. Sites may treat a data center differently from this computer, so
   watch the first runs.

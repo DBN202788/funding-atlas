@@ -1,0 +1,908 @@
+{
+ "FL": {
+  "request": "Local Funding Initiative Request",
+  "form": true,
+  "evidence": "applications",
+  "basis": "Florida gives the coach the most to work with. It compares your draft with full applications from FY2026-27 and what happened to each one.",
+  "sections": [
+   {
+    "key": "title",
+    "label": "Project title",
+    "kind": "short",
+    "ask": "What is the project called?",
+    "tip": "Name the service and the place, so a reader understands it without opening the form."
+   },
+   {
+    "key": "organization",
+    "label": "Organization",
+    "kind": "short",
+    "ask": "What is the legal name of the organization that would receive the money?",
+    "tip": "Use the exact legal name. It's also used to look for your organization's past requests in the records."
+   },
+   {
+    "key": "amount",
+    "label": "Amount requested",
+    "kind": "money",
+    "ask": "How much state money are you asking for this year?",
+    "tip": "One figure that matches the budget further down."
+   },
+   {
+    "key": "agency",
+    "label": "State agency",
+    "kind": "long",
+    "ask": "Which state agency would receive the funds, and have you contacted it?",
+    "tip": "Name the agency, the office you spoke to and the month. If you haven't called yet, say so and do it before filing.",
+    "feature": "agency_contacted"
+   },
+   {
+    "key": "description",
+    "label": "Project description",
+    "kind": "long",
+    "ask": "What is the project?",
+    "tip": "Say what you'll do, where, for whom and for how long. Put the main point in the first sentence."
+   },
+   {
+    "key": "purpose",
+    "label": "Purpose or goal",
+    "kind": "long",
+    "ask": "What specific goal will the funds achieve?",
+    "tip": "Tie the goal to a local need, with a figure and its source."
+   },
+   {
+    "key": "activities",
+    "label": "Activities and services",
+    "kind": "long",
+    "ask": "What activities will the money pay for, and what direct services will people receive?",
+    "tip": "List the services in order, with how often each happens and who delivers it."
+   },
+   {
+    "key": "population",
+    "label": "Who will be served",
+    "kind": "long",
+    "ask": "Who will be served, and how many people?",
+    "tip": "A number, a place and a group. Say how you worked the number out.",
+    "feature": "states_number_served"
+   },
+   {
+    "key": "outcomes",
+    "label": "Outcome and measurement",
+    "kind": "long",
+    "ask": "What outcome do you expect, and how will you measure it?",
+    "tip": "A result with a target and a date, and the survey, test or record that will show it.",
+    "feature": "names_measurement_method"
+   },
+   {
+    "key": "budget",
+    "label": "How the money will be spent",
+    "kind": "long",
+    "ask": "How will the state money be spent, by category?",
+    "tip": "Show administration, salaries, services, equipment and anything else. The lines should add up to the amount requested."
+   },
+   {
+    "key": "match",
+    "label": "Total cost and other funds",
+    "kind": "long",
+    "ask": "What is the total project cost, and what federal, local or other money is in place?",
+    "tip": "Name each source, its amount and whether it's confirmed.",
+    "feature": "has_match"
+   },
+   {
+    "key": "history",
+    "label": "Past and future state funding",
+    "kind": "long",
+    "ask": "Has this project had state money before, or been vetoed? Will you need it again, and what would replace it?",
+    "tip": "Give the year and amount of any past award or veto. Say plainly how the work continues without state money.",
+    "feature": "prior_funding"
+   },
+   {
+    "key": "penalties",
+    "label": "If deliverables are missed",
+    "kind": "long",
+    "ask": "What penalties could the contracting agency apply if you don't deliver?",
+    "tip": "Suggest something fair and clear, such as reduced or returned payments for services not delivered."
+   },
+   {
+    "key": "construction",
+    "label": "Building projects",
+    "kind": "long",
+    "ask": "For construction: what phase is it in, are permits in place, when does it start and end, who owns the building, and who pays to run it?",
+    "tip": "Give dates and say what's already done. Skip this if you aren't building.",
+    "optional": true
+   }
+  ],
+  "groundwork": [
+   {
+    "key": "sponsor",
+    "label": "A Senate sponsor has agreed to file the request"
+   },
+   {
+    "key": "house",
+    "label": "A House member has been asked to support it too"
+   },
+   {
+    "key": "agency",
+    "label": "The state agency has been contacted"
+   },
+   {
+    "key": "form",
+    "label": "The form is the right one for the year you're filing"
+   },
+   {
+    "key": "public",
+    "label": "Contact details on the form belong to the organization, because filed forms are public"
+   }
+  ]
+ },
+ "LA": {
+  "request": "NGO funding request",
+  "form": true,
+  "evidence": "applications",
+  "basis": "The coach compares your draft with Louisiana's 2026 request forms. Outcomes there were matched by organization name, so treat them as a guide.",
+  "sections": [
+   {
+    "key": "organization",
+    "label": "Organization",
+    "kind": "short",
+    "ask": "What is the legal name of the organization that would receive the money?",
+    "tip": "Use the exact legal name. It's also used to look for your organization's past requests in the records."
+   },
+   {
+    "key": "title",
+    "label": "Project or program",
+    "kind": "short",
+    "ask": "What is the project or program called?",
+    "tip": "A short name that says what it does and where."
+   },
+   {
+    "key": "amount",
+    "label": "Amount requested",
+    "kind": "money",
+    "ask": "What exact dollar amount are you asking for?",
+    "tip": "One figure that matches the budget further down."
+   },
+   {
+    "key": "type",
+    "label": "Type of funding",
+    "kind": "short",
+    "ask": "Is this a general appropriation, capital outlay, or both?",
+    "tip": "Operating costs and construction follow different routes, so say how much belongs to each."
+   },
+   {
+    "key": "description",
+    "label": "Project summary",
+    "kind": "long",
+    "ask": "What is the project, in a short summary?",
+    "tip": "Say what you'll do, where and for whom. Put the main point in the first sentence."
+   },
+   {
+    "key": "purpose",
+    "label": "Public purpose",
+    "kind": "long",
+    "ask": "What public purpose will the funds achieve?",
+    "tip": "Explain the benefit to the public, beyond the benefit to your organization."
+   },
+   {
+    "key": "outcomes",
+    "label": "Goals and objectives",
+    "kind": "long",
+    "ask": "What goals and objectives will achieve that purpose?",
+    "tip": "Two to four objectives, each with a number and a date."
+   },
+   {
+    "key": "population",
+    "label": "Who will be served",
+    "kind": "long",
+    "ask": "Who will benefit, and how many people in a year?",
+    "tip": "A number, a place and a group, such as ages or a county. Say how you worked the number out.",
+    "extra": true
+   },
+   {
+    "key": "budget",
+    "label": "Budget",
+    "kind": "long",
+    "ask": "How is the request split between salaries, professional services, contracts, acquisitions, major repairs, operating services and other charges?",
+    "tip": "Give an amount for each line that applies. The lines should add up to the request."
+   },
+   {
+    "key": "timeline",
+    "label": "Time needed",
+    "kind": "long",
+    "ask": "How long will it take to accomplish the purpose?",
+    "tip": "A start, an end and the main steps between them."
+   },
+   {
+    "key": "audit",
+    "label": "Audit issues and standing",
+    "kind": "long",
+    "ask": "Are there outstanding audit issues, and is the organization in good standing with the Secretary of State?",
+    "tip": "If there's an issue, say what you're doing about it and when it will be settled."
+   }
+  ],
+  "groundwork": [
+   {
+    "key": "legislator",
+    "label": "A legislator has agreed to carry the request"
+   },
+   {
+    "key": "standing",
+    "label": "Good standing with the Secretary of State is confirmed, if you're registered there"
+   },
+   {
+    "key": "board",
+    "label": "Names of all board members and officers are ready"
+   },
+   {
+    "key": "ties",
+    "label": "Any ties or contracts with state officials or their families are listed"
+   },
+   {
+    "key": "deadline",
+    "label": "The request will be in by November 1, or the late route has been checked"
+   },
+   {
+    "key": "public",
+    "label": "You're comfortable with the completed form being public, board names and addresses included"
+   }
+  ]
+ },
+ "MD": {
+  "request": "Legislative Bond Initiative",
+  "form": true,
+  "evidence": "outcomes",
+  "basis": "The records show which Maryland requests were funded and for how much. They cover building projects only, and the applications themselves haven't been read.",
+  "sections": [
+   {
+    "key": "organization",
+    "label": "Organization",
+    "kind": "short",
+    "ask": "What is the legal name of the organization that would receive the money?",
+    "tip": "Use the name exactly as it's recorded with the State Department of Assessments and Taxation."
+   },
+   {
+    "key": "title",
+    "label": "Project name",
+    "kind": "short",
+    "ask": "What is the project called, and where is it?",
+    "tip": "Name the building or site and the town or county."
+   },
+   {
+    "key": "amount",
+    "label": "Amount requested",
+    "kind": "money",
+    "ask": "How much are you asking for?",
+    "tip": "One figure that fits the funding plan further down."
+   },
+   {
+    "key": "description",
+    "label": "The project",
+    "kind": "long",
+    "ask": "What land or building work will the money pay for?",
+    "tip": "Say whether it's buying, planning, building or renovating, and that the result will last at least 15 years."
+   },
+   {
+    "key": "purpose",
+    "label": "Public purpose",
+    "kind": "long",
+    "ask": "What State or local public purpose does it serve?",
+    "tip": "Name the public use, such as a health center or museum, and who can use it."
+   },
+   {
+    "key": "property",
+    "label": "Property",
+    "kind": "long",
+    "ask": "Who owns the property, or what lease is in place?",
+    "tip": "You need ownership, a lease of at least 15 years, or the owner joining as co-grantee or beneficiary."
+   },
+   {
+    "key": "match",
+    "label": "Funding plan",
+    "kind": "long",
+    "ask": "What other money is committed to finish the project?",
+    "tip": "Name each non-State source, its amount and whether it's signed. Show that the total covers the whole project."
+   },
+   {
+    "key": "timeline",
+    "label": "Schedule",
+    "kind": "long",
+    "ask": "When will the State money be spent?",
+    "tip": "Spending within two years gets priority, so give dates for each stage."
+   },
+   {
+    "key": "outcomes",
+    "label": "Jobs and community benefit",
+    "kind": "long",
+    "ask": "What jobs will be created or kept, and what else will the community gain?",
+    "tip": "Give numbers and say how you worked them out."
+   },
+   {
+    "key": "need",
+    "label": "The need",
+    "kind": "long",
+    "ask": "What problem are you solving, and what shows that it's real where you work?",
+    "tip": "One local figure with its source and year. Say who is affected and what happens if nothing changes.",
+    "extra": true
+   }
+  ],
+  "groundwork": [
+   {
+    "key": "sponsor",
+    "label": "A legislator has agreed to file the request"
+   },
+   {
+    "key": "delegation",
+    "label": "Your legislative delegation supports it"
+   },
+   {
+    "key": "factsheet",
+    "label": "The online Fact Sheet is ready"
+   },
+   {
+    "key": "name",
+    "label": "The grantee's name matches the State's record"
+   },
+   {
+    "key": "religious",
+    "label": "None of the money is for religious purposes, operating costs or excluded furnishings"
+   }
+  ]
+ },
+ "UT": {
+  "request": "Request for Appropriation",
+  "form": false,
+  "evidence": "requests",
+  "basis": "The records show what others asked for in Utah and how much. The state's list doesn't show which requests were funded, and the form's full questions aren't loaded.",
+  "sections": [
+   {
+    "key": "title",
+    "label": "Project title",
+    "kind": "short",
+    "ask": "What is the project called?",
+    "tip": "Say what it does and where."
+   },
+   {
+    "key": "organization",
+    "label": "Organization",
+    "kind": "short",
+    "ask": "What is the legal name of the organization that would receive the money?",
+    "tip": "Use the exact legal name. It's also used to look for your organization's past requests in the records."
+   },
+   {
+    "key": "amount",
+    "label": "Amount",
+    "kind": "long",
+    "ask": "How much are you asking for, and is it one-time or ongoing money?",
+    "tip": "Split the total into one-time and ongoing, and name the funding source if you know it."
+   },
+   {
+    "key": "agency",
+    "label": "State agency",
+    "kind": "long",
+    "ask": "Which state agency would pass the money along?",
+    "tip": "Every request goes through an executive branch agency, so name it and say whether you've spoken to it."
+   },
+   {
+    "key": "description",
+    "label": "Project description",
+    "kind": "long",
+    "ask": "What will the money pay for?",
+    "tip": "A public project, or an expansion of an existing state program. Put the main point in the first sentence."
+   },
+   {
+    "key": "need",
+    "label": "The need",
+    "kind": "long",
+    "ask": "What problem are you solving, and what shows that it's real where you work?",
+    "tip": "One local figure with its source and year. Say who is affected and what happens if nothing changes.",
+    "extra": true
+   },
+   {
+    "key": "population",
+    "label": "Who will be served",
+    "kind": "long",
+    "ask": "Who will benefit, and how many people in a year?",
+    "tip": "A number, a place and a group, such as ages or a county. Say how you worked the number out.",
+    "extra": true
+   },
+   {
+    "key": "outcomes",
+    "label": "Measuring success",
+    "kind": "long",
+    "ask": "How will you measure success?",
+    "tip": "One or two results with a target, a date and the way you'll measure them."
+   },
+   {
+    "key": "budget",
+    "label": "How the money will be spent",
+    "kind": "long",
+    "ask": "What are the main costs?",
+    "tip": "A short list with amounts that add up to the request.",
+    "extra": true
+   }
+  ],
+  "groundwork": [
+   {
+    "key": "legislator",
+    "label": "A legislator has agreed to file the request"
+   },
+   {
+    "key": "agency",
+    "label": "The state agency has been contacted"
+   },
+   {
+    "key": "procurement",
+    "label": "You can follow state procurement laws"
+   },
+   {
+    "key": "reporting",
+    "label": "You're ready for state reporting requirements"
+   },
+   {
+    "key": "bill",
+    "label": "The need doesn't come from a bill, which uses a separate process"
+   }
+  ]
+ },
+ "DE": {
+  "request": "Grant-in-Aid application",
+  "form": false,
+  "evidence": "awards",
+  "basis": "The records show who received Delaware Grant-in-Aid and how much. They don't show who was turned down. The questions here follow the state's published eligibility rules, not its online form.",
+  "sections": [
+   {
+    "key": "organization",
+    "label": "Organization",
+    "kind": "short",
+    "ask": "What is the legal name of the organization that would receive the money?",
+    "tip": "Use the exact legal name. It's also used to look for your organization's past requests in the records."
+   },
+   {
+    "key": "title",
+    "label": "Program name",
+    "kind": "short",
+    "ask": "What program would the money support?",
+    "tip": "A short name that says what the program does."
+   },
+   {
+    "key": "amount",
+    "label": "Amount requested",
+    "kind": "money",
+    "ask": "How much are you asking for?",
+    "tip": "One figure you can explain with a budget."
+   },
+   {
+    "key": "history",
+    "label": "Your organization",
+    "kind": "long",
+    "ask": "How long have you been operating, and what is your purpose?",
+    "tip": "You need two years of operation as an incorporated nonprofit, or under an incorporated parent."
+   },
+   {
+    "key": "description",
+    "label": "The program",
+    "kind": "long",
+    "ask": "What will the program do for people in Delaware?",
+    "tip": "Services for people outside Delaware can't be paid for. Say what happens, how often and where."
+   },
+   {
+    "key": "need",
+    "label": "Unmet need",
+    "kind": "long",
+    "ask": "What need does it meet that other state-supported agencies don't already cover?",
+    "tip": "Name the nearest similar service and say how yours differs. Add one local figure with its source."
+   },
+   {
+    "key": "population",
+    "label": "Who will be served",
+    "kind": "long",
+    "ask": "Who will benefit, and how many people in a year?",
+    "tip": "A number, a place and a group, such as ages or a county. Say how you worked the number out.",
+    "extra": true
+   },
+   {
+    "key": "outcomes",
+    "label": "Results and measurement",
+    "kind": "long",
+    "ask": "What will change because of this money, and how will you measure it?",
+    "tip": "One or two results with a target, a date and the way you'll measure them.",
+    "extra": true
+   },
+   {
+    "key": "budget",
+    "label": "Budget",
+    "kind": "long",
+    "ask": "What would the grant pay for?",
+    "tip": "Leave out child daycare, capital equipment, buying or renovating buildings, campaigns and lobbying."
+   },
+   {
+    "key": "match",
+    "label": "Other funding",
+    "kind": "long",
+    "ask": "What other money supports the program?",
+    "tip": "The program can't already be fully funded from other sources. From FY2029, at least half of operations must be funded elsewhere."
+   },
+   {
+    "key": "support",
+    "label": "Community support",
+    "kind": "long",
+    "ask": "What shows that the community supports you?",
+    "tip": "Volunteers, partners, letters or attendance, with numbers."
+   },
+   {
+    "key": "governance",
+    "label": "Board and finances",
+    "kind": "long",
+    "ask": "Who oversees the organization, and when were the accounts last checked?",
+    "tip": "An active volunteer board that keeps minutes, and an audit, review or compilation from the past three years."
+   }
+  ],
+  "groundwork": [
+   {
+    "key": "account",
+    "label": "A My.Delaware.gov account is set up"
+   },
+   {
+    "key": "audit",
+    "label": "An audit, review or compilation from the past three years is ready"
+   },
+   {
+    "key": "bylaws",
+    "label": "Bylaws, board minutes and personnel policies are ready"
+   },
+   {
+    "key": "direct",
+    "label": "You're applying directly, without a fiscal agent"
+   },
+   {
+    "key": "public",
+    "label": "You're comfortable with the public being able to inspect the application"
+   }
+  ]
+ },
+ "MS": {
+  "request": "one-page project request",
+  "form": false,
+  "evidence": "awards",
+  "basis": "The records show projects Mississippi's law named, and a few that were vetoed. No public request form was found, so these questions build a one-page request to give your legislators.",
+  "sections": [
+   {
+    "key": "title",
+    "label": "The project in one sentence",
+    "kind": "short",
+    "ask": "What is the project, where is it, and what costs would the money pay for?",
+    "tip": "Projects are written into the law in a sentence like this, so make it exact."
+   },
+   {
+    "key": "organization",
+    "label": "Organization",
+    "kind": "short",
+    "ask": "What is the legal name of the organization that would receive the money?",
+    "tip": "Use the exact legal name of the organization, city or county, because the law names it."
+   },
+   {
+    "key": "amount",
+    "label": "Amount",
+    "kind": "money",
+    "ask": "What single dollar amount are you asking for?",
+    "tip": "One figure, not a range."
+   },
+   {
+    "key": "budget",
+    "label": "What the money pays for",
+    "kind": "long",
+    "ask": "Which costs would it cover?",
+    "tip": "Plain terms such as repairs, equipment or matching funds, with amounts."
+   },
+   {
+    "key": "need",
+    "label": "The need",
+    "kind": "long",
+    "ask": "What problem are you solving, and what shows that it's real where you work?",
+    "tip": "One local figure with its source and year. Say who is affected and what happens if nothing changes.",
+    "extra": true
+   },
+   {
+    "key": "population",
+    "label": "Who will be served",
+    "kind": "long",
+    "ask": "Who will benefit, and how many people in a year?",
+    "tip": "A number, a place and a group, such as ages or a county. Say how you worked the number out.",
+    "extra": true
+   },
+   {
+    "key": "timeline",
+    "label": "Readiness",
+    "kind": "long",
+    "ask": "When could work start and finish?",
+    "tip": "Dates, and what's already in place.",
+    "extra": true
+   },
+   {
+    "key": "outcomes",
+    "label": "Results and measurement",
+    "kind": "long",
+    "ask": "What will change because of this money, and how will you measure it?",
+    "tip": "One or two results with a target, a date and the way you'll measure them.",
+    "extra": true
+   }
+  ],
+  "groundwork": [
+   {
+    "key": "legislator",
+    "label": "A legislator has agreed to carry the project"
+   },
+   {
+    "key": "deadlines",
+    "label": "You've asked which deadlines apply this year"
+   },
+   {
+    "key": "dfa",
+    "label": "Someone can work with the Department of Finance and Administration, which pays out the fund"
+   }
+  ]
+ },
+ "TX": {
+  "request": "one-page budget item request",
+  "form": false,
+  "evidence": "awards",
+  "basis": "The records show selected items in Texas budgets that name a recipient or place. No public request form exists for one project, so these questions build a one-page request for your legislators.",
+  "sections": [
+   {
+    "key": "title",
+    "label": "The item in one sentence",
+    "kind": "short",
+    "ask": "What would the budget item pay for, and where?",
+    "tip": "Short wording that could become a rider, with what it pays for."
+   },
+   {
+    "key": "organization",
+    "label": "Organization",
+    "kind": "short",
+    "ask": "What is the legal name of the organization that would receive the money?",
+    "tip": "Use the exact legal name, and add the place."
+   },
+   {
+    "key": "agency",
+    "label": "State agency",
+    "kind": "long",
+    "ask": "Which agency's budget would hold the money?",
+    "tip": "Items sit inside an agency's budget, so name the agency and the program that fits."
+   },
+   {
+    "key": "amount",
+    "label": "Amount",
+    "kind": "long",
+    "ask": "How much are you asking for over the two-year budget, and is it new money or set aside from the agency's budget?",
+    "tip": "Say both. Many items direct an agency to spend part of its own budget."
+   },
+   {
+    "key": "description",
+    "label": "The project",
+    "kind": "long",
+    "ask": "What will happen if the item passes?",
+    "tip": "What you'll do, where and for whom, in the first sentence."
+   },
+   {
+    "key": "need",
+    "label": "The need",
+    "kind": "long",
+    "ask": "What problem are you solving, and what shows that it's real where you work?",
+    "tip": "One local figure with its source and year. Say who is affected and what happens if nothing changes.",
+    "extra": true
+   },
+   {
+    "key": "population",
+    "label": "Who will be served",
+    "kind": "long",
+    "ask": "Who will benefit, and how many people in a year?",
+    "tip": "A number, a place and a group, such as ages or a county. Say how you worked the number out.",
+    "extra": true
+   },
+   {
+    "key": "outcomes",
+    "label": "Results and measurement",
+    "kind": "long",
+    "ask": "What will change because of this money, and how will you measure it?",
+    "tip": "One or two results with a target, a date and the way you'll measure them.",
+    "extra": true
+   }
+  ],
+  "groundwork": [
+   {
+    "key": "house",
+    "label": "A House member is willing to propose it"
+   },
+   {
+    "key": "senate",
+    "label": "A senator is willing to propose it"
+   },
+   {
+    "key": "agency",
+    "label": "The state agency has been contacted"
+   },
+   {
+    "key": "cycle",
+    "label": "You've checked the calendar, because Texas writes one budget every two years"
+   }
+  ]
+ },
+ "GA": {
+  "request": "one-page budget request",
+  "form": false,
+  "evidence": "awards",
+  "basis": "The records show selected changes to Georgia agency budgets. No public request form was found, so these questions build a one-page request for the agency and your legislators.",
+  "sections": [
+   {
+    "key": "title",
+    "label": "The request in one sentence",
+    "kind": "short",
+    "ask": "What are you asking the state to fund, and where?",
+    "tip": "Name the service and the place."
+   },
+   {
+    "key": "organization",
+    "label": "Organization",
+    "kind": "short",
+    "ask": "What is the legal name of the organization that would receive the money?",
+    "tip": "Use the exact legal name. It's also used to look for your organization's past requests in the records."
+   },
+   {
+    "key": "agency",
+    "label": "Agency and program",
+    "kind": "long",
+    "ask": "Which state agency and program does your work fit?",
+    "tip": "Money is added to an agency's budget, so name the program inside it."
+   },
+   {
+    "key": "amount",
+    "label": "Amount",
+    "kind": "long",
+    "ask": "How much are you asking for, and is it for one year or every year?",
+    "tip": "One figure, and say which it is."
+   },
+   {
+    "key": "description",
+    "label": "The work",
+    "kind": "long",
+    "ask": "What will the money pay for?",
+    "tip": "What you'll do, where and for whom, in the first sentence."
+   },
+   {
+    "key": "need",
+    "label": "The need",
+    "kind": "long",
+    "ask": "What problem are you solving, and what shows that it's real where you work?",
+    "tip": "One local figure with its source and year. Say who is affected and what happens if nothing changes.",
+    "extra": true
+   },
+   {
+    "key": "population",
+    "label": "Who will be served",
+    "kind": "long",
+    "ask": "Who will benefit, and how many people in a year?",
+    "tip": "A number, a place and a group, such as ages or a county. Say how you worked the number out.",
+    "extra": true
+   },
+   {
+    "key": "outcomes",
+    "label": "Results and measurement",
+    "kind": "long",
+    "ask": "What will change because of this money, and how will you measure it?",
+    "tip": "One or two results with a target, a date and the way you'll measure them.",
+    "extra": true
+   },
+   {
+    "key": "governance",
+    "label": "Financial records",
+    "kind": "long",
+    "ask": "What audits or financial statements can you provide?",
+    "tip": "An annual audit is required if you spend $100,000 or more in state funds in a year, and financial statements if you spend less."
+   }
+  ],
+  "groundwork": [
+   {
+    "key": "agency",
+    "label": "The agency has been contacted, ideally before its September request"
+   },
+   {
+    "key": "house",
+    "label": "A House member will raise it with the Appropriations committee"
+   },
+   {
+    "key": "senate",
+    "label": "A senator will raise it with the Appropriations committee"
+   },
+   {
+    "key": "records",
+    "label": "Financial statements and your IRS tax-exempt letter are ready"
+   },
+   {
+    "key": "policy",
+    "label": "You have a policy against political activity"
+   }
+  ]
+ },
+ "AL": {
+  "request": "one-page budget line request",
+  "form": false,
+  "evidence": "awards",
+  "basis": "The records show selected named lines in Alabama's two state budgets. No public request form was found, so these questions build a one-page request for your legislators.",
+  "sections": [
+   {
+    "key": "title",
+    "label": "Name of the line",
+    "kind": "short",
+    "ask": "What exact name do you want printed in the budget?",
+    "tip": "Short and exact, because this is what the budget will show."
+   },
+   {
+    "key": "organization",
+    "label": "Organization",
+    "kind": "short",
+    "ask": "What is the legal name of the organization that would receive the money?",
+    "tip": "Use the exact legal name. It's also used to look for your organization's past requests in the records."
+   },
+   {
+    "key": "agency",
+    "label": "Budget and agency",
+    "kind": "long",
+    "ask": "Which budget fits, and which agency would hold the money?",
+    "tip": "The Education Trust Fund for education work, or the General Fund for other services."
+   },
+   {
+    "key": "amount",
+    "label": "Amount",
+    "kind": "money",
+    "ask": "How much are you asking for?",
+    "tip": "One figure."
+   },
+   {
+    "key": "description",
+    "label": "The work",
+    "kind": "long",
+    "ask": "What will the money pay for?",
+    "tip": "What you'll do, where and for whom, in the first sentence."
+   },
+   {
+    "key": "need",
+    "label": "The need",
+    "kind": "long",
+    "ask": "What problem are you solving, and what shows that it's real where you work?",
+    "tip": "One local figure with its source and year. Say who is affected and what happens if nothing changes.",
+    "extra": true
+   },
+   {
+    "key": "population",
+    "label": "Who will be served",
+    "kind": "long",
+    "ask": "Who will benefit, and how many people in a year?",
+    "tip": "A number, a place and a group, such as ages or a county. Say how you worked the number out.",
+    "extra": true
+   },
+   {
+    "key": "outcomes",
+    "label": "Reporting results",
+    "kind": "long",
+    "ask": "What will you report on, and how will you measure it?",
+    "tip": "Some lines require reports, so show you're ready: a result, a target and a date."
+   }
+  ],
+  "groundwork": [
+   {
+    "key": "house",
+    "label": "A House member will ask for the line"
+   },
+   {
+    "key": "senate",
+    "label": "A senator will ask for the line"
+   },
+   {
+    "key": "agency",
+    "label": "The agency that would hold the money has been contacted"
+   },
+   {
+    "key": "support",
+    "label": "You've checked whether the two-thirds vote for charities applies to you"
+   }
+  ]
+ }
+}

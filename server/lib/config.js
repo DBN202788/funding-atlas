@@ -23,6 +23,8 @@ export function readConfig(env = process.env) {
     fallbackModels: (env.ADVISOR_FALLBACK_MODELS ?? (provider === "gemini" ? "gemini-3.6-flash,gemini-3.1-flash-lite" : "")).split(",").map(s => s.trim()).filter(Boolean),
     effort: env.ADVISOR_EFFORT || "medium",
     maxTokens: number(env.ADVISOR_MAX_TOKENS, 8000),
+    // A review covers every section at once, so its reply is longer than an answer.
+    reviewMaxTokens: number(env.REVIEW_MAX_TOKENS, 16000),
     maxRounds: number(env.ADVISOR_MAX_ROUNDS, 6),
     timeoutMs: number(env.ADVISOR_TIMEOUT_SECONDS, 240) * 1000,
     freeQuestions: number(env.FREE_QUESTIONS_PER_MONTH, 3),

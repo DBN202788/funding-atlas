@@ -49,11 +49,13 @@ Know these limits of [Google's free tier](https://aistudio.google.com/docs/terms
 
 ### Before launch: Anthropic
 
-Claude and ChatGPT subscriptions don't pay for API use, so a Console account with credit is needed. To switch, add `ANTHROPIC_API_KEY`, set `ADVISOR_PROVIDER=anthropic` in Vercel, and redeploy. No code changes are needed.
+Claude and ChatGPT subscriptions don't pay for API use, so a Console account with credit is needed. To switch, follow the steps below. No code changes are needed.
 
 1. Create an account at [console.anthropic.com](https://console.anthropic.com) and add a small amount of credit.
 2. **Set a monthly spend limit in the Console.** This is your backstop in case anything in this project goes wrong.
 3. Create an API key for this project.
+4. In Vercel, under **Settings > Environment Variables**, add the key as a **Secret** named `ANTHROPIC_API_KEY`, and change `ADVISOR_PROVIDER` to `anthropic`. Never paste the key into a chat or a file in this repository.
+5. Redeploy, open `/api/health` to check the service has changed, then ask the advisor one question and review one draft.
 
 ## Step 3: Vercel
 
@@ -82,6 +84,16 @@ cd server && npm run measure-cost
 ```
 
 It asks six typical questions and prints the cost of each. To compare settings, add `ADVISOR_MODEL` or `ADVISOR_EFFORT` to the same file. After launch, the `advisor_cost_by_month` view in Supabase shows real averages, and it never stores question text.
+
+To measure the application coach, and test its advice on past Florida applications with their outcomes hidden, run:
+
+```bash
+cd server && npm run test-coach
+```
+
+It reviews six applications twice each: as filed, then with one answer made vague and one removed. It prints how often the coach noticed, how much suggested wording was held back, and the cost of a review. It stops at $5. It also writes `server/coach-check.md`. Give that to someone with grant experience to judge, and open `server/coach-check-outcomes.md` only afterwards.
+
+**Before real members use the coach, switch to a paid AI service.** Their drafts are private, and Google may review what's sent to its free tier.
 
 Use those numbers to set `MEMBER_QUESTIONS_PER_MONTH`, `FREE_QUESTIONS_PER_MONTH`, `MONTHLY_BUDGET_USD` and your price.
 
@@ -119,6 +131,7 @@ To go live, create the same product in Stripe's live mode with its own webhook, 
 - **Each person:** a monthly question limit, set by plan.
 - **Everyone together:** `MONTHLY_BUDGET_USD` stops all advisor questions when reached. Money is set aside before each question, so simultaneous questions can't overrun it.
 - **Each question:** at most 6 steps and 4 minutes. The advisor must answer once half of `QUESTION_RESERVE_USD` is spent.
+- **Each application review:** counts as one question. A draft can be up to 30,000 characters.
 - **Your backstop:** the spend limit you set in the Anthropic Console.
 
 A question that the server loses track of, such as during a crash, keeps its full reserve counted until the month ends. That can stop the advisor slightly early, but it can't overspend.
@@ -140,5 +153,7 @@ Then open `http://localhost:8767`. The sign-in link is at `http://localhost:8767
 ## What has and hasn't been tested
 
 **Tested on this computer:** the database rules in a real Postgres, the advisor with the real Anthropic library against a stand-in, the Stripe signature check with the real Stripe library, and the full flow in a browser.
+
+**Tested with a stand-in, not a real AI model:** the application coach. Its safeguards are tested, but the quality of its advice isn't. Run `npm run test-coach` to judge that.
 
 **Not tested until the accounts exist:** real AI answers and their cost, Supabase's own services, real Stripe pages and webhooks, and running on Vercel. Test each of these in steps 3 to 6.

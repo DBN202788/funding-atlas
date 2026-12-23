@@ -4,6 +4,7 @@ import { cleanHistory } from "./advisor.js";
 import { unfinishedCostMicros, usageCostMicros } from "./pricing.js";
 import { RULES } from "./prompt.js";
 import { runTool, TOOLS } from "./tools.js";
+import { emptyResult, parseObject } from "./write-json.js";
 
 const DECLARATIONS = [{ functionDeclarations: TOOLS.map(t => ({ name: t.name, description: t.description, parametersJsonSchema: t.input_schema })) }];
 // Free-tier models are often overloaded, so wait and try again, then try another model.
@@ -122,4 +123,59 @@ export async function runGeminiAdvisor({ client, store, config, question, histor
   }
   result.code = "too_many_steps";
   return result;
+}
+
+/** Same arguments and result as writeWithClaude in write-json.js. */
+export async function writeWithGemini({ client, config, system, prompt, schema, signal, emit = () => {}, onText = () => {} }) {
+  const timeout = AbortSignal.timeout(config.timeoutMs);
+  const combined = signal ? AbortSignal.any([signal, timeout]) : timeout;
+  const result = emptyResult(config.model);
+  const models = [...new Set([config.model, ...(config.fallbackModels || [])])];
+  let modelIndex = 0, unusable = 0;
+  for (let retries = 0; ; ) {
+    const model = models[modelIndex];
+    let text = "", usage = null, finishReason = null, blocked = false;
+    try {
+      const stream = await client.models.generateContentStream({
+        model,
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        config: { systemInstruction: system, maxOutputTokens: config.reviewMaxTokens, responseMimeType: "application/json", responseJsonSchema: schema, abortSignal: combined },
+      });
+      for await (const chunk of stream) {
+        if (chunk.promptFeedback?.blockReason) blocked = true;
+        usage = usageFrom(chunk.usageMetadata) || usage;
+        const candidate = chunk.candidates?.[0];
+        if (candidate?.finishReason) finishReason = candidate.finishReason;
+        for (const part of candidate?.content?.parts || []) if (part.text && !part.thought) text += part.text;
+        onText(text);
+      }
+    } catch (error) {
+      if (combined.aborted) {
+        result.costMicros += unfinishedCostMicros(usage, model, config.reviewMaxTokens);
+        if (signal?.aborted) result.status = "stopped";
+        else result.code = "timeout";
+        return result;
+      }
+      console.error("coach API error", error.status || error.name, model);
+      if (error instanceof ApiError && RETRYABLE.has(error.status) && !text && retries < MAX_RETRIES) {
+        retries += 1;
+        emit({ type: "status", text: "The AI service is busy, so the coach is trying again…" });
+        await pause(config.retryDelayMs ?? 1500, combined);
+        if (retries >= 2 && modelIndex < models.length - 1) modelIndex += 1;
+        continue;
+      }
+      result.code = errorCode(error);
+      return result;
+    }
+    result.model = model;
+    result.costMicros += usageCostMicros(usage, model);
+    result.tokens.input += usage?.input_tokens || 0;
+    result.tokens.output += usage?.output_tokens || 0;
+    if (blocked || REFUSALS.has(finishReason)) return { ...result, status: "refused", code: "refused" };
+    if (finishReason === "MAX_TOKENS") return { ...result, code: "review_too_long" };
+    const json = parseObject(text);
+    if (json) return { ...result, status: "answered", json };
+    console.error("coach reply unusable", finishReason);
+    if (++unusable >= 2) return { ...result, code: "provider_error" };
+  }
 }

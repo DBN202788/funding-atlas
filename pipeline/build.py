@@ -54,28 +54,36 @@ FORM_TYPE_LABEL = {
 
 def apply_forms(records):
     """Replace keyword guesses with what applicants marked on their forms."""
-    all_forms, comparisons, form_reports = {}, [], []
+    all_forms, comparisons, form_reports, descriptions = {}, [], [], {}
     fl_years = {r["fiscal_year"] for r in records if r["state"] == "FL"}
     derived = {p.stem.replace("fl_forms_", "") for p in florida_forms.DERIVED.glob("fl_forms_*.json")} if florida_forms.DERIVED.exists() else set()
     raw_years = {y for y in fl_years if any(florida_forms.cache_path(r["source_url"], "florida_forms").exists() for r in records if r["fiscal_year"] == y and r["state"] == "FL")}
     newest = sorted(fl_years)[-1:]
     for fiscal_year in sorted((set(FORM_YEARS) | derived | raw_years | set(newest)) & fl_years, reverse=True):
-        year_records = [r for r in records if r["fiscal_year"] == fiscal_year]
+        year_records = [r for r in records if r["state"] == "FL" and r["fiscal_year"] == fiscal_year]
         forms, errors = florida_forms.extract_year(fiscal_year, year_records)
+        forms = {number: {k: v for k, v in form.items() if k != "reader"} for number, form in forms.items()}
         all_forms[fiscal_year] = forms
+        # Only years people search for examples carry descriptions in the main file. Older ones go in a file the coach reads.
+        recent = fiscal_year in newest or compare.has_outcomes(year_records)
         for record in year_records:
             form = forms.get(record["form_number"])
             if not form:
                 continue
-            record["search_text"] = (form.get("description") or "")[:300]
+            if recent:
+                record["search_text"] = (form.get("description") or "")[:300]
+            elif form.get("description"):
+                descriptions[record["id"]] = form["description"][:240]
             if form.get("organization"):
                 record["organization"] = form["organization"]
             if form.get("org_type") in FORM_TYPE_LABEL:
                 record["recipient_type"] = FORM_TYPE_LABEL[form["org_type"]]
-        comparisons.append(compare.compare(records, forms, fiscal_year))
+        if recent:
+            comparisons.append(compare.compare(year_records, forms, fiscal_year))
         form_reports.append({"state": "FL", "fiscal_year": fiscal_year, "stage": "forms", "status": "published",
                              "records": len(forms), "listed": len(year_records), "parse_errors": len(errors), "errors": errors[:10]})
-    return all_forms, comparisons, form_reports
+    history = {"years": compare.by_year(records, all_forms), "descriptions": descriptions}
+    return all_forms, comparisons, form_reports, history
 
 
 def collect_all(refresh=False):
@@ -94,14 +102,14 @@ def collect_all(refresh=False):
         state_records, state_reports = state.collect(refresh=refresh)
         records += state_records
         reports += state_reports
-    all_forms, comparisons, form_reports = apply_forms(records)
+    all_forms, comparisons, form_reports, history = apply_forms(records)
     reports += form_reports
     reports += bills.attach(records, reports, louisiana.LA_DETAILS)
     repeated = repeats.link(records)
     for record in records:
         record["counted_in_id"] = record["counted_in"]["id"] if record["counted_in"] else None
     print("repeat filings linked", repeated)
-    return records, reports, all_forms, comparisons
+    return records, reports, all_forms, comparisons, history
 
 
 def write_exports(records):
@@ -142,7 +150,7 @@ class Dictionary:
         return self.index[value]
 
 
-def write_web(records, reports, all_forms, comparisons):
+def write_web(records, reports, all_forms, comparisons, history):
     WEB.mkdir(parents=True, exist_ok=True)
     names = ["state", "program", "year", "group", "category", "type", "sponsor", "status", "budget", "veto", "prefix"]
     dictionaries = {name: Dictionary() for name in names}
@@ -182,6 +190,8 @@ def write_web(records, reports, all_forms, comparisons):
     for fiscal_year, forms in all_forms.items():
         (WEB / f"forms_{fiscal_year}.json").write_text(json.dumps(forms, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     (WEB / "compare.json").write_text(json.dumps(comparisons, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    (WEB / "fl_years.json").write_text(json.dumps(history["years"], separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    (WEB / "fl_descriptions.json").write_text(json.dumps(history["descriptions"], separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     for session, details in louisiana.LA_DETAILS.items():
         (WEB / f"forms_LA-{session}.json").write_text(json.dumps(details, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
 
@@ -196,9 +206,9 @@ def write_web(records, reports, all_forms, comparisons):
 
 
 def main(refresh=False):
-    records, reports, all_forms, comparisons = collect_all(refresh=refresh)
+    records, reports, all_forms, comparisons, history = collect_all(refresh=refresh)
     write_exports(records)
-    write_web(records, reports, all_forms, comparisons)
+    write_web(records, reports, all_forms, comparisons, history)
     print("records", len(records))
     for report in reports:
         summary = {k: report.get(k) for k in ("state", "fiscal_year", "stage", "status", "records", "forms_linked", "vetoed", "veto_uncertain", "reason") if report.get(k) is not None}

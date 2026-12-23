@@ -51,6 +51,9 @@ export function createDataStore({ baseUrl, fetchImpl = fetch, ttlMs = 3600_000 }
     meta: () => load("meta.json"),
     forms: key => load(`forms_${key}.json`),
     compare: () => load("compare.json"),
+    floridaYears: () => load("fl_years.json"),
+    floridaDescriptions: () => load("fl_descriptions.json"),
+    coach: () => load("coach.json"),
     requirements: () => load("requirements.json"),
     vetoNotes: () => load("veto_notes.json"),
   };

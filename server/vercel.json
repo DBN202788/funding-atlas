@@ -4,6 +4,10 @@
     "api/advisor.js": {
       "maxDuration": 300,
       "supportsCancellation": true
+    },
+    "api/review.js": {
+      "maxDuration": 300,
+      "supportsCancellation": true
     }
   },
   "rewrites": [

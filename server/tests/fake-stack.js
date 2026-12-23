@@ -9,8 +9,10 @@ import Anthropic from "@anthropic-ai/sdk";
 import Stripe from "stripe";
 import { runAdvisor } from "../lib/advisor.js";
 import { createDataStore } from "../lib/data.js";
-import { advisor, checkout, deleteAccount, health, me, portal, stripeWebhook } from "../lib/handlers.js";
+import { runReview } from "../lib/coach.js";
+import { advisor, checkout, deleteAccount, health, me, portal, review, stripeWebhook } from "../lib/handlers.js";
 import { endpoint } from "../lib/http.js";
+import { writeWithClaude } from "../lib/write-json.js";
 import { addUser, makeDatabase, PROJECT_ROOT, pgDb, streamMessage, testConfig } from "./helpers.js";
 
 const PORT = Number(process.env.PORT || 8767);
@@ -18,7 +20,7 @@ const ORIGIN = `http://localhost:${PORT}`;
 const DIST = path.join(PROJECT_ROOT, "dist");
 const WEB_DATA = path.join(PROJECT_ROOT, "web", "data");
 const WEBHOOK_SECRET = "whsec_fake";
-const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".csv": "text/csv", ".txt": "text/plain", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".csv": "text/csv", ".txt": "text/plain", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
 
 const pg = await makeDatabase();
 const db = pgDb(pg);
@@ -53,15 +55,17 @@ const fakeClient = new Anthropic({ apiKey: "fake", baseURL: `${ORIGIN}/fake-anth
 const deps = {
   config, db, stripe: fakeStripeApi, store,
   ask: args => runAdvisor({ client: fakeClient, store, config, ...args }),
+  review: args => runReview({ write: job => writeWithClaude({ client: fakeClient, config, ...job }), store, ...args }),
   auth: { userFromToken: async token => tokens.get(token) || null },
 };
 const routes = {
-  "/api/me": [me, "GET"], "/api/advisor": [advisor, "POST"], "/api/checkout": [checkout, "POST"], "/api/portal": [portal, "POST"],
+  "/api/me": [me, "GET"], "/api/advisor": [advisor, "POST"], "/api/review": [review, "POST"], "/api/checkout": [checkout, "POST"], "/api/portal": [portal, "POST"],
   "/api/delete-account": [deleteAccount, "POST"], "/api/health": [health, "GET"],
 };
 
 /** Stand-in model: searches once with the real tools, then answers from what they returned. */
 function fakeModel(res, body) {
+  if (body.output_config?.format) return fakeReview(res, JSON.parse(body.messages[0].content));
   const last = body.messages.at(-1);
   if (typeof last.content === "string") {
     const words = last.content.toLowerCase().match(/[a-z]{5,}/g) || [];
@@ -73,6 +77,19 @@ function fakeModel(res, body) {
   const top = found.records.slice(0, 3).map(r => `- **${r.name}**: ${r.budgeted == null ? "no budget amount" : `$${r.budgeted.toLocaleString("en-US")}`} [${r.id}]`).join("\n");
   const text = `Stand-in model answer, not real AI. The search found ${found.total_matches} records.\n${top}\nAn invented citation looks like this: [FL-FY2026-27-99999].`;
   setTimeout(() => streamMessage(res, { content: [{ type: "text", text }], usage: { input_tokens: 4000, output_tokens: 300, cache_read_input_tokens: 1500 } }), 400);
+}
+
+/** Stand-in reviewer: rates by length only, and tries two things the server must hold back. */
+function fakeReview(res, { questions, draft }) {
+  const sections = questions.map(({ key }, i) => {
+    const placed = draft.paragraphs?.filter(p => p.number % questions.length === i).map(p => p.number) || [];
+    const text = draft.paragraphs ? draft.paragraphs.filter(p => placed.includes(p.number)).map(p => p.text).join(" ") : draft.answers[key];
+    const rating = !text ? "missing" : text.length > 160 ? "strong" : "needs_work";
+    const suggested = key === "population" ? "We will serve 987654 people." : `${text} We will work with [name of partner] to reach [number of people] this year.`;
+    return { key, rating, finding: rating === "strong" ? "Stand-in advice, not real AI. This is specific and complete." : "Stand-in advice, not real AI. This needs more detail.", add: rating === "strong" ? [] : ["Give one local figure and say where it comes from.", "Say when the work starts and ends."], suggested_text: rating === "needs_work" ? suggested : "", paragraphs: placed };
+  });
+  const reply = { overview: "Stand-in review, not real AI. The outline is clear, but several answers need figures. This will improve your chances.", sections, first_fixes: ["purpose", "outcomes"].filter(k => questions.some(q => q.key === k)), mismatches: ["The description says 40 students and the outcome says 60."] };
+  setTimeout(() => streamMessage(res, { content: [{ type: "text", text: JSON.stringify(reply) }], usage: { input_tokens: 9000, output_tokens: 2500 } }), 1500);
 }
 
 /** Stand-in for the part of Supabase's data service the page uses, with the real access rules applied. */
