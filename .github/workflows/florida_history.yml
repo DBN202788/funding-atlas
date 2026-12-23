@@ -8,6 +8,10 @@ on:
       minutes:
         description: "How long this run may download"
         default: "290"
+  # Also starts when this file changes. If everything has been read already, it finds nothing to do.
+  push:
+    branches: [main]
+    paths: [".github/workflows/florida_history.yml"]
 
 permissions:
   actions: write
