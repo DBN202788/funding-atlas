@@ -341,6 +341,18 @@ Feature lists are set as statute clauses: a serif `(a)`, `(b)` in `ink-3`, a ser
 ### Schedules (tables)
 Opened by a 2px ink rule; column heads use the Label style; rows close on hairlines; numbers right-aligned and tabular; row hover fills `paper-2`. Under a 640px container width, result tables become stacked rows where each cell carries its own label.
 
+### Request Field (signature)
+One small square per request, filled down each column: navy for funded, hatched red for vetoed, dark ink for possible, grey for none. The totals stand under it as a key whose widths follow the counts. It is drawn from the records, by `pipeline/site.py` on the home page and `requestField` in `atlas.js` elsewhere, so it changes with the data. Phones get a taller field, never a scaled-down one.
+
+### Coverage Map and Coverage Table
+The home map is a tile grid of states: navy for requests with outcomes, `navy-soft` for budget items, hatched for requests only, outlined for states with no records. Pressing a tile shows that state's note. Sources shows states against years, shaded by count with the number printed in every cell; a year held back says "Held".
+
+### Bars, Years and Areas
+Split bars use the outcome colours in a fixed order. Year charts share one scale, set the budgeted bar in front of the requested one, and leave a dashed gap that names the reason for a missing year. Under 640px the years lie down, one to a row. Program areas carry a single-line navy drawing, a name, a count and a split bar. On Records, a bar is a button that sets the matching filter.
+
+### Folds, Timelines and Steps
+Long notes sit in native `details` with the chevron beside the label, closed by default, with their first line as the summary. Nothing a reader needs before acting is folded: notices about uncertain outcomes stay open on the page. Key dates run along a navy line, down the page on phones. The checking process is four drawn steps joined by chevrons.
+
 ### Search Palette and Dock
 The palette is a dialog 44rem wide, 9vh from the top, with a serif 1.15rem input, a navy inset underline when focused, options marked by a 3px navy inset bar, and a foot naming Enter and Esc. The advisor dock is a floating 28rem sheet (full screen under 560px) opened by an ink pill button; both rise 10px over 240 to 260ms.
 
@@ -358,6 +370,7 @@ Advisor answers cite records with small mono keys on `navy-soft`; hover inverts 
 - **Do** rewrite the home lines in place on an empty search and keep the list's height (The Kept Height Rule).
 - **Do** bind search to Ctrl/⌘+K and label the key cap for the reader's platform.
 - **Do** open a block with an ink rule and separate its rows with hairlines.
+- **Do** draw every chart from the published records, and print the number beside the mark.
 - **Do** use tabular lining figures for every amount and count.
 - **Do** gate all motion behind `prefers-reduced-motion: no-preference`, using the standard ease `cubic-bezier(0.16, 1, 0.3, 1)`.
 
@@ -367,6 +380,8 @@ Advisor answers cite records with small mono keys on `navy-soft`; hover inverts 
 - **Don't** add a second accent colour; navy is the only action colour.
 - **Don't** put shadows on anything that scrolls with the page (The Flat Page Rule).
 - **Don't** make headings bolder to make them louder; use size and the rule.
+- **Don't** animate a chart in; it must never look half-drawn.
+- **Don't** shorten a caveat to make a page lighter. Fold it, or set it beside the chart it qualifies.
 - **Don't** collapse the home list when a search finds nothing.
 - **Don't** drop § marks or line numbers on small screens.
 - **Don't** show outcomes as filled colour badges; use the drawn mark and its plain label.

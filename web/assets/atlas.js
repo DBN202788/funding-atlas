@@ -45,13 +45,29 @@ const ICON_PATHS = {
   down: '<path d="M12 5v14M6 13l6 6 6-6"/>',
   out: '<path d="M14 4h6v6M10 14 20 4M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
 };
+/* One drawing per program area, on the same 24-unit grid. The front page is built with these too. */
+const AREA_ICONS = {
+  "Water & Environment": '<path d="M12 3s6.5 7 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3Z"/>',
+  "Youth & Education": '<path d="M12 6.5C9.8 4.9 6.8 4.5 3.5 4.8v13.7c3.3-.3 6.3.1 8.5 1.7 2.2-1.6 5.2-2 8.5-1.7V4.8c-3.3-.3-6.3.1-8.5 1.7ZM12 6.5v13.7"/>',
+  "Health & Disability": '<path d="M12 20.5 4.3 12.7a4.9 4.9 0 0 1 6.9-6.9l.8.8.8-.8a4.9 4.9 0 0 1 6.9 6.9Z"/>',
+  "Public Safety & Justice": '<path d="M12 3 4.5 5.8v5.7c0 4.6 3.1 7.9 7.5 9.5 4.4-1.6 7.5-4.9 7.5-9.5V5.8Z"/>',
+  "Workforce & Economic Development": '<rect x="3.5" y="7.5" width="17" height="12" rx="1.5"/><path d="M8.5 7.5V5A1.5 1.5 0 0 1 10 3.5h4A1.5 1.5 0 0 1 15.5 5v2.5M3.5 13h17"/>',
+  "Infrastructure & Transportation": '<path d="m8.5 3.5-4 17M15.5 3.5l4 17M12 4v2.5M12 10.5v3M12 17.5V20"/>',
+  "Housing & Human Services": '<path d="M3.5 11.5 12 4l8.5 7.5M5.5 10v10h13V10M10 20v-5.5h4V20"/>',
+  "Parks & Community Facilities": '<path d="M12 21v-6M12 15c-4 0-6.5-2.3-6.5-5.7C5.5 5.8 8.3 3 12 3s6.5 2.8 6.5 6.3C18.5 12.7 16 15 12 15ZM8 21h8"/>',
+  "Arts, Culture & History": '<path d="M3.5 9 12 4l8.5 5ZM6 12v5.5M10 12v5.5M14 12v5.5M18 12v5.5M3.5 20.5h17"/>',
+  "Seniors & Veterans": '<circle cx="12" cy="15.5" r="5"/><path d="M8.5 11.5 5.5 3.5h4L12 9l2.5-5.5h4l-3 8"/>',
+  "Other": '<path d="M5.5 12h.01M12 12h.01M18.5 12h.01"/>',
+};
+const areaIcon = area => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${AREA_ICONS[area] || AREA_ICONS.Other}</svg>`;
 const icon = (name, label = "") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${label ? ` role="img" aria-label="${esc(label)}"` : ' aria-hidden="true"'}>${ICON_PATHS[name] || ""}</svg>`;
 const GOOGLE_MARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1A6.6 6.6 0 0 1 5.5 12c0-.73.13-1.44.34-2.1V7.06H2.18A11 11 0 0 0 1 12c0 1.77.43 3.45 1.18 4.94l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15A10.5 10.5 0 0 0 12 1 11 11 0 0 0 2.18 7.06l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg>';
 
 let READY = {}, vetoNotes = {};
 const EXAMPLE = { state: "FL", idea: "Mentoring and job-readiness program", population: "Young men ages 18–25 in two high-unemployment neighborhoods; 120 participants per year", need: "", services: "Weekly one-on-one mentoring, resume and interview coaching, paid internships with local employers", outcomes: "70% of participants employed or enrolled in training within 12 months, measured by quarterly follow-up", amount: "250000", match: "$75,000 pledged by a local foundation; two employer partners" };
 
-let records = [], byId = new Map(), meta = null, downloads = null, sample = null, shownLimit = 50, currentRows = [];
+const ROWS = 25; // Rows shown at first, and added by "Show more".
+let records = [], byId = new Map(), meta = null, downloads = null, sample = null, shownLimit = ROWS, currentRows = [];
 const filters = { q: "", state: "", year: "", category: "", status: "", type: "", sort: "best", newOnly: false };
 let newIds = new Set(), compareData = null, compareScope = "nonprofit";
 const formFiles = {};
@@ -256,7 +272,12 @@ function initHome() {
   };
   input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(update, 160); });
   document.addEventListener("atlas:records", () => { input.disabled = false; if (input.value.trim()) update(); });
-  list.addEventListener("click", e => { const t = e.target.closest("[data-id]"); if (!t) return; if (byId.size) openRecord(t.dataset.id); else loadRecords().then(() => openRecord(t.dataset.id)); });
+  $("#main").addEventListener("click", e => {
+    const t = e.target.closest("[data-id]"); if (t) { if (byId.size) openRecord(t.dataset.id); else loadRecords().then(() => openRecord(t.dataset.id)); return; }
+    const tile = e.target.closest(".tile[data-state]"); if (!tile) return;
+    document.querySelectorAll(".tile[data-state]").forEach(b => b.setAttribute("aria-pressed", b === tile));
+    document.querySelectorAll("[data-panel]").forEach(p => { p.hidden = p.dataset.panel !== tile.dataset.state; });
+  });
 }
 
 /* ---------- Records ---------- */
@@ -291,23 +312,24 @@ function viewExplore() {
       <div class="row" style="gap:0.5rem"><span class="small muted" style="margin-right:0.25rem">Common searches</span><div class="chips" id="quick">${QUICK.map(([l, q]) => `<button class="chip" type="button" data-q="${esc(q)}" aria-pressed="${filters.q === q}">${esc(l)}</button>`).join("")}</div></div>
       <div class="active-filters" id="active" role="group" aria-label="Active filters"></div>
       <div class="stack tight"><div class="figures" id="stats"></div><p class="small muted" id="repeatNote" hidden></p></div>
+      <details class="fold" id="chartFold"${matchMedia("(min-width: 861px)").matches ? " open" : ""}><summary>See these results as charts</summary><div class="charts-band" id="charts"></div></details>
       <div>
         <div class="results-head"><p class="small muted" id="resultNote" role="status"></p><div class="row"><label class="field" style="flex-direction:row;display:flex;align-items:center;gap:0.5rem">Sort by<select id="fSort" style="width:auto">${Object.entries(SORTS).map(([v, s]) => opt(v, s.label, filters.sort)).join("")}</select></label><button class="btn quiet" type="button" id="csvBtn">Download these results (CSV)</button></div></div>
         <div class="table-wrap" id="results" tabindex="0" role="region" aria-label="Matching records"></div>
-        <div class="row" style="margin-top:1rem"><button class="btn quiet" type="button" id="moreBtn" hidden>Show 50 more</button></div>
-        <p class="small muted" style="margin-top:1rem">Program area and recipient type are automatic keyword tags, so check the source document before relying on them. Open a record to see the evidence. Each record has one program area, so its amount is counted once. A request filed twice shows as two records, and totals count it once. The same record can turn up in more than one search, such as mentoring and after-school, so don't add totals from separate searches together.</p>
+        <div class="row" style="margin-top:1rem"><button class="btn quiet" type="button" id="moreBtn" hidden>Show ${ROWS} more</button></div>
+        <details class="fold" style="margin-top:1rem"><summary>How tags, repeats and totals work</summary><p class="small ink2" style="max-width:80ch">Program area and recipient type are automatic keyword tags, so check the source document before relying on them. Open a record to see the evidence. Each record has one program area, so its amount is counted once. A request filed twice shows as two records, and totals count it once. The same record can turn up in more than one search, such as mentoring and after-school, so don't add totals from separate searches together.</p></details>
       </div>
     </div>`;
   let timer = null;
   $("#toolbar").addEventListener("submit", e => e.preventDefault());
-  $("#fQ").oninput = e => { clearTimeout(timer); timer = setTimeout(() => { filters.q = e.target.value; shownLimit = 50; pressQuick(); drawResults(); }, 140); };
-  $("#quick").onclick = e => { const b = e.target.closest("[data-q]"); if (!b) return; filters.q = filters.q === b.dataset.q ? "" : b.dataset.q; $("#fQ").value = filters.q; shownLimit = 50; pressQuick(); drawResults(); };
+  $("#fQ").oninput = e => { clearTimeout(timer); timer = setTimeout(() => { filters.q = e.target.value; shownLimit = ROWS; pressQuick(); drawResults(); }, 140); };
+  $("#quick").onclick = e => { const b = e.target.closest("[data-q]"); if (!b) return; filters.q = filters.q === b.dataset.q ? "" : b.dataset.q; $("#fQ").value = filters.q; shownLimit = ROWS; pressQuick(); drawResults(); };
   // Controls stay in place and only their values change, so keyboard focus isn't lost.
   const sync = () => {
     $("#fQ").value = filters.q; $("#fYear").innerHTML = yearOptions();
     for (const [id, key] of [["#fState", "state"], ["#fCat", "category"], ["#fStatus", "status"], ["#fType", "type"], ["#fSort", "sort"]]) $(id).value = filters[key];
     if (newBtn) { newBtn.setAttribute("aria-pressed", filters.newOnly); newBtn.textContent = filters.newOnly ? "Show all records" : "Show only new records"; }
-    shownLimit = 50; pressQuick(); drawResults();
+    shownLimit = ROWS; pressQuick(); drawResults();
   };
   const bind = (id, key) => { $(id).onchange = e => { filters[key] = e.target.value; if (key === "state") filters.year = ""; sync(); }; };
   bind("#fState", "state"); bind("#fYear", "year"); bind("#fCat", "category"); bind("#fStatus", "status"); bind("#fType", "type"); bind("#fSort", "sort");
@@ -323,7 +345,9 @@ function viewExplore() {
     const left = $("#active").querySelectorAll("[data-clear]");
     (left[Math.min(at, left.length - 1)] || $("#fQ")).focus();
   };
-  $("#moreBtn").onclick = () => { const before = shownLimit; shownLimit += 50; drawResults(); const next = $("#results").querySelectorAll(".recname")[before]; if (next && $("#moreBtn").hidden) next.focus(); };
+  // Pressing a bar filters by it. The bar may then be gone, so focus moves to the filter it turned on.
+  $("#charts").onclick = e => { const b = e.target.closest("[data-pick]"); if (!b) return; const key = b.dataset.pick; filters[key] = b.dataset.value; if (key === "state") filters.year = ""; sync(); $(`#active [data-clear="${key}"]`)?.focus(); };
+  $("#moreBtn").onclick = () => { const before = shownLimit; shownLimit += ROWS; drawResults(); const next = $("#results").querySelectorAll(".recname")[before]; if (next && $("#moreBtn").hidden) next.focus(); };
   $("#csvBtn").hidden = IN_CLAUDE && !downloads;
   $("#csvBtn").onclick = saveCsv;
   drawResults();
@@ -351,10 +375,22 @@ function budgetCell(r) {
   if (r.countedIn?.budgeted) return `${money(r.countedIn.budgeted)}<div class="small muted">counted on request ${esc(byId.get(r.countedIn.id)?.form || r.countedIn.id)}</div>`;
   return FUNDED.has(r.status) && r.appropriated == null ? `<span class="muted">Not stated</span>` : money(r.appropriated);
 }
+/** The results drawn: what became of them, then where and what they're for. */
+function drawCharts(rows) {
+  const box = $("#charts"); $("#chartFold").hidden = !rows.length; if (!rows.length) return;
+  const count = test => rows.filter(test).length, funded = count(r => FUNDED.has(r.status)), vetoed = count(r => r.status === "Vetoed by Governor");
+  const unclear = count(r => /^(Requested|Possible|In budget, Governor)/.test(r.status));
+  const bars = (title, key, groups) => { const most = Math.max(...groups.map(g => g[2])), left = groups.length - 9; return `<div><h2>${title}</h2><div class="bars" style="margin-top:0.6rem">${groups.slice(0, 9).map(([value, label, n]) => `<button class="pick" type="button" data-pick="${key}" data-value="${esc(value)}"><span><span class="sr-only">Show only </span>${esc(label)}</span><span class="track" aria-hidden="true"><span class="seg funded" style="width:${n / most * 100}%"></span></span><span class="val">${n.toLocaleString()}</span></button>`).join("")}</div>${left > 0 ? `<p class="small muted" style="margin-top:0.4rem">${left} more in the filters above.</p>` : ""}</div>`; };
+  const tally = (key, name = v => v) => { const n = new Map(); for (const r of rows) n.set(r[key], (n.get(r[key]) || 0) + 1); return [...n].map(([v, c]) => [v, name(v), c]); };
+  const largest = (a, b) => b[2] - a[2];
+  box.innerHTML = `<div class="wide">${splitBarKey([{ cls: "funded", n: funded, label: "reached a budget or act" }, { cls: "vetoed", n: vetoed, label: "vetoed" }, { cls: "maybe", n: unclear, label: "outcome unclear or not checked" }, { cls: "none", n: rows.length - funded - vetoed - unclear, label: "no funding found" }])}</div>
+    ${filters.state ? bars("By year", "year", tally("year").sort((a, b) => yearSort(a[0], b[0]))) : bars("By state", "state", tally("state", v => STATE_NAMES[v] || v).sort(largest))}
+    ${filters.category ? bars("By recipient type", "type", tally("type", v => v.replace(/ \((auto-tagged|from form)\)/, "")).sort(largest)) : bars("By program area", "category", tally("category").sort(largest))}`;
+}
 function drawResults() {
   writeFilters();
   const rows = matchRows(); currentRows = rows;
-  drawActive();
+  drawActive(); drawCharts(rows);
   const { total: req, repeats } = requestedOnce(rows), app = rows.reduce((s, r) => s + (r.appropriated || 0), 0), funded = rows.filter(r => FUNDED.has(r.status)).length, vetoed = rows.filter(r => r.status === "Vetoed by Governor").length;
   $("#stats").innerHTML = [[rows.length.toLocaleString(), "matching records"], [req ? short(req) : "—", "total requested"], [short(app), "named in budgets or acts"], [funded.toLocaleString(), "reached a budget or act"], [vetoed.toLocaleString(), "vetoed, in the years checked"]].map(([b, s]) => `<div class="figure"><b>${b}</b><span>${s}</span></div>`).join("");
   const shown = rows.slice(0, shownLimit);
@@ -401,8 +437,9 @@ async function viewCompare() {
         <p class="serif ink2" style="max-width:68ch">Based on ${c.forms_compared.toLocaleString()} Florida ${esc(c.fiscal_year)} applications${partial ? `, out of ${listed.toLocaleString()} filed` : ""}. Applications flagged as uncertain are left out.</p>
         ${partial ? `<p class="notice"><span><b>Early results.</b> ${c.forms_read.toLocaleString()} of ${listed.toLocaleString()} forms have been read so far. Forms are read in random order, and these numbers will change as more arrive.</span></p>` : ""}
         <p class="notice"><span><b>These are patterns, not rules for getting funded.</b> The records don't explain decisions. A feature can be common among funded applications because of who tends to apply, what they ask for, or who sponsors them.</span></p>
-        <div class="seg-control" role="group" aria-label="Choose which applications to compare"><button type="button" data-scope="nonprofit" aria-pressed="${compareScope === "nonprofit"}">Nonprofits only</button><button type="button" data-scope="all" aria-pressed="${compareScope === "all"}">All applicants</button></div>
-        <div class="figures">${[[s.total.toLocaleString(), "applications compared"], [s.counts.funded.toLocaleString(), "funded"], [s.counts.vetoed.toLocaleString(), "vetoed"], [s.counts.uncited.toLocaleString(), "no budget citation"], [pct(s.counts.funded, s.total), "share funded"]].map(([b, l]) => `<div class="figure"><b>${b}</b><span>${l}</span></div>`).join("")}</div>
+        <div class="seg-control" role="group" aria-label="Choose which applications to compare" style="justify-self:start"><button type="button" data-scope="nonprofit" aria-pressed="${compareScope === "nonprofit"}">Nonprofits only</button><button type="button" data-scope="all" aria-pressed="${compareScope === "all"}">All applicants</button></div>
+        <p class="field-total"><b>${s.total.toLocaleString()}</b> applications compared, <b>${pct(s.counts.funded, s.total)}</b> funded. One square is one application.</p>
+        ${requestField([{ cls: "funded", n: s.counts.funded, label: "funded" }, { cls: "vetoed", n: s.counts.vetoed, label: "vetoed" }, { cls: "none", n: s.counts.uncited, label: "no budget citation" }], `${s.total.toLocaleString()} applications compared:`)}
       </div>
       ${enough ? "" : `<p class="notice">There are too few forms in this group for reliable percentages yet.</p>`}
       <section class="stack"><h2>How often each feature appears</h2>
@@ -420,8 +457,51 @@ async function viewCompare() {
   $("#seeFunded").href = "records.html?" + new URLSearchParams({ state: "FL", year: c.fiscal_year, outcome: "Funded", type: "Nonprofit 501(c)(3) (from form)" });
 }
 
+/* ---------- Drawings shared by several pages ---------- */
+/** One square per request, filled down each column in turn. The front page draws the same thing when it's built (pipeline/site.py). */
+function fieldSvg(groups, rows, key) {
+  const step = 8, total = groups.reduce((t, g) => t + g.n, 0), columns = Math.ceil(total / rows);
+  const block = (c, r, wide, high) => wide > 0 && high > 0 ? `M${c * step} ${r * step}h${wide * step - 1}v${high * step - 1}h${1 - wide * step}z` : "";
+  const square = { funded: '<rect class="f-funded" width="6" height="6"/>', vetoed: '<rect class="f-vetoed" width="6" height="6"/><path class="f-slash" d="M0 6 6 0"/>', maybe: '<rect class="f-maybe" width="6" height="6"/>', none: '<rect class="f-none" width="6" height="6"/>' };
+  let start = 0, defs = "", shapes = "";
+  for (const { cls, n } of groups) {
+    if (!n) continue;
+    const end = start + n, c0 = Math.floor(start / rows), r0 = start % rows, c1 = Math.floor(end / rows), r1 = end % rows;
+    const path = c0 === c1 ? block(c0, r0, 1, r1 - r0) : block(c0, r0, 1, rows - r0) + block(c0 + 1, 0, c1 - c0 - 1, rows) + block(c1, 0, 1, r1);
+    defs += `<pattern id="${key}-${cls}" width="${step}" height="${step}" patternUnits="userSpaceOnUse">${square[cls]}</pattern>`;
+    shapes += `<path d="${path}" fill="url(#${key}-${cls})"/>`;
+    start = end;
+  }
+  return `<svg class="field-${key}" viewBox="0 0 ${columns * step - 2} ${rows * step - 2}" aria-hidden="true"><defs>${defs}</defs>${shapes}</svg>`;
+}
+const FIELD_ICONS = { funded: "check", vetoed: "x", maybe: "query", none: "dash" };
+/** The squares with their key under them. Each group is { cls, n, label, note }. */
+function requestField(groups, summary) {
+  const total = groups.reduce((t, g) => t + g.n, 0); if (!total) return "";
+  const said = `${summary} ${groups.map(g => `${g.n.toLocaleString()} ${g.label}`).join("; ")}.`;
+  return `<div><div class="field-plate" role="img" aria-label="${esc(said)}">${fieldSvg(groups, Math.max(4, Math.round(Math.sqrt(total / 8.6))), "wide")}${fieldSvg(groups, Math.max(6, Math.round(Math.sqrt(total / 1.6))), "tall")}</div>
+    <ul class="field-key">${groups.map(g => `<li style="--n:${Math.max(g.n, 1)}"><b>${g.n.toLocaleString()}</b><span class="mark ${g.cls === "maybe" ? "pending" : g.cls}">${icon(FIELD_ICONS[g.cls])}${esc(g.label)}</span><span class="small muted">${pct(g.n, total)}${g.note ? ` · ${esc(g.note)}` : ""}</span></li>`).join("")}</ul></div>`;
+}
+const brief = n => n >= 1e9 ? "$" + (n / 1e9).toFixed(1) + "B" : n >= 1e8 ? "$" + Math.round(n / 1e6) + "M" : short(n);
+/** Money by year on one scale. Each year is { label, asked, got, gap, tip }. A year with a gap has no bar and says why. */
+function yearsChart(years, name) {
+  const top = Math.max(...years.map(y => Math.max(y.asked || 0, y.got || 0)));
+  const bar = (cls, n) => n ? `<span class="${cls}" style="--p:${(n / top * 100).toFixed(1)}%"></span>` : "";
+  return `<div class="years-chart" role="group" aria-label="${esc(name)}">${years.map(y => y.gap ? `<div class="yc gap"><div class="yc-plot">${esc(y.gap)}</div><span class="yc-year"><span class="yc-label">${esc(y.label)}</span></span></div>`
+    : `<div class="yc" tabindex="0" role="img" aria-label="${esc(y.tip)}" data-tip="${esc(y.tip)}"><div class="yc-plot"><div class="yc-bars">${bar("yc-asked", y.asked)}${bar("yc-got", y.got)}<span class="yc-val" style="--p:${(Math.max(y.asked || 0, y.got || 0) / top * 100).toFixed(1)}%">${brief(y.asked || y.got)}</span></div></div><span class="yc-year"><span class="yc-label">${esc(y.label)}</span>${y.asked && y.got ? `<span class="yc-sum">${brief(y.got)}</span>` : ""}</span></div>`).join("")}</div>`;
+}
+/** One bar split by outcome, with its key. */
+function splitBarKey(groups) {
+  const total = groups.reduce((t, g) => t + g.n, 0), shown = groups.filter(g => g.n);
+  const said = shown.map(g => `${g.n.toLocaleString()} ${g.label}`).join(", ");
+  return `<div class="split-bar" role="img" aria-label="${esc(said)}">${shown.map(g => `<span class="seg ${g.cls}" style="width:${g.n / total * 100}%" data-tip="${esc(`${g.n.toLocaleString()} ${g.label}`)}"></span>`).join("")}</div>
+    <ul class="split-key">${shown.map(g => `<li><i class="${g.cls}"></i><b>${g.n.toLocaleString()}</b> ${esc(g.label)}</li>`).join("")}</ul>`;
+}
+
 /* ---------- Patterns ---------- */
-let patYear = "FY2026-27";
+let patYear = "FY2026-27", patState = "FL";
+const PATTERN_STATES = ["FL", "LA", "MD", "DE", "MS"];
+const patternFromHash = () => PATTERN_STATES.find(code => STATE_NAMES[code].toLowerCase() === location.hash.slice(1));
 function barRow(label, segs, value, tipPrefix) {
   const total = segs.reduce((s, x) => s + x.pct, 0);
   return `<div class="bar-row"><span>${esc(label)}</span><div class="track" tabindex="0" role="img" aria-label="${esc(tipPrefix)}" data-tip="${esc(tipPrefix)}">${segs.filter(s => s.pct > 0).map(s => `<div class="seg ${s.cls}" style="width:${s.pct}%"></div>`).join("")}${total < 100 ? `<div style="flex:1"></div>` : ""}</div><span class="val">${esc(value)}</span></div>`;
@@ -434,67 +514,128 @@ function splitBar(label, rows) {
   const s = statusSplit(rows); if (!s.n) return "";
   return barRow(label, [{ cls: "funded", pct: s.f / s.n * 100 }, { cls: "vetoed", pct: s.v / s.n * 100 }, { cls: "none", pct: s.o / s.n * 100 }], pct(s.f, s.n) + " of " + s.n.toLocaleString(), `${label}: ${s.f} in budget, ${s.v} vetoed, ${s.o} with no citation, out of ${s.n} requests`);
 }
-const figures = items => `<div class="figures">${items.map(([b, l]) => `<div class="figure"><b>${b}</b><span>${l}</span></div>`).join("")}</div>`;
+const byCount = (rows, key) => uniq(rows.map(r => r[key])).map(k => [k, rows.filter(r => r[key] === k)]).sort((a, b) => (a[0] === "Other") - (b[0] === "Other") || b[1].length - a[1].length);
+/** Outcome by program area: a drawing for each area, its split bar, and a link to those records. */
+function areaBars(rows, words, limit = 0) {
+  const { state, year } = rows[0];
+  return `<ul class="areas">${byCount(rows, "category").filter(x => x[1].length > limit).map(([area, list]) => {
+    const x = statusSplit(list), tip = `${area}: ${x.f} ${words[0]}, ${x.v} ${words[1]}, ${x.o} ${words[2]}`;
+    return `<li><a class="area" href="records.html?${esc(new URLSearchParams({ state, year, area }))}" data-tip="${esc(tip)}">${areaIcon(area)}<span class="area-name">${esc(area)}</span><span class="area-n">${pct(x.f, x.n)} of ${x.n.toLocaleString()}<span class="sr-only">. ${esc(tip)}</span></span><span class="track" aria-hidden="true">${[["funded", x.f], ["vetoed", x.v], ["none", x.o]].filter(g => g[1]).map(([cls, n]) => `<span class="seg ${cls}" style="width:${n / x.n * 100}%"></span>`).join("")}</span></a></li>`;
+  }).join("")}</ul>`;
+}
+const legend = items => `<div class="legend">${items.map(([cls, label]) => `<span><i class="${cls}"></i>${label}</span>`).join("")}</div>`;
+const part = (n, id, title, body, extra = "") => `<section class="section" id="${id}"${n === 1 ? ' style="padding-top:0"' : ""}><div><a class="sect-mark" href="#${id}" aria-label="Section ${n}: ${esc(title)}">§\u202f${n}</a></div><div class="stack" style="gap:1.25rem"><div class="row between"><h2>${title}</h2>${extra}</div>${body}</div></section>`;
+const parts = list => list.filter(Boolean).map(([id, title, body, extra], i) => part(i + 1, id, title, body, extra)).join("");
+function floridaPatterns() {
+  const all = records.filter(r => r.state === "FL"), flYears = uniq(all.map(r => r.year)).sort(yearSort);
+  const fl = all.filter(r => r.year === patYear), s = statusSplit(fl), checked = patYear === "FY2026-27", notLinked = fl.every(r => r.status.startsWith("Requested"));
+  const bands = [["Under $100K", 0, 1e5], ["$100K – $499K", 1e5, 5e5], ["$500K – $999K", 5e5, 1e6], ["$1M – $4.9M", 1e6, 5e6], ["$5M and up", 5e6, Infinity]];
+  const sponsors = uniq(fl.map(r => r.sponsor).filter(Boolean)).map(name => ({ name, ...statusSplit(fl.filter(r => r.sponsor === name)) })).sort((a, b) => b.fAmt - a.fAmt).slice(0, 10);
+  const trend = flYears.slice().reverse().map(y => [y, all.filter(r => r.year === y)]);
+  const linkedYear = rows => !rows.every(r => r.status.startsWith("Requested"));
+  const unsure = fl.filter(r => r.status === "Funded (veto check uncertain)").length;
+  const picker = `<label class="field" style="min-width:11rem">Fiscal year<select id="patYear">${flYears.map(y => `<option${y === patYear ? " selected" : ""}>${y}</option>`).join("")}</select></label>`;
+  const groups = notLinked ? [{ cls: "none", n: s.n, label: "no outcome yet" }]
+    : [{ cls: "funded", n: s.f, label: checked ? "funded after vetoes" : "in the enrolled budget", note: `${short(s.fAmt)}${checked && unsure ? `, including ${unsure} flagged as uncertain` : ""}` },
+      ...(checked ? [{ cls: "vetoed", n: s.v, label: "vetoed", note: short(s.vAmt) }] : []), { cls: "none", n: s.o, label: "no citation found" }];
+  return parts([
+    ["outcomes", "Florida Senate requests", `
+      ${notLinked ? `<p class="notice">The budget for ${esc(patYear)} isn't linked yet, so these requests have no outcome to show.</p>` : ""}
+      ${!checked && !notLinked ? `<p class="notice">Vetoes are checked only for FY2026-27. For ${esc(patYear)}, "in budget" means the project was in the budget sent to the Governor, and some may have been vetoed later.</p>` : ""}
+      <p class="field-total"><b>${s.n.toLocaleString()}</b> requests filed, <b>${short(s.req)}</b> total requested. One square is one request.</p>
+      ${requestField(groups, `${s.n.toLocaleString()} Florida requests in ${patYear}:`)}`, picker],
+    ["areas", "By program area and request size", `
+      ${legend([["funded", "In budget"], ["vetoed", "Vetoed"], ["none", "No citation found"]])}
+      ${areaBars(fl, ["in budget", "vetoed", "with no citation"])}
+      <h3>Outcome by request size</h3><div class="bars">${bands.map(([l, a, b]) => splitBar(l, fl.filter(r => (r.requested || 0) >= a && (r.requested || 0) < b))).join("")}</div>
+      <p class="small muted">Percentages show the share of requests in that group ${checked ? "in the budget after vetoes" : "cited in the budget"}. They describe the past and don't predict your odds.</p>`],
+    ["years", "Year by year", `
+      <div class="split even"><div class="stack"><h3>Money requested and money in the budget</h3>${legend([["asked", "Requested"], ["funded", "In the budget, amount in bold"]])}
+        ${yearsChart(trend.map(([y, rows]) => { const x = statusSplit(rows), linked = linkedYear(rows); return { label: y.replace(/^FY20/, ""), asked: x.req, got: linked ? x.fAmt : 0, tip: `${y}: ${short(x.req)} requested, ${linked ? `${short(x.fAmt)} in the budget` : "budget not linked yet"}` }; }), "Money by year")}
+        </div><div class="stack"><h3>Share of requests cited in the budget</h3><div class="bars">${trend.map(([y, rows]) => { const x = statusSplit(rows); return linkedYear(rows) ? barRow(y, [{ cls: "funded", pct: x.f / x.n * 100 }, { cls: "vetoed", pct: x.v / x.n * 100 }, { cls: "none", pct: x.o / x.n * 100 }], pct(x.f + x.v, x.n) + " cited", `${y}: ${x.f + x.v} of ${x.n} requests cited in the enrolled budget`) : barRow(y, [{ cls: "none", pct: 100 }], "Not linked", `${y}: budget not linked yet`); }).join("")}</div></div></div>
+      <p class="small muted">Earlier budgets cite Senate forms less consistently, especially FY2017-18, so a low early share may reflect how the budget was written and not fewer projects funded. The same goes for early money totals. Vetoes are taken out for FY2026-27 only.</p>`],
+    ["sponsors", `Top sponsors by money in the budget, ${esc(patYear)}`, `
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Top sponsors"><table class="sponsors"><thead><tr><th scope="col">Senate sponsor</th><th scope="col" class="num">Requests</th><th scope="col" class="num">In budget</th><th scope="col" class="num" style="width:50%">Amount</th></tr></thead><tbody>${sponsors.map(x => `<tr><td>${esc(x.name)}</td><td class="num">${x.n}</td><td class="num">${x.f}</td><td class="num"><span class="sponsor-amt"><i style="width:${sponsors[0].fAmt ? x.fAmt / sponsors[0].fAmt * 100 : 0}%"></i>${short(x.fAmt)}</span></td></tr>`).join("")}</tbody></table></div>
+      <p class="small muted">This shows who carried funded requests. It doesn't show why a request was funded, and the public record generally doesn't explain that.</p>`],
+  ]);
+}
 function louisianaPatterns() {
   // A new session's requests come months before its budget, so this shows the newest session with outcomes.
   const session = uniq(records.filter(r => r.state === "LA" && !r.status.startsWith("Requested")).map(r => r.year)).sort(yearSort)[0];
   const la = records.filter(r => r.state === "LA" && r.year === session);
-  if (!la.length) return "";
-  const s = statusSplit(la), possible = la.filter(r => r.status.startsWith("Possible")).length, none = la.filter(r => r.status.startsWith("No appropriation")).length;
-  const areas = uniq(la.map(r => r.category)).map(c => [c, la.filter(r => r.category === c)]).sort((a, b) => b[1].length - a[1].length).filter(x => x[1].length >= 4);
-  const types = uniq(la.map(r => r.group)).map(t => [t, la.filter(r => r.group === t)]).sort((a, b) => b[1].length - a[1].length);
+  if (!la.length) return `<p class="serif">Louisiana's outcomes aren't loaded yet.</p>`;
+  const s = statusSplit(la), possible = la.filter(r => r.status.startsWith("Possible")).length;
   const bands = [["Under $100K", 0, 1e5], ["$100K – $499K", 1e5, 5e5], ["$500K – $999K", 5e5, 1e6], ["$1M and up", 1e6, Infinity]];
-  const row = (label, rows) => { const x = statusSplit(rows), other = x.n - x.f - x.v; return barRow(label, [{ cls: "funded", pct: x.f / x.n * 100 }, { cls: "vetoed", pct: x.v / x.n * 100 }, { cls: "none", pct: other / x.n * 100 }], pct(x.f, x.n) + " of " + x.n, `${label}: ${x.f} named in an act, ${x.v} vetoed, ${other} not found or uncertain`); };
-  return `<section class="section" id="louisiana"><div><a class="sect-mark" href="#louisiana" aria-label="Section 2: Louisiana">§ 2</a></div><div class="stack" style="gap:1.5rem"><h2>Louisiana NGO requests, ${esc(session)}</h2>
-      ${figures([[s.n.toLocaleString(), "requests filed"], [short(s.req), "total requested"], [s.f.toLocaleString(), "named in an act after vetoes"], [s.v.toLocaleString(), "fully vetoed"], [possible.toLocaleString(), "possible, need checking"], [none.toLocaleString(), "not found by name"]])}
-      <p class="notice"><span>Louisiana matches rely on organization names, because its acts don't cite request numbers. The acts may fund something other than the requested project, so dollar totals aren't shown as request outcomes here. Open a record to read the act's wording.</span></p>
-      <div class="legend"><span><i class="funded"></i>Named in an act</span><span><i class="vetoed"></i>Vetoed</span><span><i class="none"></i>Not found or uncertain</span></div>
-      <div class="grid2"><div class="stack"><h3>By program area</h3><div class="bars">${areas.map(([c, rows]) => row(c, rows)).join("")}</div></div>
-      <div class="stack"><h3>By request type</h3><div class="bars">${types.map(([t, rows]) => row(t, rows)).join("")}</div><h3>By request size</h3><div class="bars">${bands.map(([l, a, b]) => row(l, la.filter(r => (r.requested || 0) >= a && (r.requested || 0) < b))).join("")}</div></div></div>
-    </div></section>`;
+  const row = (label, rows) => { const x = statusSplit(rows), other = x.n - x.f - x.v; return rows.length ? barRow(label, [{ cls: "funded", pct: x.f / x.n * 100 }, { cls: "vetoed", pct: x.v / x.n * 100 }, { cls: "none", pct: other / x.n * 100 }], pct(x.f, x.n) + " of " + x.n, `${label}: ${x.f} named in an act, ${x.v} vetoed, ${other} not found or uncertain`) : ""; };
+  return parts([
+    ["outcomes", `Louisiana NGO requests, ${esc(session)}`, `
+      <p class="field-total"><b>${s.n.toLocaleString()}</b> requests filed, <b>${short(s.req)}</b> total requested. One square is one request.</p>
+      ${requestField([{ cls: "funded", n: s.f, label: "named in an act after vetoes" }, { cls: "vetoed", n: s.v, label: "fully vetoed" }, { cls: "maybe", n: possible, label: "possible, need checking" }, { cls: "none", n: s.o - possible, label: "not found by name" }], `${s.n} Louisiana requests in the ${session}:`)}
+      <p class="notice"><span>Louisiana matches rely on organization names, because its acts don't cite request numbers. The acts may fund something other than the requested project, so dollar totals aren't shown as request outcomes here. Open a record to read the act's wording.</span></p>`],
+    ["areas", "By program area", `${legend([["funded", "Named in an act"], ["vetoed", "Vetoed"], ["none", "Not found or uncertain"]])}${areaBars(la, ["named in an act", "vetoed", "not found or uncertain"], 3)}`],
+    ["sizes", "By request type and size", `<div class="split even"><div class="stack"><h3>By request type</h3><div class="bars">${byCount(la, "group").map(([t, rows]) => row(t, rows)).join("")}</div></div>
+      <div class="stack"><h3>By request size</h3><div class="bars">${bands.map(([l, a, b]) => row(l, la.filter(r => (r.requested || 0) >= a && (r.requested || 0) < b))).join("")}</div></div></div>`],
+  ]);
 }
+/** Fills in years that have no records, so a missing year shows as a gap and not as if it never happened. */
+function withGaps(years, first, last, why) {
+  const have = new Map(years.map(y => [y.key, y])), out = [];
+  for (let k = first; k <= last; k++) out.push(have.get(k) || { label: String(k), gap: why(k) });
+  return out;
+}
+function marylandPatterns() {
+  const md = records.filter(r => r.state === "MD"), sessions = uniq(md.map(r => r.year)).sort(yearSort), session = sessions[0], rows = md.filter(r => r.year === session), s = statusSplit(rows);
+  if (!rows.length) return "";
+  const years = sessions.slice().reverse().map(y => { const x = statusSplit(md.filter(r => r.year === y)); return { key: +yearKey(y), label: yearKey(y), asked: x.req, got: x.fAmt, tip: `${y}: ${short(x.req)} requested, ${short(x.fAmt)} funded` }; });
+  const bands = [["Under $100K", 0, 1e5], ["$100K – $249K", 1e5, 2.5e5], ["$250K – $499K", 2.5e5, 5e5], ["$500K and up", 5e5, Infinity]];
+  return parts([
+    ["outcomes", `Maryland bond initiative requests, ${esc(session)}`, `
+      <p class="field-total"><b>${s.n.toLocaleString()}</b> requests filed, <b>${short(s.req)}</b> total requested. One square is one request.</p>
+      ${requestField([{ cls: "funded", n: s.f, label: "funded", note: short(s.fAmt) }, ...(s.v ? [{ cls: "vetoed", n: s.v, label: "vetoed" }] : []), { cls: "none", n: s.o, label: "no funding listed, or withdrawn" }], `${s.n} Maryland requests in the ${session}:`)}
+      <p class="small muted">These are capital projects only, such as buildings and land. A listing isn't proof that a grant agreement or payment followed.</p>`],
+    ["years", "Year by year", `${legend([["asked", "Requested"], ["funded", "Funded, amount in bold"]])}${yearsChart(withGaps(years, years[0].key, years.at(-1).key, () => "Not loaded"), "Money by session")}`],
+    ["areas", "By program area and request size", `${legend([["funded", "Funded"], ["none", "No funding listed, or withdrawn"]])}${areaBars(rows, ["funded", "vetoed", "with no funding listed, or withdrawn"])}
+      <h3>By request size</h3><div class="bars">${bands.map(([l, a, b]) => { const list = rows.filter(r => (r.requested || 0) >= a && (r.requested || 0) < b), x = statusSplit(list); return x.n ? barRow(l, [{ cls: "funded", pct: x.f / x.n * 100 }, { cls: "none", pct: (x.n - x.f) / x.n * 100 }], pct(x.f, x.n) + " of " + x.n, `${l}: ${x.f} of ${x.n} requests funded`) : ""; }).join("")}</div>
+      <p class="small muted">These describe the past and don't predict your odds.</p>`],
+  ]);
+}
+function delawarePatterns() {
+  const all = records.filter(r => r.state === "DE"), years = uniq(all.map(r => r.year)).sort(), deYear = years.at(-1);
+  if (!years.length) return "";
+  const totals = years.map(y => { const v = all.filter(r => r.year === y).reduce((t, r) => t + (r.appropriated || 0), 0); return { key: +yearKey(y), label: y.replace("FY", ""), got: v, tip: `${y}: ${money(v)} across all four sections of the act` }; });
+  const latest = all.filter(r => r.year === deYear && /One-Times & Community/.test(r.group)), held = (meta.reports || []).filter(r => r.state === "DE" && r.status !== "published").map(r => +yearKey(r.fiscal_year));
+  const areas = uniq(latest.map(r => r.group.split(" / ")[1] || "Other")).map(g => [g, latest.filter(r => (r.group.split(" / ")[1] || "Other") === g).reduce((t, r) => t + r.appropriated, 0)]).sort((a, b) => b[1] - a[1]);
+  const most = Math.max(...areas.map(d => d[1]));
+  return parts([
+    ["years", "Delaware Grant-in-Aid, act totals by year", `${yearsChart(withGaps(totals, Math.min(...held, totals[0].key), totals.at(-1).key, k => held.includes(k) ? "Held back" : "Not loaded"), "Act totals by year")}
+      <p class="small muted">Only years that matched the act's printed totals to the dollar are shown. Totals include government units, fire companies and veterans groups as well as community nonprofits.</p>`],
+    ["areas", `${esc(deYear)} by community category`, `<div class="bars">${areas.map(([g, v]) => barRow(g, [{ cls: "funded", pct: v / most * 100 }], short(v), `${g}: ${money(v)}`)).join("")}</div>
+      <p class="small muted">From Section 2 of the act, One-Times and Community Agencies.</p>`],
+  ]);
+}
+function mississippiPatterns() {
+  const ms = records.filter(r => r.state === "MS"), sessions = uniq(ms.map(r => r.year)).sort(yearSort), session = sessions[0], rows = ms.filter(r => r.year === session), s = statusSplit(rows);
+  if (!rows.length) return "";
+  const years = sessions.slice().reverse().map(y => { const x = statusSplit(ms.filter(r => r.year === y)); return { key: +yearKey(y), label: yearKey(y), got: x.fAmt, tip: `${y}: ${money(x.fAmt)} for ${x.f} projects, after ${x.v} vetoes` }; });
+  const areas = byCount(rows, "category").map(([c, list]) => [c, statusSplit(list)]).sort((a, b) => (a[0] === "Other") - (b[0] === "Other") || b[1].fAmt - a[1].fAmt), most = Math.max(...areas.map(a => a[1].fAmt));
+  return parts([
+    ["outcomes", `Mississippi local projects, ${esc(session)}`, `
+      <p class="field-total"><b>${s.n.toLocaleString()}</b> projects written into law. One square is one project.</p>
+      ${requestField([{ cls: "funded", n: s.f, label: "appropriated", note: short(s.fAmt) }, { cls: "vetoed", n: s.v, label: "vetoed", note: short(s.vAmt) }, ...(s.o ? [{ cls: "none", n: s.o, label: "no outcome found" }] : [])], `${s.n} Mississippi projects in the ${session}:`)}
+      <p class="small muted">The law lists funded projects only, so unsuccessful requests can't be counted and there's no success rate to show.</p>`],
+    ["years", "Year by year", `${yearsChart(withGaps(years, years[0].key, years.at(-1).key, () => "No list found"), "Money by session")}<p class="small muted">Money for local projects in each session's law, after vetoes.</p>`],
+    ["areas", "Money by program area", `<ul class="areas">${areas.map(([area, x]) => `<li><a class="area" href="records.html?${esc(new URLSearchParams({ state: "MS", year: session, area }))}" data-tip="${esc(`${area}: ${money(x.fAmt)} for ${x.f} projects`)}">${areaIcon(area)}<span class="area-name">${esc(area)}</span><span class="area-n">${short(x.fAmt)}<span class="sr-only"> for ${x.f} projects</span></span><span class="track" aria-hidden="true"><span class="seg funded" style="width:${x.fAmt / most * 100}%"></span></span></a></li>`).join("")}</ul>
+      <p class="small muted">Program areas are automatic keyword tags, so check the source before relying on them.</p>`],
+  ]);
+}
+const PATTERN_VIEWS = { FL: floridaPatterns, LA: louisianaPatterns, MD: marylandPatterns, DE: delawarePatterns, MS: mississippiPatterns };
 function viewPatterns() {
-  const flYears = uniq(records.filter(r => r.state === "FL").map(r => r.year)).sort(yearSort);
-  const fl = records.filter(r => r.state === "FL" && r.year === patYear), s = statusSplit(fl), checked = patYear === "FY2026-27", notLinked = fl.every(r => r.status.startsWith("Requested"));
-  const cats = uniq(fl.map(r => r.category)).map(c => [c, fl.filter(r => r.category === c)]).sort((a, b) => b[1].length - a[1].length);
-  const bands = [["Under $100K", 0, 1e5], ["$100K – $499K", 1e5, 5e5], ["$500K – $999K", 5e5, 1e6], ["$1M – $4.9M", 1e6, 5e6], ["$5M and up", 5e6, Infinity]];
-  const sponsors = uniq(fl.map(r => r.sponsor).filter(Boolean)).map(name => ({ name, ...statusSplit(fl.filter(r => r.sponsor === name)) })).sort((a, b) => b.fAmt - a.fAmt).slice(0, 10);
-  const trend = flYears.slice().reverse().map(y => [y, records.filter(r => r.state === "FL" && r.year === y)]);
-  const de = uniq(records.filter(r => r.state === "DE").map(r => r.year)).sort().map(y => [y, records.filter(r => r.state === "DE" && r.year === y).reduce((t, r) => t + (r.appropriated || 0), 0)]);
-  const deMax = Math.max(...de.map(d => d[1]));
-  const deYear = uniq(records.filter(r => r.state === "DE").map(r => r.year)).sort(yearSort)[0];
-  const deLatest = records.filter(r => r.state === "DE" && r.year === deYear && /One-Times & Community/.test(r.group));
-  const deAreas = uniq(deLatest.map(r => r.group.split(" / ")[1] || "Other")).map(g => [g, deLatest.filter(r => (r.group.split(" / ")[1] || "Other") === g).reduce((t, r) => t + r.appropriated, 0)]).sort((a, b) => b[1] - a[1]);
-  const deAreaMax = Math.max(...deAreas.map(d => d[1]));
   view().innerHTML = `
-    <section class="section" id="florida" style="padding-top:0"><div><a class="sect-mark" href="#florida" aria-label="Section 1: Florida">§ 1</a></div><div class="stack" style="gap:1.5rem">
-        <div class="row between"><h2>Florida Senate requests</h2>
-          <label class="field" style="min-width:11rem">Fiscal year<select id="patYear">${flYears.map(y => `<option${y === patYear ? " selected" : ""}>${y}</option>`).join("")}</select></label></div>
-        ${notLinked ? `<p class="notice">The budget for ${esc(patYear)} isn't linked yet, so these requests have no outcome to show.</p>` : ""}
-        ${!checked && !notLinked ? `<p class="notice">Vetoes are checked only for FY2026-27. For ${esc(patYear)}, "in budget" means the project was in the budget sent to the Governor, and some may have been vetoed later.</p>` : ""}
-        ${figures([[s.n.toLocaleString(), "requests filed"], [short(s.req), "total requested"], [s.f.toLocaleString(), checked ? `funded after vetoes, including ${fl.filter(r => r.status === "Funded (veto check uncertain)").length} flagged as uncertain` : "in the enrolled budget"], [short(s.fAmt), checked ? "funded after vetoes" : "in the enrolled budget"], [checked ? s.v.toLocaleString() : "Not checked", "vetoed"], [checked ? short(s.vAmt) : "Not checked", "vetoed amount"]])}
-        <div class="legend"><span><i class="funded"></i>In budget</span><span><i class="vetoed"></i>Vetoed</span><span><i class="none"></i>No citation found</span></div>
-        <div class="grid2">
-          <div class="stack"><h3>Outcome by program area</h3><div class="bars">${cats.map(([c, rows]) => splitBar(c, rows)).join("")}</div></div>
-          <div class="stack"><h3>Outcome by request size</h3><div class="bars">${bands.map(([l, a, b]) => splitBar(l, fl.filter(r => (r.requested || 0) >= a && (r.requested || 0) < b))).join("")}</div>
-            <p class="small muted">Percentages show the share of requests in that group cited in the budget. They describe the past and don't predict your odds.</p></div>
-        </div>
-        <div class="grid2">
-          <div class="stack"><h3>Share of requests cited in the budget, by year</h3><div class="bars">${trend.map(([y, rows]) => { const linked = !rows.every(r => r.status.startsWith("Requested")); const x = statusSplit(rows); return linked ? barRow(y, [{ cls: "funded", pct: x.f / x.n * 100 }, { cls: "vetoed", pct: x.v / x.n * 100 }, { cls: "none", pct: x.o / x.n * 100 }], pct(x.f + x.v, x.n) + " cited", `${y}: ${x.f + x.v} of ${x.n} requests cited in the enrolled budget`) : barRow(y, [{ cls: "none", pct: 100 }], "Not linked", `${y}: budget not linked yet`); }).join("")}</div>
-            <p class="small muted">Earlier budgets cite Senate forms less consistently, especially FY2017-18, so a low early share may reflect how the budget was written and not fewer projects funded.</p></div>
-          <div class="stack"><h3>Top sponsors by money in the budget, ${esc(patYear)}</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Top sponsors"><table><thead><tr><th scope="col">Senate sponsor</th><th scope="col" class="num">Requests</th><th scope="col" class="num">In budget</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${sponsors.map(x => `<tr><td>${esc(x.name)}</td><td class="num">${x.n}</td><td class="num">${x.f}</td><td class="num">${short(x.fAmt)}</td></tr>`).join("")}</tbody></table></div>
-            <p class="small muted">This shows who carried funded requests. It doesn't show why a request was funded, and the public record generally doesn't explain that.</p></div>
-        </div>
-    </div></section>
-    ${louisianaPatterns()}
-    <section class="section" id="delaware"><div><a class="sect-mark" href="#delaware" aria-label="Section 3: Delaware">§ 3</a></div><div class="stack" style="gap:1.5rem"><h2>Delaware Grant-in-Aid</h2>
-      <div class="grid2">
-        <div class="stack"><h3>Act totals by year</h3><div class="bars">${de.map(([y, v]) => barRow(y, [{ cls: "total", pct: v / deMax * 100 }], short(v), `${y}: ${money(v)} across all four sections of the act`)).join("")}</div>
-          <p class="small muted">Only years that matched the act's printed totals to the dollar are shown. Totals include government units, fire companies and veterans groups as well as community nonprofits.</p></div>
-        <div class="stack"><h3>${esc(deYear)} by community category</h3><div class="bars">${deAreas.map(([g, v]) => barRow(g, [{ cls: "total", pct: v / deAreaMax * 100 }], short(v), `${g}: ${money(v)}`)).join("")}</div>
-          <p class="small muted">From Section 2 of the act, One-Times and Community Agencies.</p></div>
-      </div></div></section>`;
-  $("#patYear").onchange = e => { patYear = e.target.value; viewPatterns(); };
+    <div class="seg-control" role="group" aria-label="Choose a state" style="flex-wrap:wrap;margin-bottom:2rem">${PATTERN_STATES.map(s => `<button type="button" data-s="${s}" aria-pressed="${s === patState}">${STATE_NAMES[s]}</button>`).join("")}</div>
+    ${PATTERN_VIEWS[patState]()}
+    <p class="small muted" style="border-top:1px solid var(--rule);padding-top:1.25rem">Utah's list doesn't show which requests were funded, and the Texas, Georgia and Alabama records are selected budget items, so there's no outcome pattern to draw for those four. <a href="records.html">Search their records</a></p>`;
+  view().querySelectorAll("[data-s]").forEach(b => b.onclick = () => { patState = b.dataset.s; try { history.replaceState(null, "", "#" + STATE_NAMES[patState].toLowerCase()); } catch {} viewPatterns(); });
+  const year = $("#patYear"); if (year) year.onchange = e => { patYear = e.target.value; viewPatterns(); };
 }
 
 /* ---------- State guides ---------- */
@@ -506,19 +647,19 @@ function viewReady() {
   view().innerHTML = `
     <div class="stack" style="gap:2rem">
       <div class="seg-control" role="group" aria-label="Choose a state" style="justify-self:start;flex-wrap:wrap">${Object.keys(READY).map(s => `<button type="button" data-s="${s}" aria-pressed="${s === readyState}">${STATE_NAMES[s]}</button>`).join("")}</div>
+      <section class="stack" style="gap:1.5rem"><div class="stack tight"><h2>${esc(d.title)}</h2><p class="serif ink2" style="max-width:80ch">${esc(d.status)}</p></div>
+        <h3>Key dates</h3><ol class="timeline">${d.dates.map(([w, t]) => `<li><span class="when">${esc(w)}</span><span class="what">${esc(t)}</span></li>`).join("")}</ol></section>
+      <section class="stack" aria-labelledby="checkTitle"><div class="row between"><h3 id="checkTitle">Your checklist</h3><span class="small muted" id="doneCount" role="status">${count} of ${d.items.length} ready</span></div>
+        <div class="meter" aria-hidden="true"><span id="doneBar" style="width:${count / d.items.length * 100}%"></span></div>
+        <div class="checks" id="checks">${d.items.map((t, i) => `<label class="check"><input type="checkbox" id="chk-${readyState}-${i}" data-i="${i}"${done[i] ? " checked" : ""}><span>${esc(t)}</span></label>`).join("")}</div>
+        <p class="small muted">Your ticks are saved only in this browser.</p></section>
       <div class="split">
-        <section class="stack" style="gap:1.75rem"><div class="stack tight"><h2>${esc(d.title)}</h2><p class="serif ink2">${esc(d.status)}</p></div>
-          <div class="stack tight"><h3>Key dates</h3><div class="dates">${d.dates.map(([w, t]) => `<div class="date"><span class="when">${esc(w)}</span><span>${esc(t)}</span></div>`).join("")}</div></div>
-          <div class="stack tight"><h3>Keep in mind</h3><div class="prose">${d.notes.map(n => `<p>${esc(n)}</p>`).join("")}</div></div>
-          <div class="stack tight"><h3>Official sources</h3><ul class="stack tight" style="list-style:none;margin:0;padding:0">${d.links.map(([l, u]) => `<li><a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${esc(l)}</a></li>`).join("")}</ul></div>
-        </section>
-        <section class="panel" aria-labelledby="checkTitle"><div class="row between"><h2 id="checkTitle" style="font-size:1.35rem">Your checklist</h2><span class="small muted" id="doneCount" role="status">${count} of ${d.items.length} ready</span></div>
-          <div id="checks">${d.items.map((t, i) => `<label class="check"><input type="checkbox" id="chk-${readyState}-${i}" data-i="${i}"${done[i] ? " checked" : ""}><span>${esc(t)}</span></label>`).join("")}</div>
-          <p class="small muted">Your ticks are saved only in this browser.</p></section>
+        <section class="stack tight"><h3>Keep in mind</h3><div class="prose">${d.notes.map(n => `<p>${esc(n)}</p>`).join("")}</div></section>
+        <section class="stack tight"><h3>Official sources</h3><ul class="stack tight" style="list-style:none;margin:0;padding:0">${d.links.map(([l, u]) => `<li><a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${esc(l)}</a></li>`).join("")}</ul></section>
       </div>
     </div>`;
   document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { readyState = b.dataset.s; store.set("atlas.ready", readyState); viewReady(); });
-  $("#checks").onchange = e => { done[e.target.dataset.i] = e.target.checked; store.set(key, done); $("#doneCount").textContent = `${d.items.filter((_, i) => done[i]).length} of ${d.items.length} ready`; };
+  $("#checks").onchange = e => { done[e.target.dataset.i] = e.target.checked; store.set(key, done); const now = d.items.filter((_, i) => done[i]).length; $("#doneCount").textContent = `${now} of ${d.items.length} ready`; $("#doneBar").style.width = now / d.items.length * 100 + "%"; };
 }
 
 /* ---------- Program builder ---------- */
@@ -587,7 +728,8 @@ function viewBuilder() {
     const terms = draftTerms(draft), o = similarOutcomes(draft.state, terms, Math.min(2, terms.length));
     const amounts = o.median_budgeted == null ? "" : ` Budgeted amounts ran from ${short(o.lowest_budgeted)} to ${short(o.highest_budgeted)}, with a median of ${short(o.median_budgeted)}.`;
     const counts = draft.state === "UT" ? `${o.matches} similar requests in Utah's ${esc(o.year)} list. Its list doesn't show which were funded.` : !OUTCOME_SCOPE[draft.state].rates ? `${o.matches} similar ${o.matches === 1 ? "item" : "items"} in ${STATE_NAMES[draft.state]}'s ${esc(o.year)} records.${amounts}` : o.matches < 10 ? `Only ${o.matches} similar requests in ${esc(o.year)}, too few to show percentages.${amounts}` : `Of ${o.matches} similar requests in ${esc(o.year)}, ${o.in_budget} (${o.in_budget_percent}%) reached the budget and ${o.vetoed} (${o.vetoed_percent}%) were vetoed.${amounts}`;
-    $("#bOdds").innerHTML = terms.length ? `<p>${counts}</p><p class="small muted" style="font-family:var(--sans)">${esc(o.limits)}</p>` : `<p class="muted">Describe your program to compare it with past requests.</p>`;
+    const bar = o.in_budget_percent == null ? "" : splitBarKey([{ cls: "funded", n: o.in_budget, label: "in the budget" }, { cls: "vetoed", n: o.vetoed, label: "vetoed" }, { cls: "none", n: o.other, label: "no funding found" }]);
+    $("#bOdds").innerHTML = terms.length ? `${bar ? `<div style="font-family:var(--sans)">${bar}</div>` : ""}<p>${counts}</p><p class="small muted" style="font-family:var(--sans)">${esc(o.limits)}</p>` : `<p class="muted">Describe your program to compare it with past requests.</p>`;
   };
   const drawCheck = async () => {
     if (!compareData) compareData = await fetch("data/compare.json").then(r => r.ok ? r.json() : []).catch(() => []);
@@ -1308,27 +1450,45 @@ function viewSources() {
     ["Other states", "warn", "Not surveyed", "Virginia publishes member budget requests and is the next candidate. A Connecticut legislative research report names Delaware, Florida, Hawaii and Utah as clear examples. Mississippi, Texas, Georgia and Alabama publish what was funded, and no public list of requests turned up in limited searching, which doesn't prove none exists."],
   ];
   const marks = { ok: ["funded", "check", "Loaded"], warn: ["pending", "query", "Unknown"], partial: ["pending", "half", "Requests only"], awards: ["funded", "half", "Budget items only"], no: ["none", "dash", "Not loaded"] };
+  const held = {};
+  for (const r of reports) if ((r.records || r.status !== "published") && (!r.stage || r.state === "AL")) { const k = +yearKey(r.fiscal_year), cell = (held[r.state] ||= {})[k] ||= { n: 0, label: r.fiscal_year, out: r.status !== "published" }; cell.n += r.records || 0; }
+  const spans = Object.values(held).flatMap(o => Object.keys(o).map(Number)), yearCols = []; for (let y = Math.min(...spans); y <= Math.max(...spans); y++) yearCols.push(y);
+  const shade = n => n >= 1000 ? "q4" : n >= 300 ? "q3" : n >= 100 ? "q2" : "q1";
+  const matrix = `<div class="table-wrap" id="matrixWrap" tabindex="0" role="region" aria-label="Records by state and year"><table class="matrix"><thead><tr><th scope="col"><span class="sr-only">State</span></th>${yearCols.map(y => `<th scope="col">${y}</th>`).join("")}</tr></thead><tbody>${Object.entries(held).sort((a, b) => STATE_NAMES[a[0]].localeCompare(STATE_NAMES[b[0]])).map(([code, years]) => `<tr><th scope="row">${STATE_NAMES[code]}</th>${yearCols.map(y => { const c = years[y]; return !c ? "<td></td>" : c.out ? `<td class="held" data-tip="${esc(c.label)}: held back until its totals match">Held</td>` : `<td class="num ${shade(c.n)}" style="text-align:center" data-tip="${esc(c.label)}: ${c.n.toLocaleString()} records">${c.n.toLocaleString()}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const flowIcon = path => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+  const flow = `<ol class="flow">${[
+    [ICON_PATHS.file, "Read", "Each state's own pages and documents, every week."],
+    ['<circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h5a4 4 0 0 1 4 4v5M6 9v5a4 4 0 0 0 4 4h5"/>', "Match", "Requests to budget lines, by form number or by name."],
+    ['<path d="M12 4v16M7 20h10M5 7h14M5 7l-2.500 6h5ZM19 7l-2.500 6h5Z"/>'.replaceAll(".500", ".5"), "Reconcile", "Totals against the ones the source prints."],
+    ['<rect x="3.5" y="4" width="17" height="16" rx="1.5"/><path d="m8 12 3 3 5-6"/>', "Publish or hold", "Live only if every check passes. Otherwise the last good data stays up."],
+  ].map(([path, title, text]) => `<li>${flowIcon(path)}<b>${title}</b><span>${text}</span></li>`).join("")}</ol>`;
+  const fold = (title, text) => `<details class="fold"><summary>${title}</summary><p>${text}</p></details>`;
   view().innerHTML = `
     <section class="section" id="coverage" style="padding-top:0"><div><a class="sect-mark" href="#coverage" aria-label="Section 1: Coverage">§ 1</a></div><div class="stack" style="gap:1.25rem">
       <h2>What's covered</h2><p class="serif ink2">Data last checked ${esc(meta.checked || meta.generated)}, with ${meta.record_count.toLocaleString()} records.${(meta.stale_sources || []).length ? ` ${meta.stale_sources.length} source pages couldn't be reached in that check, so their last saved copies were used.` : ""}${!IN_CLAUDE ? ` <a href="data/funding.csv">Download all records (CSV)</a>.` : ""}</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Coverage by state"><table><thead><tr><th scope="col">State</th><th scope="col">Status</th><th scope="col">Data</th><th scope="col">Details</th></tr></thead><tbody>${rows.map(r => `<tr><td class="serif" style="font-size:1.05rem;font-weight:600">${r[0]}</td><td><span class="mark ${marks[r[1]][0]}">${icon(marks[r[1]][1])}${marks[r[1]][2]}</span></td><td>${esc(r[2])}</td><td class="small ink2">${esc(r[3])}</td></tr>`).join("")}</tbody></table></div></div></section>
-    <section class="section" id="method"><div><a class="sect-mark" href="#method" aria-label="Section 2: Method">§ 2</a></div><div class="stack" style="gap:1.25rem"><h2>How records are checked</h2><div class="prose">
-      <p><b>Florida budget links are exact.</b> The budget cites Senate form numbers, for example "(SF 1994)", so requests are matched by number and not by similar names.</p>
-      <p><b>Florida vetoes come from a scanned letter.</b> The FY2026-27 message was read with OCR. A veto needs both form numbers, a number with matching wording, or an exact wording match. ${esc(fy27.vetoed ?? "")} forms were marked vetoed, and ${esc(fy27.veto_uncertain ?? "")} are flagged as uncertain for you to check. The copy used is hosted by LobbyTools.</p>
-      <p><b>Delaware amounts are reconciled.</b> The act shows last year's amounts struck through. The parser reads the strike marks, then adds up every section and compares the sum with the printed totals. A year that doesn't match is left out.</p>
-      <p><b>Louisiana matches depend on names.</b> Its acts don't cite request numbers. An exact organization name in a funding line counts as a match, and a similar name is marked as possible and never counted as money. Vetoes are applied using the page and line numbers in the Governor's letters. When an organization filed several requests, each act line goes to the request with the same amount or project. If the act doesn't show which one it's for, the record says so. Each line's money is counted once, and lines shared among several recipients aren't credited to any one of them.</p>
-      <p><b>Two kinds of sponsor are kept apart.</b> A request sponsor is the legislator the source names for that one request, as in Florida, Maryland and Utah. A bill sponsor carried the whole budget bill, and that doesn't mean they asked for any single item. Where the source names no one for a request, the record says so.</p>
-      <p><b>Each amount counts once.</b> A record has one program area, so totals by area don't overlap. A record can match more than one search, so totals from separate searches can. Some requests were filed more than once, for example by two sponsors. Each filing keeps its own record, linked to the other, and requested totals count the request once. Filings are treated as repeats when the state, year, name and amount are all the same.</p>
-      <p><b>Automatic tags are guesses.</b> Program area always comes from keywords. Organization type comes from the filed form where it has been read, and from keywords otherwise.</p>
-      <p><b>Updates are checked before they appear.</b> Each update is built separately and goes live only if its checks pass. If a state's site is down, the last good data stays up. The update runs every week. It also looks for new budgets: most are added by themselves, and a few need a person to pick out the items first.</p>
+      ${matrix}
+      <p class="small muted">Each number is the records held for that state and year. A stronger color means more. The year is the first one each state puts on its budget or session.</p>
+      <h3>What each state's records include, and leave out</h3>
+      <div class="folds">${rows.map(r => `<details class="fold"><summary><span class="state-sum"><span>${r[0]}</span><span class="mark ${marks[r[1]][0]}">${icon(marks[r[1]][1])}${marks[r[1]][2]}</span><span class="what">${esc(r[2])}</span></span></summary><p>${esc(r[3])}</p></details>`).join("")}</div></div></section>
+    <section class="section" id="method"><div><a class="sect-mark" href="#method" aria-label="Section 2: Method">§ 2</a></div><div class="stack" style="gap:1.25rem"><h2>How records are checked</h2>${flow}
+      <h3>The details</h3><div class="folds">
+      ${fold(`Florida budget links are exact.`, `The budget cites Senate form numbers, for example "(SF 1994)", so requests are matched by number and not by similar names.`)}
+      ${fold(`Florida vetoes come from a scanned letter.`, `The FY2026-27 message was read with OCR. A veto needs both form numbers, a number with matching wording, or an exact wording match. ${esc(fy27.vetoed ?? "")} forms were marked vetoed, and ${esc(fy27.veto_uncertain ?? "")} are flagged as uncertain for you to check. The copy used is hosted by LobbyTools.`)}
+      ${fold(`Delaware amounts are reconciled.`, `The act shows last year's amounts struck through. The parser reads the strike marks, then adds up every section and compares the sum with the printed totals. A year that doesn't match is left out.`)}
+      ${fold(`Louisiana matches depend on names.`, `Its acts don't cite request numbers. An exact organization name in a funding line counts as a match, and a similar name is marked as possible and never counted as money. Vetoes are applied using the page and line numbers in the Governor's letters. When an organization filed several requests, each act line goes to the request with the same amount or project. If the act doesn't show which one it's for, the record says so. Each line's money is counted once, and lines shared among several recipients aren't credited to any one of them.`)}
+      ${fold(`Two kinds of sponsor are kept apart.`, `A request sponsor is the legislator the source names for that one request, as in Florida, Maryland and Utah. A bill sponsor carried the whole budget bill, and that doesn't mean they asked for any single item. Where the source names no one for a request, the record says so.`)}
+      ${fold(`Each amount counts once.`, `A record has one program area, so totals by area don't overlap. A record can match more than one search, so totals from separate searches can. Some requests were filed more than once, for example by two sponsors. Each filing keeps its own record, linked to the other, and requested totals count the request once. Filings are treated as repeats when the state, year, name and amount are all the same.`)}
+      ${fold(`Automatic tags are guesses.`, `Program area always comes from keywords. Organization type comes from the filed form where it has been read, and from keywords otherwise.`)}
+      ${fold(`Updates are checked before they appear.`, `Each update is built separately and goes live only if its checks pass. If a state's site is down, the last good data stays up. The update runs every week. It also looks for new budgets: most are added by themselves, and a few need a person to pick out the items first.`)}
     </div></div></section>
-    <section class="section" id="limits"><div><a class="sect-mark" href="#limits" aria-label="Section 3: Limits">§ 3</a></div><div class="stack" style="gap:1.25rem"><h2>What this can't tell you</h2><div class="prose">
+    <section class="section" id="limits"><div><a class="sect-mark" href="#limits" aria-label="Section 3: Limits">§ 3</a></div><div class="stack" style="gap:1.25rem"><h2>What this can't tell you</h2><div class="limits wide">
       <p><b>Why something was funded.</b> Records show requests and outcomes, not the reasoning or the negotiation behind them.</p>
       <p><b>Whether money was paid.</b> An appropriation isn't a payment. Payment records are a separate source that isn't loaded yet.</p>
       <p><b>A complete award picture.</b> "No budget citation" means no Senate form number was found in the budget, and "Not found by name" means a Louisiana organization's name wasn't found in the acts. Either project could still be funded through another request or under other wording.</p>
       <p><b>Your odds.</b> Past rates describe past years. They aren't a prediction for your request.</p>
       <p><b>Personal details.</b> This atlas doesn't copy names, emails or phone numbers from filed forms. Those remain in the source documents.</p>
     </div></div></section>`;
+  const wrap = $("#matrixWrap"); wrap.scrollLeft = wrap.scrollWidth; // Narrow screens open on the newest years.
 }
 
 /* ---------- Search palette, on every page ---------- */
@@ -1462,6 +1622,10 @@ const RECORD_PAGES = { home: null, records: viewExplore, patterns: viewPatterns,
   startMembers();
   if (PAGE in RECORD_PAGES) {
     if (PAGE === "records") readFilters();
+    if (PAGE === "patterns") {
+      patState = patternFromHash() || patState;
+      addEventListener("hashchange", () => { const next = patternFromHash(); if (next && next !== patState && records.length) { patState = next; viewPatterns(); } });
+    }
     try { await loadRecords(); } catch { if (view()) view().innerHTML = `<div class="stack"><h2>The funding records didn't load</h2><p class="serif">Reload the page to try again. If it keeps happening, the data file may be missing from this copy.</p></div>`; return; }
     if (RECORD_PAGES[PAGE]) await RECORD_PAGES[PAGE]();
   } else if (PAGE === "guides") viewReady();

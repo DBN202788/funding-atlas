@@ -3,11 +3,11 @@
 <head>
 <!--#include head-->
 <title>Legislative Funding Atlas · What legislatures funded, line by line</title>
-<meta name="description" content="Search what nonprofits and communities asked five state legislatures to fund, see what reached a budget and what was vetoed, and prepare your own request. Every line cites its public record.">
+<meta name="description" content="Search what nonprofits and communities asked nine state legislatures to fund, see what reached a budget and what was vetoed, and prepare your own request. Every line cites its public record.">
 <meta property="og:title" content="Legislative Funding Atlas">
 <meta property="og:description" content="What legislatures funded, line by line. Every request cites its public record.">
 </head>
-<body data-page="home">
+<body data-page="home" class="compact">
 <!--#include masthead-->
 <main id="main" tabindex="-1">
   <div class="page" style="padding-block:0">
@@ -20,34 +20,45 @@
           <label for="homeQ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span class="sr-only">Search every application and project</span><input id="homeQ" name="q" type="search" placeholder="Organization or form number…" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="linesNote"></label>
           <button class="btn" type="submit">Search</button>
         </form>
-        <div class="lines-head"><span id="linesNote" role="status">The largest recent line in each state</span><span aria-hidden="true" data-amount>Amount</span></div>
+        <div class="lines-head"><span id="linesNote" role="status">A few of the largest recent lines</span><span aria-hidden="true" data-amount>Amount</span></div>
         <ol class="lines" id="homeLines" aria-label="Records"><!--#home-lines--></ol>
         <div class="lines-foot"><a id="homeAll" href="records.html">See all <!--#stat total--> records</a><span class="small muted">Struck lines were vetoed by the Governor.</span></div>
       </div>
       <aside class="act-notes" aria-label="Notes on the record">
-        <div class="note-block"><h2>Coverage</h2><ul class="coverage"><!--#home-coverage--></ul></div>
+        <div class="note-block"><h2>Coverage</h2><p class="small muted">Choose a state to see what its records hold.</p><!--#home-map--><ul class="coverage" id="coverage" aria-live="polite"><!--#home-coverage--></ul></div>
         <div class="note-block"><h2>Last checked</h2><p class="serif-note">The state sources were checked on <!--#stat checked-->. An update goes live only after its totals reconcile with the source. <a href="sources.html#method">How records are checked</a></p></div>
       </aside>
     </section>
   </div>
 
   <div class="page" style="padding-top:0">
+    <section class="section" id="year" aria-labelledby="h-year">
+      <div><a class="sect-mark" href="#year" aria-label="Section 2">§&#8239;2</a></div>
+      <div class="stack" style="gap:1.75rem">
+        <div class="stack tight"><h2 id="h-year">One year in Florida, one square per request</h2><p class="lede"><!--#stat filed--> requests were filed with the Florida Senate for <!--#stat year-->. This is what became of them.</p></div>
+        <!--#home-field-->
+        <div class="stack"><div class="row between"><h3>The same requests, by program area</h3><a href="patterns.html">See the patterns for other states and years</a></div><ul class="areas brief"><!--#home-areas--></ul>
+          <p class="small muted"><span class="phone-only">These are the five largest areas. </span>Funded requests include <!--#stat unsure--> whose veto check is uncertain. Program areas are automatic keyword tags. A request with no citation may still be funded under other wording.</p></div>
+      </div>
+    </section>
+
     <section class="section" id="free" aria-labelledby="h-free">
-      <div><a class="sect-mark" href="#free" aria-label="Section 2">§&#8239;2</a></div>
+      <div><a class="sect-mark" href="#free" aria-label="Section 3">§&#8239;3</a></div>
       <div class="stack" style="gap:1.75rem">
         <div class="stack tight"><h2 id="h-free">Free to everyone, with no account</h2><p class="lede">The research stays open. See what your state has funded before you write a word.</p></div>
-        <ol class="clauses">
-          <li><span class="clause-n">(a)</span><span class="clause-t">Search every request</span><span class="clause-d">Look up any organization, project, sponsor or form number across nine states, and open the document behind it.</span><a class="btn quiet clause-a" href="records.html">Open the records</a></li>
-          <li><span class="clause-n">(b)</span><span class="clause-t">See what reached a budget</span><span class="clause-d">Outcomes by program area, request size and year, with vetoes marked, for every state where outcomes are published.</span><a class="btn quiet clause-a" href="patterns.html">See the patterns</a></li>
-          <li><span class="clause-n">(c)</span><span class="clause-t">Read funded applications</span><span class="clause-d">How often funded Florida applications list matching funds, a number served and a measurable outcome, with real forms to read.</span><a class="btn quiet clause-a" href="applications.html">Compare applications</a></li>
-          <li><span class="clause-n">(d)</span><span class="clause-t">Prepare for your state</span><span class="clause-d">Key dates, a checklist and the official links for each state, so nothing is missing when the window opens.</span><a class="btn quiet clause-a" href="guides.html">Open the guides</a></li>
-          <li><span class="clause-n">(e)</span><span class="clause-t">Shape your own program</span><span class="clause-d">Draft the parts every form asks for, and see how similar past requests fared in your state.</span><a class="btn quiet clause-a" href="builder.html">Start a draft</a></li>
+        <ol class="clauses plates">
+          <li><svg class="vignette" viewBox="0 0 120 76" aria-hidden="true"><rect class="v-sheet" x="1" y="1" width="118" height="74" rx="2"/><path class="v-line" d="M12 16h52"/><path class="v-line" d="M86 16h22"/><path class="v-line" d="M12 30h40"/><path class="v-line" d="M90 30h18"/><path class="v-struck" d="M12 44h58"/><path class="v-struck" d="M84 44h24"/><path class="v-line" d="M12 58h34"/><path class="v-line" d="M92 58h16"/><circle class="v-lens" cx="62" cy="38" r="15"/><path class="v-lens" d="m73 49 13 13"/></svg><span class="clause-n">(a)</span><span class="clause-t">Search every request</span><span class="clause-d">Look up any organization, project, sponsor or form number across nine states, and open the document behind it.</span><a class="btn quiet clause-a" href="records.html">Open the records</a></li>
+          <li><svg class="vignette" viewBox="0 0 120 76" aria-hidden="true"><rect class="v-sheet" x="1" y="1" width="118" height="74" rx="2"/><path class="v-bar" d="M12 17h52"/><path class="v-bar red" d="M66 17h14"/><path class="v-bar none" d="M82 17h26"/><path class="v-bar" d="M12 31h36"/><path class="v-bar red" d="M50 31h22"/><path class="v-bar none" d="M74 31h34"/><path class="v-bar" d="M12 45h60"/><path class="v-bar red" d="M74 45h8"/><path class="v-bar none" d="M84 45h24"/><path class="v-bar" d="M12 59h28"/><path class="v-bar red" d="M42 59h12"/><path class="v-bar none" d="M56 59h52"/></svg><span class="clause-n">(b)</span><span class="clause-t">See what reached a budget</span><span class="clause-d">Outcomes by program area, request size and year, with vetoes marked, for every state where outcomes are published.</span><a class="btn quiet clause-a" href="patterns.html">See the patterns</a></li>
+          <li><svg class="vignette" viewBox="0 0 120 76" aria-hidden="true"><rect class="v-sheet" x="9" y="1" width="112" height="74" rx="2" transform="translate(-4 0)" opacity=".5"/><rect class="v-sheet" x="1" y="1" width="106" height="74" rx="2"/><path class="v-tick" d="m13 17 4 4 7-8"/><path class="v-line" d="M34 18h56"/><path class="v-tick" d="m13 33 4 4 7-8"/><path class="v-line" d="M34 34h44"/><path class="v-tick" d="m13 49 4 4 7-8"/><path class="v-line" d="M34 50h60"/><path class="v-line" d="M34 62h36"/></svg><span class="clause-n">(c)</span><span class="clause-t">Read funded applications</span><span class="clause-d">How often funded Florida applications list matching funds, a number served and a measurable outcome, with real forms to read.</span><a class="btn quiet clause-a" href="applications.html">Compare applications</a></li>
+          <li><svg class="vignette" viewBox="0 0 120 76" aria-hidden="true"><rect class="v-sheet" x="1" y="1" width="118" height="74" rx="2"/><path class="v-line" d="M12 28h96"/><circle class="v-node" cx="20" cy="28" r="5"/><circle class="v-node" cx="60" cy="28" r="5"/><circle class="v-node open" cx="100" cy="28" r="5"/><path class="v-line" d="M12 46h20"/><path class="v-line" d="M12 56h26"/><path class="v-line" d="M50 46h24"/><path class="v-line" d="M50 56h16"/><path class="v-line" d="M88 46h20"/><path class="v-line" d="M88 56h14"/></svg><span class="clause-n">(d)</span><span class="clause-t">Prepare for your state</span><span class="clause-d">Key dates, a checklist and the official links for each state, so nothing is missing when the window opens.</span><a class="btn quiet clause-a" href="guides.html">Open the guides</a></li>
+          <li><svg class="vignette" viewBox="0 0 120 76" aria-hidden="true"><rect class="v-sheet" x="1" y="1" width="118" height="74" rx="2"/><path class="v-bold" d="M12 16h40"/><path class="v-line" d="M12 30h86"/><path class="v-line" d="M12 42h78"/><path class="v-line" d="M12 54h30"/><path class="v-lens" d="M46 60 80 26l8 8-34 34-10 2Z"/></svg><span class="clause-n">(e)</span><span class="clause-t">Shape your own program</span><span class="clause-d">Draft the parts every form asks for, and see how similar past requests fared in your state.</span><a class="btn quiet clause-a" href="builder.html">Start a draft</a></li>
+          <li><svg class="vignette" viewBox="0 0 120 76" aria-hidden="true"><rect class="v-sheet" x="1" y="1" width="118" height="74" rx="2"/><path class="v-line" d="M1 20h118M1 38h118M1 56h118M40 1v74M80 1v74"/><circle class="v-disc" cx="60" cy="38" r="17"/><path class="v-arrow" d="M60 28v18M52 39l8 8 8-8"/></svg><span class="clause-n">(f)</span><span class="clause-t">Take the data with you</span><span class="clause-d">Download all <!--#stat total--> records as one spreadsheet, with a link to the source of each.</span><a class="btn quiet clause-a" href="data/funding.csv">Download (CSV)</a></li>
         </ol>
       </div>
     </section>
 
     <section class="section" id="members" aria-labelledby="h-members">
-      <div><a class="sect-mark" href="#members" aria-label="Section 3">§&#8239;3</a></div>
+      <div><a class="sect-mark" href="#members" aria-label="Section 4">§&#8239;4</a></div>
       <div class="split lean">
         <div class="stack" style="gap:1.5rem">
           <div class="stack tight"><h2 id="h-members">For members, an advisor that cites the record</h2><p class="lede">Ask in plain language. The advisor searches every record in the atlas, and each project it mentions links to the line it came from.</p></div>
@@ -57,24 +68,26 @@
           </div>
           <div class="row"><a class="btn lg" href="membership.html">See membership</a><a class="btn quiet lg" href="signin.html?mode=signup">Create a free account</a></div>
         </div>
-        <div class="panel sunk" style="align-self:start">
+        <div class="stack" style="gap:1.5rem">
+        <div class="panel"><h3>What an answer looks like</h3><!--#home-example--><p class="small muted">An example built from a real record. Press the citation to open it.</p></div>
+        <div class="panel sunk">
           <h3>What the advisor won't do</h3>
           <p class="serif">It won't give you odds or say why something was funded. The public record doesn't explain those decisions, so the advisor doesn't pretend to. When a figure isn't in the records, it says so.</p>
+        </div>
         </div>
       </div>
     </section>
 
     <section class="section" id="limits" aria-labelledby="h-limits">
-      <div><a class="sect-mark" href="#limits" aria-label="Section 4">§&#8239;4</a></div>
+      <div><a class="sect-mark" href="#limits" aria-label="Section 5">§&#8239;5</a></div>
       <div class="stack" style="gap:1.5rem">
-        <h2 id="h-limits">What this record can't tell you</h2>
-        <div class="grid2 prose" style="gap:1.5rem 3rem">
+        <div class="row between"><h2 id="h-limits">What this record can't tell you</h2><a href="sources.html">Read the full method and coverage</a></div>
+        <div class="limits">
           <p><b>Why something was funded.</b> Records show requests and outcomes, not the reasoning or negotiation behind them.</p>
           <p><b>Whether money was paid.</b> An appropriation isn't a payment. Payment records are a separate source.</p>
           <p><b>A complete award picture.</b> A project with no citation may still be funded through another request or under other wording.</p>
           <p><b>Your odds.</b> Past rates describe past years. They aren't a prediction for your request.</p>
         </div>
-        <p><a href="sources.html">Read the full method and coverage</a></p>
       </div>
     </section>
   </div>
