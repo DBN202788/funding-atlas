@@ -38,7 +38,7 @@ jobs:
         run: pip install pymupdf
 
       - name: Run logic tests
-        run: python -I tests/test_update.py && python -I tests/test_new_budgets.py && python -I tests/test_budget_marks.py && python -I tests/test_louisiana.py && python -I tests/test_site.py
+        run: python -I tests/test_update.py && python -I tests/test_new_budgets.py && python -I tests/test_budget_marks.py && python -I tests/test_louisiana.py && python -I tests/test_site.py && python -I tests/test_history.py
 
       # New request forms, at the site's 10-second crawl delay, within GitHub's time limit for a job.
       - name: Download new request forms

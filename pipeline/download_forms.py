@@ -112,6 +112,8 @@ def download_history(limit=None, max_minutes=None):
     for fiscal_year in history_years(florida.fiscal_years()):
         while True:
             minutes, room = (deadline - time.monotonic()) / 60, BATCH if limit is None else min(BATCH, limit - done)
+            if minutes <= 0:
+                room = 0  # Time's up, so only count what's left. Even one more form would count as progress and keep this going.
             got, left, rows = download(fiscal_year, max(room, 0), max(minutes, 0.01))
             if got:
                 forms, errors = florida_forms.extract_year(fiscal_year, rows)

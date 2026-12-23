@@ -302,7 +302,10 @@ def extract_year(fiscal_year, records, refresh=False):
         # Older readings counted "None" as a lobbyist's name, so that answer is unknown until the form is read again.
         if not is_read(form):
             form["has_lobbyist"] = None
-    path.write_text(json.dumps(saved, ensure_ascii=False, indent=0), encoding="utf-8")
+    # Written beside the old file and then swapped in, so a job that's cut off can't leave half a file.
+    fresh = path.with_suffix(".tmp")
+    fresh.write_text(json.dumps(saved, ensure_ascii=False, indent=0), encoding="utf-8")
+    fresh.replace(path)
     return saved, errors
 
 

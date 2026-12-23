@@ -1,13 +1,13 @@
 name: Read Florida's earlier request forms
 
-# Reads about 15,000 forms from FY2018-19 on, at the site's 10-second crawl delay, in runs of up to five hours.
+# Reads about 15,000 forms from FY2018-19 on, at the site's 10-second crawl delay, in runs of about two and a half hours.
 # Each run saves what it read and starts the next one. The last run starts the data update, which publishes the results.
 on:
   workflow_dispatch:
     inputs:
       minutes:
         description: "How long this run may download"
-        default: "290"
+        default: "150"
   # Also starts when this file changes. If everything has been read already, it finds nothing to do.
   push:
     branches: [main]
@@ -37,28 +37,35 @@ jobs:
         run: pip install pymupdf
 
       - name: Run logic tests
-        run: python -I tests/test_update.py
+        run: python -I tests/test_update.py && python -I tests/test_history.py
 
       - name: Read forms
         id: forms
+        # It stops itself well before this. If it ever gets stuck, there's still time to save.
+        timeout-minutes: 330
         run: python -I pipeline/download_forms.py history 100000 "$MINUTES"
         env:
-          MINUTES: ${{ inputs.minutes || '290' }}
+          MINUTES: ${{ inputs.minutes || '150' }}
 
       # The PDFs hold contact details, so only the answers are saved.
       - name: Save the answers
+        id: save
         if: always() && steps.forms.outcome != 'skipped'
         run: |
           git config user.name "funding-atlas-bot"
           git config user.email "funding-atlas-bot@users.noreply.github.com"
+          rm -f data/derived/*.tmp
           git add data/derived
-          git diff --cached --quiet || git commit -m "Read more of Florida's earlier request forms"
+          if ! git diff --cached --quiet; then
+            git commit -m "Read more of Florida's earlier request forms"
+            echo "saved=yes" >> "$GITHUB_OUTPUT"
+          fi
           git pull --rebase --autostash
           git push
 
       # GitHub keeps one waiting run per group, so a weekly update that's waiting goes first. It starts this job again when it ends.
       - name: Continue, or publish when everything is read
-        if: steps.forms.outputs.done != ''
+        if: always() && (steps.forms.outputs.done != '' || steps.save.outputs.saved == 'yes')
         env:
           GH_TOKEN: ${{ github.token }}
           DONE: ${{ steps.forms.outputs.done }}

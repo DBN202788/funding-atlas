@@ -64,7 +64,7 @@ python -I tests/test_new_budgets.py
 python -I tests/test_end_to_end.py
 ```
 
-Florida's request forms download on GitHub, 10 seconds apart, as the site asks. The weekly update reads new ones. `.github/workflows/florida_history.yml` reads the earlier years, FY2018-19 to FY2025-26. Start it once from the Actions tab: it runs for up to 290 minutes at a time, saves as it goes, restarts itself until it's done, and then rebuilds the site. It needs about 42 hours of running time in all.
+Florida's request forms download on GitHub, 10 seconds apart, as the site asks. The weekly update reads new ones. `.github/workflows/florida_history.yml` reads the earlier years, FY2018-19 to FY2025-26. Start it once from the Actions tab: it runs for up to 150 minutes at a time, saves at the end of each run, restarts itself until it's done, and then rebuilds the site. It needs about 42 hours of running time in all.
 
 To read one year on this computer instead (resumable, about 8 hours a year):
 
