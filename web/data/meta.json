@@ -9,7 +9,8 @@
   "FY2022-23",
   "FY2021-22",
   "FY2020-21",
-  "FY2019-20"
+  "FY2019-20",
+  "FY2018-19"
  ],
  "reports": [
   {
@@ -1151,6 +1152,7 @@
    "state": "LA",
    "fiscal_year": "2026 Regular Session",
    "source": "https://www.legis.la.gov/legis/NGO/NgoSearch.aspx?s=26RS",
+   "failures": [],
    "status": "published",
    "records": 227,
    "listed": 228,
@@ -1195,6 +1197,7 @@
    "state": "LA",
    "fiscal_year": "2027 Regular Session",
    "source": "https://www.legis.la.gov/legis/NGO/NgoSearch.aspx?s=27RS",
+   "failures": [],
    "status": "published",
    "records": 140,
    "listed": 140,
@@ -1729,8 +1732,18 @@
    "fiscal_year": "FY2019-20",
    "stage": "forms",
    "status": "published",
-   "records": 412,
+   "records": 1673,
    "listed": 1673,
+   "parse_errors": 0,
+   "errors": []
+  },
+  {
+   "state": "FL",
+   "fiscal_year": "FY2018-19",
+   "stage": "forms",
+   "status": "published",
+   "records": 1453,
+   "listed": 1453,
    "parse_errors": 0,
    "errors": []
   }

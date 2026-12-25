@@ -9,6 +9,3 @@ New records: 0. Changed: 0. Removed: 0.
 
 ## Veto lines that aren't standard funding lines
 - LA HB1: [[95, 1, 3]]
-
-## Forms not yet read
-- FL FY2019-20: 412 of 1673

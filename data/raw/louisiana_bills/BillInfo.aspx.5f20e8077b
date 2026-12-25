@@ -1,0 +1,396 @@
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<!-- Use IE 9 Standards mode because IE 10 does not play well with imagebuttons -->
+<meta http-equiv="x-ua-compatible" content="IE=9" />
+
+<head><link href="App_Themes/Legis/jplayer_skin.css" type="text/css" rel="stylesheet" /><link href="App_Themes/Legis/Legis.css" type="text/css" rel="stylesheet" /><link href="App_Themes/Legis/nav.css" type="text/css" rel="stylesheet" /><link href="App_Themes/Legis/vertnav.css" type="text/css" rel="stylesheet" /><link href="App_Themes/Legis/video-js.css" type="text/css" rel="stylesheet" /><link href="App_Themes/Legis/Legis.css?v=260311" rel="stylesheet" type="text/css" /><link href="App_Themes/Legis/nav.css?v=260311" rel="stylesheet" type="text/css" /><link href="App_Themes/Legis/vertnav.css" rel="stylesheet" type="text/css" /><link rel="shortcut icon" href="App_Themes/Legis/Images/State.ico" /><title>
+	Bill Search - Louisiana State Legislature
+</title>
+<style type="text/css">
+	.ctl00_ctl00_MainMenu_0 { background-color:white;visibility:hidden;display:none;position:absolute;left:0px;top:0px; }
+	.ctl00_ctl00_MainMenu_1 { text-decoration:none; }
+	.ctl00_ctl00_MainMenu_2 {  }
+	.ctl00_ctl00_MainMenu_3 {  }
+	.ctl00_ctl00_MainMenu_4 {  }
+	.ctl00_ctl00_MainMenu_5 {  }
+	.ctl00_ctl00_MainMenu_6 {  }
+	.ctl00_ctl00_PageBody_Menu1_0 { background-color:white;visibility:hidden;display:none;position:absolute;left:0px;top:0px; }
+	.ctl00_ctl00_PageBody_Menu1_1 { text-decoration:none; }
+	.ctl00_ctl00_PageBody_Menu1_2 { width:138px; }
+	.ctl00_ctl00_PageBody_Menu1_3 {  }
+	.ctl00_ctl00_PageBody_Menu1_4 {  }
+
+</style></head>
+
+<body id="body">
+    <form name="aspnetForm" method="post" action="./BillSearch.aspx?sid=CURRENT&amp;e=I4" id="aspnetForm">
+<div>
+<input type="hidden" name="__LASTFOCUS" id="__LASTFOCUS" value="" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUKLTY4NDc2NDc2MQ9kFgJmD2QWAmYPZBYCAgMPZBYEAgUPPCsADQEMPCsACgIDFCsAAmQUKwADZBQrAAIWBB4EVGV4dAUUMjAyNiBSZWd1bGFyIFNlc3Npb24eB1Rvb2xUaXAFKHZpZXcgYmlsbHMgZnJvbSB0aGUgMjAyNiBSZWd1bGFyIFNlc3Npb25kZAQUKwACZBQrAANkFCsAAhYEHwAFFDIwMjYgUmVndWxhciBTZXNzaW9uHwEFL3ZpZXcgc2Vzc2lvbiBpbmZvIGZyb20gdGhlIDIwMjYgUmVndWxhciBTZXNzaW9uZGRkAgcPZBYCAgEPZBYCZg9kFgICAg9kFgICAQ9kFgICAw9kFgJmD2QWBgIBD2QWBAIDDw8WAh8ABShCaWxsIFNlYXJjaCBmb3IgdGhlIDIwMjYgUmVndWxhciBTZXNzaW9uZGQCBQ8PFgQfAGUeB1Zpc2libGVoZGQCBQ9kFgICAQ9kFg5mD2QWAmYPZBYEZg8PFgQeCUZvbnRfQm9sZGceBF8hU0ICgBBkZAIBDw8WAh8CZ2QWBAIBDxAPFgYeDURhdGFUZXh0RmllbGQFC0JJTExUWVBFX0lEHg5EYXRhVmFsdWVGaWVsZAUQQklMTFRZUEVfQU5EX01BWB4LXyFEYXRhQm91bmRnZBAVCAJIQgNIQ1ICSFIDSFNSAlNCA1NDUgJTUgNBQ1QVCAdIQi0xMjU5B0hDUi0xMjAGSFItNDEwBUhTUi0yBlNCLTUyNQZTQ1ItODkGU1ItMjExB0FDVC05NzIUKwMIZ2dnZ2dnZ2cWAWZkAgUPDxYCHgdFbmFibGVkZ2RkAgEPZBYCZg9kFgICAQ9kFgQCAQ8QDxYGHwYFCU1FTUJFUl9JRB8FBQlGVUxMX05BTUUfB2dkEBWRARFBYnJhaGFtLCBNYXJrIChTKRRBZGFtcywgUm95IERhcnlsIChIKRJBbGxhaW4sIFJvYmVydCAoUykSQW1lZMOpZSwgQmVyeWwgKEgpEEJhY2FsYSwgVG9ueSAoSCkUQmFnbGV5LCBMYXJyeSBBLiAoSCkYQmFtYnVyZywgSnIuLCBEZW5uaXMgKEgpEkJhcnJvdywgUmVnaW5hIChTKRlCYXJ0aGVsZW15IElJLCBTaWRuZXkgKFMpDkJhc3MsIEFkYW0gKFMpH0JheWhhbSwgSnIuLCBNaWNoYWVsIFJvYmVydCAoSCkgQmVhdWxsaWV1LCBJViwgR2VyYWxkICJCZWF1IiAoSCkZQmVyYXVsdCwgU3RlcGhhbmllIEguIChIKRdCaWxsaW5ncywgQmV0aCBBbm5lIChIKRRCb3VkcmVhdXgsIERveWxlIChIKRVCb3VkcmVhdXgsIEdlcmFsZCAoUykUQm91cnJpYXF1ZSwgUnlhbiAoSCkRQm95ZCwgRGVsaXNoYSAoSCkXQm95ZXIsIENoYWQgTWljaGFlbCAoSCkOQnJhc3MsIEtlbiAoSCkQQnJhdWQsIEphY29iIChIKRtCcm91c3NhcmQsIFJlZXNlICJTa2lwIiAoSCkaQnJ5YW50LCBNYXJjdXMgQW50aG9ueSAoSCkXQnV0bGVyLCBSaG9uZGEgR2F5ZSAoSCkRQ2FybHNvbiwgSm9zaCAoSCkWQ2FycGVudGVyLCBCYXJiYXJhIChIKRZDYXJyaWVyLCBSLiBEZXdpdGggKEgpF0NhcnJvbGwsIEdyZWdvcnkgVy4gKEgpEENhcnRlciwgR2FyeSAoUykRQ2FydGVyLCBSb2JieSAoSCkYQ2FydGVyLCBTci4sIFdpbGZvcmQgKEgpD0NhcnZlciwgS2ltIChIKRdDYXRoZXksIFN0ZXdhcnQgSnIuIChTKRhDaGFzc2lvbiwgVGVobWkgSmFoaSAoSCkUQ2hlbmV2ZXJ0LCBFbWlseSAoSCkSQ2xvdWQsIEhlYXRoZXIgKFMpG0NvYXRlcywgS2ltYmVybHkgTGFuZHJ5IChIKRRDb25uaWNrLCBQYXRyaWNrIChTKRhDb3gsIElJSSwgVmluY2VudCBFLiAoSCkVQ3Jld3MsIFJheW1vbmQgSi4gKEgpGkRlc2hvdGVsLCBEYXJ5bCBBbmRyZXcgKEgpFkRlVmlsbGllciwgUGhpbGxpcCAoSCkXRGVXaXR0LCBKYXNvbiBCcmlhbiAoSCkeRGlja2Vyc29uLCBLZWxsZWUgSGVubmVzc3kgKEgpFURvbWFuZ3VlLCBKZXNzaWNhIChIKRREdXBsZXNzaXMsIFJveWNlIChTKRtFY2hvbHMsIE1pY2hhZWwgQ2hhcmxlcyAoSCkRRWRtb25kcywgUmljayAoUykURWRtb25zdG9uLCBLYXRoeSAoSCkXRWdhbiwgU3IuLCBQZXRlciBGLiAoSCkPRmFybnVtLCBMZXMgKEgpHEZlc2ksIE1pY2hhZWwgIkJpZyBNaWtlIiAoUykbRmlybWVudCwgTWljaGFlbCAiR2FiZSIgKEgpEkZpc2hlciwgQWRyaWFuIChIKRVGb2lsLCBGcmFua2xpbiBKLiAoUykTRm9udGVub3QsIEJyeWFuIChIKRlGcmVlbWFuLCBBaW1lZSBBZGF0dG8gKEgpG0ZyZWliZXJnLCBCYXJiYXJhIFJlaWNoIChIKRdHYWRiZXJyeSwgRm95IEJyeWFuIChIKSNHYWxsw6ksIEpyLiwgSmFjayAiSmF5IiBXaWxsaWFtIChIKRVHZXltYW5uLCBCcmV0dCBGLiAoSCkbR2xvcmlvc28sIEJyaWFuIExlb25hcmQgKEgpF0dyZWVuLCBKci4sIEt5bGUgTS4gKEgpEUhhcnJpcywgSmltbXkgKFMpFUhlYmVydCwgVHJveSBKdWRlIChIKRJIZW5yeSwgQ2FtZXJvbiAoUykXSGVucnksIENoYW5jZSBLZWl0aCAoSCkPSGVucnksIERhbmEgKEgpEUhlbnNnZW5zLCBCb2IgKFMpF0hpbGZlcnR5LCBTdGVwaGFuaWUgKEgpE0hvZGdlcywgVmFsYXJpZSAoUykRSG9ydG9uLCBEb2RpZSAoSCkWSWxsZywgSnIuLCBKb2huIFIuIChIKRNKYWNrc29uLCBTdGV2ZW4gKEgpH0phY2tzb24tQW5kcmV3cywgS2F0cmluYSBSLiAoUykQSmVua2lucywgU2FtIChTKRZKb2huc29uLCBDLiBUcmF2aXMgKEgpEUpvaG5zb24sIE1pa2UgKEgpEkpvcmRhbiwgRWRtb25kIChIKRZLZXJuZXIsIFRpbW90aHkgUC4gKEgpFUtsZWlucGV0ZXIsIENhbGViIChTKRNLbm94LCBBbG9uem8gTC4gKEgpE0xhQ29tYmUsIEplcmVteSAoSCkbTGFGbGV1ciwgVmFuZXNzYSBDYXN0b24gKEgpFUxhbWJlcnQsIEVkZGllIEouIChTKRdMYW5kcnksIEphY29iIEp1bGVzIChIKRVMYW5kcnksIEpyLiBUZXJyeSAoSCkSTGFuZHJ5LCBNYW5kaWUgKEgpFkxhcnZhZGFpbiwgSUlJLCBFZCAoSCkPTHVuZWF1LCBKYXkgKFMpEUx5b25zLCBSb2RuZXkgKEgpD01hY2ssIFNoYW5lIChIKRdNYXJjZWxsZSwgQy4gRGVuaXNlIChIKRVNYXJ0aW5leiwgQ2hhc2l0eSAoSCkUTWNDb3JtaWNrLCBEYW5ueSAoSCkTTWNGYXJsYW5kLCBKYWNrIChIKRJNY01haGVuLCBXYXluZSAoSCkaTWNNYWtpbiwgRGl4b24gV2FsbGFjZSAoSCkTTWNNYXRoLCBQYXRyaWNrIChTKRVNZWxlcmluZSwgTWljaGFlbCAoSCkXTWVuYSwgU2hhdW4gUmFwaGFlbCAoSCkRTWlndWV6LCBCbGFrZSAoUykSTWlsbGVyLCBEdXN0aW4gKEgpFk1pbGxlciwgR3JlZ29yeSBBLiAoUykQTWl6ZWxsLCBCZXRoIChTKQ5Nb29yZSwgUGF0IChIKRlNb3JyaXMsIEpvaG4gQy4gIkpheSIgKFMpDk11cnJheSwgRWQgKEgpGE11c2NhcmVsbG8sIE5pY2hvbGFzIChIKRZNeWVycywgQnJhY2ggSmVyYWQgKFMpFk5ld2VsbCwgQ2FuZGFjZSBOLiAoSCkWT3JnZXJvbiwgSm9zZXBoIEEuIChIKRFPd2VuLCBDaGFybGVzIChIKRZPd2VuLCBSb2JlcnQgIkJvYiIgKFMpFFBoZWxwcywgVGFtbXkgVC4gKEgpFlByZXNzbHksIFRob21hcyBBLiAoUykUUHJpY2UsIEVkd2FyZCBKLiAoUykPUmVlc2UsIE1pa2UgKFMpD1Jpc2VyLCBOZWlsIChIKRBTYXd5ZXIsIFBhdWwgKEgpF1NjaGFtZXJob3JuLCBSb2RuZXkgKEgpFFNjaGxlZ2VsLCBMYXVyaWUgKEgpElNlYWJhdWdoLCBBbGFuIChTKRJTZWxkZXJzLCBMYXJyeSAoUykQU3BlbGwsIEFubmllIChIKSRTdC4gQmxhbmMsIElJSSwgVmluY2VudCAiVmlubmV5IiAoSCkVU3RhZ25pLCBKb3NlcGggQS4gKEgpEVN0aW5lLCBKZXJlbXkgKFMpEFRhbGJvdCwgS2lyayAoUykYVGFydmVyLCBQaGlsbGlwIEVyaWMgKEgpGVRheWxvciwgU3lsdmlhIEVsYWluZSAoSCkRVGhvbWFzLCBQb2xseSAoSCkYVGhvbXBzb24sIEZyYW5jaXMgQy4gKEgpF1R1cm5lciwgQ2hyaXN0b3BoZXIgKEgpFVZlbnRyZWxsYSwgTGF1cmVuIChIKRJWaWxsaW8sIERlYmJpZSAoSCkQV2FsdGVycywgSm95IChIKR5XaGVhdCwgSnIuLCBXaWxsaWFtICJCaWxsIiAoUykeV2lsZGVyLCBJSUksIFJvZ2VyIFdpbGxpYW0gKEgpGldpbGV5LCBKZWZmcmV5ICJKZWZmIiAgKEgpEFdvbWFjaywgR2xlbiAoUykQV3JpZ2h0LCBNYXJrIChIKRJXeWJsZSwgSm9obiBFLiAoSCkYWW91bmcsIFJhc2hpZCBBcm1hbmQgKEgpFFplcmluZ3VlLCBKZXJvbWUgKEgpFZEBBDM1MjAEMzk2NAQ0NzIyBDM1MzAEMzUzNAQzNTEwBDQ2NTgEMTM3NAQ0OTAwBDQ3MjQENDcxNgQ0MDYxBDQ3MDQENDY4NAQ0OTIyBDM1NzAEMzk2MQQ0MzU2BDQ2NzgEMzgwMQQ0NzIwBDQ5MDgENDA5OQQ0MDU5BDQ2NzIEMzU0MAQ0MDUxBDQ5MzkEMzU1OAIxMQM3NDAENDcxMAQ0MTIzBDQ2NzQENDY5MgQ0MTE1BDQ2OTgEMjA5NQQ0NzA4BDM3MTAENDA0NQQzNTI2BDQ2NjYENDY4OAQ0NjgyBDM4OTkENDAzMwQzNTg0BDQwOTMENDcwMAQ0MDUzBDQxMTMENDA0MQQ0MzY0BDIxMjUENDA2NwQ0MTAzBDQwNzMENDAzNQQ0NzE4BDExNTYENDcxMgQ0MDg5BDM1NTQENDY2OAQyMDk0BDQ2NzAENDkwOQQyNzk3BDM1NTIEMjkwMQQzNTEyBDQwODMENDY1NAQyODk4BDM1MDYENDAzOQQzOTU4BDM2NDQENDA5MQQ0NDQzBDQ0NzEEMzk2OAQ0Mzg4BDExNjAENDY4MAQ0ODY2BDQwOTcEMzk1OQQzNTcyBDM1NDgENDcxNAQzNTM4BDQ5MDMENDAyNwQzNTE0BDM5MTAENDY5NAQ0MTExBDQ2NjAENDY2NAQzMzc5BDM1MjQEMjkxOAQzNTY2BDM5NTIEMjkxMQQ0OTEwBDM4NjAENDY3NgQ0MTA1BDQyNDEENDA0NwQ0MDgxBDQwMjkENDAzMQQyOTIwBDQxMTcEMjE0OQQ0OTExBDQwNDMENDI4NQQyNzYyBDQwNjkENDg2NQQ0MDYzBDM3MDYENDM2NQQyMTMyBDQwNTUENDY4NgQzNjkyAjg2BDM5NDYENDY5MAQ0MDg1BDQ2NTYENDA3NwQ0Njk2BDQ3MDYENDEyMQQzODAyBDQ3MDIENDY2MgQzNTMyFCsDkQFnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnFgFmZAIDDw8WAh8IZ2RkAgIPZBYCZg9kFgICAQ9kFgYCAQ8QDxYGHwUFC0RFU0NSSVBUSU9OHwYFDEdST1VQX0FMVEtFWR8HZ2QQFSEmQWRtaW5pc3RyYXRpb24gb2YgQ3JpbWluYWwgSnVzdGljZSAoSCk9QWdyaWN1bHR1cmUsIEZvcmVzdHJ5LCBBcXVhY3VsdHVyZSwgYW5kIFJ1cmFsIERldmVsb3BtZW50IChIKRJBcHByb3ByaWF0aW9ucyAoSCkbQ2l2aWwgTGF3IGFuZCBQcm9jZWR1cmUgKEgpDENvbW1lcmNlIChIKQ1FZHVjYXRpb24gKEgpFkhlYWx0aCBhbmQgV2VsZmFyZSAoSCkiSG91c2UgYW5kIEdvdmVybm1lbnRhbCBBZmZhaXJzIChIKQ1JbnN1cmFuY2UgKEgpDUp1ZGljaWFyeSAoSCkiTGFib3IgYW5kIEluZHVzdHJpYWwgUmVsYXRpb25zIChIKS1NdW5pY2lwYWwsIFBhcm9jaGlhbCBhbmQgQ3VsdHVyYWwgQWZmYWlycyAoSCklTmF0dXJhbCBSZXNvdXJjZXMgYW5kIEVudmlyb25tZW50IChIKQ5SZXRpcmVtZW50IChIKS1UcmFuc3BvcnRhdGlvbiwgSGlnaHdheXMgYW5kIFB1YmxpYyBXb3JrcyAoSCkSV2F5cyBhbmQgTWVhbnMgKEgpPUFncmljdWx0dXJlLCBGb3Jlc3RyeSwgQXF1YWN1bHR1cmUsIGFuZCBSdXJhbCBEZXZlbG9wbWVudCAoUyk7Q29tbWVyY2UsIENvbnN1bWVyIFByb3RlY3Rpb24gYW5kIEludGVybmF0aW9uYWwgQWZmYWlycyAoUykNRWR1Y2F0aW9uIChTKRlFbnZpcm9ubWVudGFsIFF1YWxpdHkgKFMpC0ZpbmFuY2UgKFMpFkhlYWx0aCBhbmQgV2VsZmFyZSAoUykNSW5zdXJhbmNlIChTKQ9KdWRpY2lhcnkgQSAoUykPSnVkaWNpYXJ5IEIgKFMpD0p1ZGljaWFyeSBDIChTKSJMYWJvciBhbmQgSW5kdXN0cmlhbCBSZWxhdGlvbnMgKFMpH0xvY2FsIGFuZCBNdW5pY2lwYWwgQWZmYWlycyAoUykVTmF0dXJhbCBSZXNvdXJjZXMgKFMpDlJldGlyZW1lbnQgKFMpHlJldmVudWUgYW5kIEZpc2NhbCBBZmZhaXJzIChTKSNTZW5hdGUgYW5kIEdvdmVybm1lbnRhbCBBZmZhaXJzIChTKS1UcmFuc3BvcnRhdGlvbiwgSGlnaHdheXMgYW5kIFB1YmxpYyBXb3JrcyAoUykVIQI1OAI1OQExAjYwATICNjECNjICNDUCNjMBMwI2NAE0AjIwAjY1AjY2AjMzATUCNjcBNgI2OAI2OQE3AjcwAjIyAjcxATgCNzICNzMCNzQCMjEBOQI3NQI3NhQrAyFnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2cWAWZkAgMPDxYCHwhnZGQCBQ8QZGQWAWZkAgMPZBYCZg9kFgICAQ9kFgICAw8PFgIfCGdkZAIED2QWAmYPZBYCAgEPZBYEAgMPDxYCHwhnZGQCBQ8QZGQWAWZkAgUPZBYCZg9kFgICAQ9kFgICAw8PFgIfCGdkZAIGD2QWAmYPZBYCAgEPZBYIAgEPEA8WBh8FBQtCSUxMVFlQRV9JRB8GBRBCSUxMVFlQRV9BTkRfTUFYHwdnZBAVCAJIQgNIQ1ICSFIDSFNSAlNCA1NDUgJTUgNBQ1QVCAdIQi0xMjU5B0hDUi0xMjAGSFItNDEwBUhTUi0yBlNCLTUyNQZTQ1ItODkGU1ItMjExB0FDVC05NzIUKwMIZ2dnZ2dnZ2cWAWZkAgMPDxYCHwAFATFkZAIFDw8WAh8ABQQxMjU5ZGQCBw8PFgIfCGdkZAIJD2QWAgIBDxBkZBYAZGQ3qULa0g45juNcFLGnoWMlEnPIayNN+3TvpRubOt1YDQ==" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['aspnetForm'];
+if (!theForm) {
+    theForm = document.aspnetForm;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/Legis/WebResource.axd?d=5jDUB5FcgRu9gm4gBt1u1KsFLqzVpd0jMIO5iA68CJBuA_vcd-39cRr8vbawEAdmi5popG5R3ZBpCjX6-vmt2udWlEvp-Tm-y6Kw6RtbHZo1&amp;t=639319841060000000" type="text/javascript"></script>
+
+
+<script src="/Legis/ScriptResource.axd?d=SlCipsbTae1WCWiVjwMDiiAYpppFY4kto1oYBBVLn0Y1AkoLPsyY0T_tzzSPT_y4JUJp2A4Sq0bTCH_-TbF203_cIUYJNaQ_nghyyxt5b_HBHwbPtvXbqhrDCphxn3JXj2Crb1KEaNJKClCt9NO4bg2&amp;t=6af4c556" type="text/javascript"></script>
+<script src="/Legis/ScriptResource.axd?d=diSgN70uE7PSlGIF-M7i9qiTH7Hn8WERt3qVXrpsChyhwSmuCy3EWh-YFo7L_cBuAJ4YcawKHSP-2pg2Kqh6WY2nOgnCNMJSxH3TREZxenLGzm7En73sqv0D_Q1S4z3wu1PKZ6PeIDSorVFZNOT0FsnVAyciY0uWz0iuvKDViUQkpXyAUPNiQ1YiucARyLuZ0&amp;t=1aa034c7" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+if (typeof(Sys) === 'undefined') throw new Error('ASP.NET Ajax client-side framework failed to load.');
+//]]>
+</script>
+
+<script src="/Legis/ScriptResource.axd?d=aD-qBI-kRxqsdNU3xdB71n0pQQIe-BUCPRu-BOosiVY6rFHnCVhDb3R1W3ZHBv-NvpDQgfLzxPNUVAkEGUS1AM5RQE-pAco2Lkuwwrd0zW4fQxStpUhAKKKz8bohmqxcehxNzBIGQdOu2JpxtxMlrxqIIQaqhGP3rbwOPnzvxlqq1PTVN3tKZqLVL_irQfCz0&amp;t=1aa034c7" type="text/javascript"></script>
+<script src="/Legis/WebResource.axd?d=ldl8T4tUYAiaEMUJC38vfFUY2CTNW0B4XPbye4Thi9T0QGDytwRLDyvOfP5GA67lCUlU6JhIWBi1nNSlAfi0WXm0ymct97GojM1nRV0UIxs1&amp;t=639319841060000000" type="text/javascript"></script>
+<div>
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="13835514" />
+	<input type="hidden" name="__PREVIOUSPAGE" id="__PREVIOUSPAGE" value="JA9npuP1vNPrtMxGpBcP0L8MYSo3iPQRSMg1S_pt0YzKt8up3L0X0icbbS_6l5lMprigIj3jfsBZ9N2hW0yPVLkgIzUudXKFTIevexRubAY1" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="/wEdABe/3gLjFbsMODd6YWIRZsL7UbXJZR2euNK4s3jYhMRVbEbIJ/jUksiqKn9ImwBygA5yDzLMKTRff7UTRnxsyYRbOgLk5QSSKU0kw6aBucrSmtcNG3C5u+iqlMTY/EskhPmD91GJXB2wqNrZdxJxKlBfbWVhJojlaakG2Y99nYrk5J1KN8QlHarVPeSkFPkhNZ4lukRcOYruR9rHU86vFDXcmRjNefJQAA3C2rrUrYXs0lyJVS1G0cpOUUlIwfoNZszFF3y2QgBqhXKgjrnCdlQ2GKktzSoXTiREPL25DKJ6RBt+MqHySmEmTJypzeP51QR/5KB7tsNlPxUPMpLlru7P/L5EDuSmZ/3AHYsYNbIv/LHQ0KiGOlIEatp6E989d8U4dMd/gOLaRGbLu2MZ2AmV/5BErjibmWvsl43NSxJ1X4h1kgpwvtFpx82DldrYBQ+OcRIPMO++1hXXyrHAuD63bXP6GJfVDwqZpKjpMjcqf72w2n/Z1nRrWFwdNBv2OHYz5/L1pM7QsNTxsLZLSxoN" />
+</div>
+        <div id="bg"></div>
+        <nav id="LegisMasterDiv" style="margin-left:0%; margin-right:0%">
+            <div id="ctl00_ctl00_PanelUnknownUser" class="LoginLink" style="height:160px;text-align:right;">
+	
+                <br />
+                <a id="ctl00_ctl00_LinkBtnLogin" class="LoginLink" href="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$ctl00$LinkBtnLogin&quot;, &quot;&quot;, false, &quot;&quot;, &quot;Login.aspx&quot;, false, true))">Login</a> &nbsp;&nbsp;&nbsp;&nbsp;       
+                <a id="ctl00_ctl00_LinkBtnSignUp" class="LoginLink" href="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$ctl00$LinkBtnSignUp&quot;, &quot;&quot;, false, &quot;&quot;, &quot;NewUser.aspx&quot;, false, true))">Sign-Up</a>&nbsp;&nbsp;                                          
+            
+</div>
+            
+
+            <a href="#ctl00_ctl00_MainMenu_SkipLink"><img alt="Skip Navigation Links" src="/Legis/WebResource.axd?d=9dRXm_2hH9Tre_DnPjqfcn65FFHj8DUuXqVRtz_zag39ullvw0q6guAM4ZFsnXHFEq6mGtXywrbQHS8tDVVVxjHIwF9HCr7852nH8bqvaiI1&amp;t=639319841060000000" width="0" height="0" style="border-width:0px;" /></a><table id="ctl00_ctl00_MainMenu" class="MainMenuStatic ctl00_ctl00_MainMenu_5 ctl00_ctl00_MainMenu_2" cellpadding="0" cellspacing="0" border="0">
+	<tr>
+		<td onmouseover="Menu_HoverStatic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" title="back to the home page" id="ctl00_ctl00_MainMenun0"><table class="ctl00_ctl00_MainMenu_4" cellpadding="0" cellspacing="0" border="0" width="100%">
+			<tr>
+				<td><a class="ctl00_ctl00_MainMenu_1 ctl00_ctl00_MainMenu_3" href="Home.aspx">Home</a></td>
+			</tr>
+		</table></td><td style="width:0px;"></td><td style="width:0px;"></td><td onmouseover="Menu_HoverStatic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" title="View / search LA laws" id="ctl00_ctl00_MainMenun1"><table class="ctl00_ctl00_MainMenu_4" cellpadding="0" cellspacing="0" border="0" width="100%">
+			<tr>
+				<td><a class="ctl00_ctl00_MainMenu_1 ctl00_ctl00_MainMenu_3" href="LawSearch.aspx">Laws</a></td>
+			</tr>
+		</table></td><td style="width:0px;"></td><td style="width:0px;"></td><td onmouseover="Menu_HoverStatic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" id="ctl00_ctl00_MainMenun2"><table class="ctl00_ctl00_MainMenu_4" cellpadding="0" cellspacing="0" border="0" width="100%">
+			<tr>
+				<td><a class="ctl00_ctl00_MainMenu_1 ctl00_ctl00_MainMenu_3" href="BillSearch.aspx?sid=last">Bills</a></td>
+			</tr>
+		</table></td><td style="width:0px;"></td><td style="width:0px;"></td><td onmouseover="Menu_HoverStatic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" id="ctl00_ctl00_MainMenun3"><table class="ctl00_ctl00_MainMenu_4" cellpadding="0" cellspacing="0" border="0" width="100%">
+			<tr>
+				<td><a class="ctl00_ctl00_MainMenu_1 ctl00_ctl00_MainMenu_3" href="SessionInfo/SessionInfo.aspx?sid=last">Sessions</a></td>
+			</tr>
+		</table></td><td style="width:0px;"></td><td style="width:0px;"></td><td onmouseover="Menu_HoverStatic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" title="House home page" id="ctl00_ctl00_MainMenun4"><table class="ctl00_ctl00_MainMenu_4" cellpadding="0" cellspacing="0" border="0" width="100%">
+			<tr>
+				<td><a class="ctl00_ctl00_MainMenu_1 ctl00_ctl00_MainMenu_3" href="https://house.louisiana.gov" target="_blank">House</a></td>
+			</tr>
+		</table></td><td style="width:0px;"></td><td style="width:0px;"></td><td onmouseover="Menu_HoverStatic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" title="Senate home page" id="ctl00_ctl00_MainMenun5"><table class="ctl00_ctl00_MainMenu_4" cellpadding="0" cellspacing="0" border="0" width="100%">
+			<tr>
+				<td><a class="ctl00_ctl00_MainMenu_1 ctl00_ctl00_MainMenu_3" href="https://senate.la.gov" target="_blank">Senate</a></td>
+			</tr>
+		</table></td><td style="width:0px;"></td><td style="width:0px;"></td><td onmouseover="Menu_HoverStatic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" id="ctl00_ctl00_MainMenun6"><table class="ctl00_ctl00_MainMenu_4" cellpadding="0" cellspacing="0" border="0" width="100%">
+			<tr>
+				<td><a class="ctl00_ctl00_MainMenu_1 ctl00_ctl00_MainMenu_3" href="Committees.aspx?c=H">Committees</a></td>
+			</tr>
+		</table></td><td style="width:0px;"></td><td style="width:0px;"></td><td onmouseover="Menu_HoverStatic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" id="ctl00_ctl00_MainMenun7"><table class="ctl00_ctl00_MainMenu_4" cellpadding="0" cellspacing="0" border="0" width="100%">
+			<tr>
+				<td><a class="ctl00_ctl00_MainMenu_1 ctl00_ctl00_MainMenu_3" href="Bios.aspx?cid=H">Legislators</a></td>
+			</tr>
+		</table></td><td style="width:0px;"></td><td style="width:0px;"></td><td onmouseover="Menu_HoverStatic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" title="Manage your own &quot;tracking list&quot; of bills" id="ctl00_ctl00_MainMenun8"><table class="ctl00_ctl00_MainMenu_4" cellpadding="0" cellspacing="0" border="0" width="100%">
+			<tr>
+				<td><a class="ctl00_ctl00_MainMenu_1 ctl00_ctl00_MainMenu_3" href="MyLegis.aspx"><noBR>My Legis</noBR></a></td>
+			</tr>
+		</table></td><td style="width:0px;"></td>
+	</tr>
+</table><div id="ctl00_ctl00_MainMenun2Items" class="ctl00_ctl00_MainMenu_0 MainMenuDynamic ctl00_ctl00_MainMenu_6">
+	<table border="0" cellpadding="0" cellspacing="0">
+		<tr onmouseover="Menu_HoverDynamic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" title="view bills from the 2026 Regular Session" id="ctl00_ctl00_MainMenun9">
+			<td><table cellpadding="0" cellspacing="0" border="0" width="100%">
+				<tr>
+					<td style="width:100%;"><a class="ctl00_ctl00_MainMenu_1" href="BillSearch.aspx?sid=current">2026 Regular Session</a></td>
+				</tr>
+			</table></td>
+		</tr><tr onmouseover="Menu_HoverDynamic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" title="view bills from other sessions" id="ctl00_ctl00_MainMenun10">
+			<td><table cellpadding="0" cellspacing="0" border="0" width="100%">
+				<tr>
+					<td style="width:100%;"><a class="ctl00_ctl00_MainMenu_1" href="BillSearch.aspx">Other Sessions</a></td>
+				</tr>
+			</table></td>
+		</tr>
+	</table><div class="ctl00_ctl00_MainMenu_0" id="ctl00_ctl00_MainMenun2ItemsUp" onmouseover="PopOut_Up(this)" onmouseout="PopOut_Stop(this)" style="text-align:center;">
+		<img src="/Legis/WebResource.axd?d=ipjuTCqW9PLszAb4R023pfK-fxiRaVaxIm_qOvWhTbdyQ6jpjljh_7EOUjyKS80gMCr4hnLRisFrzkORm0mYpzIikuCtpmxgJA8MwtktdjU1&amp;t=639319841060000000" alt="Scroll up" />
+	</div><div class="ctl00_ctl00_MainMenu_0" id="ctl00_ctl00_MainMenun2ItemsDn" onmouseover="PopOut_Down(this)" onmouseout="PopOut_Stop(this)" style="text-align:center;">
+		<img src="/Legis/WebResource.axd?d=zY31a2t2Ehewqi_SuWrMmHzmJ6NGTWXsuYqKKC1JSvgabSu4aroPE9KKWHs9jAm_z0vIwjGlfHRigpXHw7bFSbALLWiG7DibaJi3S1ZdhT41&amp;t=639319841060000000" alt="Scroll down" />
+	</div>
+</div><div id="ctl00_ctl00_MainMenun3Items" class="ctl00_ctl00_MainMenu_0 MainMenuDynamic ctl00_ctl00_MainMenu_6">
+	<table border="0" cellpadding="0" cellspacing="0">
+		<tr onmouseover="Menu_HoverDynamic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" title="view session info from the 2026 Regular Session" id="ctl00_ctl00_MainMenun11">
+			<td><table cellpadding="0" cellspacing="0" border="0" width="100%">
+				<tr>
+					<td style="width:100%;"><a class="ctl00_ctl00_MainMenu_1" href="SessionInfo/SessionInfo.aspx?sid=current">2026 Regular Session</a></td>
+				</tr>
+			</table></td>
+		</tr><tr onmouseover="Menu_HoverDynamic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" title="view info from other sessions" id="ctl00_ctl00_MainMenun12">
+			<td><table cellpadding="0" cellspacing="0" border="0" width="100%">
+				<tr>
+					<td style="width:100%;"><a class="ctl00_ctl00_MainMenu_1" href="SessionInfo/SessionInfo.aspx">Other Sessions</a></td>
+				</tr>
+			</table></td>
+		</tr>
+	</table><div class="ctl00_ctl00_MainMenu_0" id="ctl00_ctl00_MainMenun3ItemsUp" onmouseover="PopOut_Up(this)" onmouseout="PopOut_Stop(this)" style="text-align:center;">
+		<img src="/Legis/WebResource.axd?d=ipjuTCqW9PLszAb4R023pfK-fxiRaVaxIm_qOvWhTbdyQ6jpjljh_7EOUjyKS80gMCr4hnLRisFrzkORm0mYpzIikuCtpmxgJA8MwtktdjU1&amp;t=639319841060000000" alt="Scroll up" />
+	</div><div class="ctl00_ctl00_MainMenu_0" id="ctl00_ctl00_MainMenun3ItemsDn" onmouseover="PopOut_Down(this)" onmouseout="PopOut_Stop(this)" style="text-align:center;">
+		<img src="/Legis/WebResource.axd?d=zY31a2t2Ehewqi_SuWrMmHzmJ6NGTWXsuYqKKC1JSvgabSu4aroPE9KKWHs9jAm_z0vIwjGlfHRigpXHw7bFSbALLWiG7DibaJi3S1ZdhT41&amp;t=639319841060000000" alt="Scroll down" />
+	</div>
+</div><div id="ctl00_ctl00_MainMenun6Items" class="ctl00_ctl00_MainMenu_0 MainMenuDynamic ctl00_ctl00_MainMenu_6">
+	<table border="0" cellpadding="0" cellspacing="0">
+		<tr onmouseover="Menu_HoverDynamic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" title="Info. about House committees" id="ctl00_ctl00_MainMenun13">
+			<td><table cellpadding="0" cellspacing="0" border="0" width="100%">
+				<tr>
+					<td style="width:100%;"><a class="ctl00_ctl00_MainMenu_1" href="Committees.aspx?c=H">House Committees</a></td>
+				</tr>
+			</table></td>
+		</tr><tr onmouseover="Menu_HoverDynamic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" title="Info. about Senate committees" id="ctl00_ctl00_MainMenun14">
+			<td><table cellpadding="0" cellspacing="0" border="0" width="100%">
+				<tr>
+					<td style="width:100%;"><a class="ctl00_ctl00_MainMenu_1" href="Committees.aspx?c=S">Senate Committees</a></td>
+				</tr>
+			</table></td>
+		</tr><tr onmouseover="Menu_HoverDynamic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" title="Info. about miscellaneous legislative committees" id="ctl00_ctl00_MainMenun15">
+			<td><table cellpadding="0" cellspacing="0" border="0" width="100%">
+				<tr>
+					<td style="width:100%;"><a class="ctl00_ctl00_MainMenu_1" href="Committees.aspx?c=M">Miscellaneous Committees</a></td>
+				</tr>
+			</table></td>
+		</tr><tr onmouseover="Menu_HoverDynamic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" title="Scheduled committee meetings" id="ctl00_ctl00_MainMenun16">
+			<td><table cellpadding="0" cellspacing="0" border="0" width="100%">
+				<tr>
+					<td style="width:100%;"><a class="ctl00_ctl00_MainMenu_1" href="ByCmte.aspx">Scheduled Meetings</a></td>
+				</tr>
+			</table></td>
+		</tr>
+	</table><div class="ctl00_ctl00_MainMenu_0" id="ctl00_ctl00_MainMenun6ItemsUp" onmouseover="PopOut_Up(this)" onmouseout="PopOut_Stop(this)" style="text-align:center;">
+		<img src="/Legis/WebResource.axd?d=ipjuTCqW9PLszAb4R023pfK-fxiRaVaxIm_qOvWhTbdyQ6jpjljh_7EOUjyKS80gMCr4hnLRisFrzkORm0mYpzIikuCtpmxgJA8MwtktdjU1&amp;t=639319841060000000" alt="Scroll up" />
+	</div><div class="ctl00_ctl00_MainMenu_0" id="ctl00_ctl00_MainMenun6ItemsDn" onmouseover="PopOut_Down(this)" onmouseout="PopOut_Stop(this)" style="text-align:center;">
+		<img src="/Legis/WebResource.axd?d=zY31a2t2Ehewqi_SuWrMmHzmJ6NGTWXsuYqKKC1JSvgabSu4aroPE9KKWHs9jAm_z0vIwjGlfHRigpXHw7bFSbALLWiG7DibaJi3S1ZdhT41&amp;t=639319841060000000" alt="Scroll down" />
+	</div>
+</div><div id="ctl00_ctl00_MainMenun7Items" class="ctl00_ctl00_MainMenu_0 MainMenuDynamic ctl00_ctl00_MainMenu_6">
+	<table border="0" cellpadding="0" cellspacing="0">
+		<tr onmouseover="Menu_HoverDynamic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" title="Info about the LA State Representatives" id="ctl00_ctl00_MainMenun17">
+			<td><table cellpadding="0" cellspacing="0" border="0" width="100%">
+				<tr>
+					<td style="width:100%;"><a class="ctl00_ctl00_MainMenu_1" href="Bios.aspx?cid=H">Representatives</a></td>
+				</tr>
+			</table></td>
+		</tr><tr onmouseover="Menu_HoverDynamic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" title="Info about LA State Senators" id="ctl00_ctl00_MainMenun18">
+			<td><table cellpadding="0" cellspacing="0" border="0" width="100%">
+				<tr>
+					<td style="width:100%;"><a class="ctl00_ctl00_MainMenu_1" href="Bios.aspx?cid=S">Senators</a></td>
+				</tr>
+			</table></td>
+		</tr><tr onmouseover="Menu_HoverDynamic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" id="ctl00_ctl00_MainMenun19">
+			<td><table cellpadding="0" cellspacing="0" border="0" width="100%">
+				<tr>
+					<td style="width:100%;"><a class="ctl00_ctl00_MainMenu_1" href="Caucuses.aspx">Caucuses and Delegations</a></td>
+				</tr>
+			</table></td>
+		</tr>
+	</table><div class="ctl00_ctl00_MainMenu_0" id="ctl00_ctl00_MainMenun7ItemsUp" onmouseover="PopOut_Up(this)" onmouseout="PopOut_Stop(this)" style="text-align:center;">
+		<img src="/Legis/WebResource.axd?d=ipjuTCqW9PLszAb4R023pfK-fxiRaVaxIm_qOvWhTbdyQ6jpjljh_7EOUjyKS80gMCr4hnLRisFrzkORm0mYpzIikuCtpmxgJA8MwtktdjU1&amp;t=639319841060000000" alt="Scroll up" />
+	</div><div class="ctl00_ctl00_MainMenu_0" id="ctl00_ctl00_MainMenun7ItemsDn" onmouseover="PopOut_Down(this)" onmouseout="PopOut_Stop(this)" style="text-align:center;">
+		<img src="/Legis/WebResource.axd?d=zY31a2t2Ehewqi_SuWrMmHzmJ6NGTWXsuYqKKC1JSvgabSu4aroPE9KKWHs9jAm_z0vIwjGlfHRigpXHw7bFSbALLWiG7DibaJi3S1ZdhT41&amp;t=639319841060000000" alt="Scroll down" />
+	</div>
+</div><a id="ctl00_ctl00_MainMenu_SkipLink"></a>
+            
+         
+        </nav>
+        <!-- 
+        <br /><br /> 
+        -->
+
+        <main>
+        
+    <br />
+    <table id="ctl00_ctl00_PageBody_Table1" border="0" style="width:100%;">
+	<tr id="ctl00_ctl00_PageBody_TableRow1" valign="top" style="height:20px;">
+		<td id="ctl00_ctl00_PageBody_TableCell1" style="width:18%;">
+                <!-- The SideBar menu goes here. NOTE: In order to use the designer,
+                     the <menu> code must be temporarily moved outside of the <table> code -->
+                <a href="#ctl00_ctl00_PageBody_Menu1_SkipLink"><img alt="Skip Navigation Links" src="/Legis/WebResource.axd?d=9dRXm_2hH9Tre_DnPjqfcn65FFHj8DUuXqVRtz_zag39ullvw0q6guAM4ZFsnXHFEq6mGtXywrbQHS8tDVVVxjHIwF9HCr7852nH8bqvaiI1&amp;t=639319841060000000" width="0" height="0" style="border-width:0px;" /></a><table id="ctl00_ctl00_PageBody_Menu1" class="SidebarMenuStatic ctl00_ctl00_PageBody_Menu1_3 ctl00_ctl00_PageBody_Menu1_2" cellpadding="0" cellspacing="0" border="0">
+			<tr onmouseover="Menu_HoverStatic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" id="ctl00_ctl00_PageBody_Menu1n0">
+				<td><table cellpadding="0" cellspacing="0" border="0" width="100%">
+					<tr>
+						<td style="white-space:nowrap;width:100%;"><a class="ctl00_ctl00_PageBody_Menu1_1" href="BillSearch.aspx?sid=last">Bill Search</a></td>
+					</tr>
+				</table></td>
+			</tr><tr onmouseover="Menu_HoverStatic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" id="ctl00_ctl00_PageBody_Menu1n1">
+				<td><table cellpadding="0" cellspacing="0" border="0" width="100%">
+					<tr>
+						<td style="white-space:nowrap;width:100%;"><a class="ctl00_ctl00_PageBody_Menu1_1" href="ActNumbers.aspx?sid=last">Act Numbers to Bills Passed</a></td>
+					</tr>
+				</table></td>
+			</tr><tr onmouseover="Menu_HoverStatic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" id="ctl00_ctl00_PageBody_Menu1n2">
+				<td><table cellpadding="0" cellspacing="0" border="0" width="100%">
+					<tr>
+						<td style="white-space:nowrap;width:100%;"><a class="ctl00_ctl00_PageBody_Menu1_1" href="BillsToActs.aspx?sid=last">Bill Numbers to Acts</a></td>
+					</tr>
+				</table></td>
+			</tr><tr onmouseover="Menu_HoverStatic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" id="ctl00_ctl00_PageBody_Menu1n3">
+				<td><table cellpadding="0" cellspacing="0" border="0" width="100%">
+					<tr>
+						<td style="white-space:nowrap;width:100%;"><a class="ctl00_ctl00_PageBody_Menu1_1" href="ConstAmendments.aspx?sid=last">Constitutional Amendments<br/>and Joint Resolutions</a></td>
+					</tr>
+				</table></td>
+			</tr><tr onmouseover="Menu_HoverStatic(this)" onmouseout="Menu_Unhover(this)" onkeyup="Menu_Key(this)" id="ctl00_ctl00_PageBody_Menu1n4">
+				<td><table cellpadding="0" cellspacing="0" border="0" width="100%">
+					<tr>
+						<td style="white-space:nowrap;width:100%;"><a class="ctl00_ctl00_PageBody_Menu1_1" href="VetoBills.aspx?sid=last">Vetoed Bills</a></td>
+					</tr>
+				</table></td>
+			</tr>
+		</table><a id="ctl00_ctl00_PageBody_Menu1_SkipLink"></a></td><td>&nbsp;&nbsp;</td><td id="ctl00_ctl00_PageBody_TableCell2">
+                    <!-- Place Holder for the page's contents. -->
+                    
+
+    <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$ctl00$PageBody$PageContent$ScriptManager1', 'aspnetForm', ['tctl00$ctl00$PageBody$PageContent$UpdatePanelSession',''], [], [], 90, 'ctl00$ctl00');
+		//]]>
+</script>
+
+    
+    <!-- NOTE: The following update panel encapsulates the entire content page:  -->
+    <div id="ctl00_ctl00_PageBody_PageContent_UpdatePanelSession">
+			
+           <!-- NOTE: The next two panels are used to select/display the session. Only one of them ("PanelSessionName" or "PanelSelectSession") will be displayed at a time.  -->
+            
+            <div id="ctl00_ctl00_PageBody_PageContent_PanelSessionName" style="width:600px;text-align:right;">
+				
+                <a id="ctl00_ctl00_PageBody_PageContent_LinkBtnChangeSession" class="Settings" href="javascript:__doPostBack(&#39;ctl00$ctl00$PageBody$PageContent$LinkBtnChangeSession&#39;,&#39;&#39;)">change session</a>
+                <br /><br />
+                <div style="width:600px; text-align:center">
+                    <span id="ctl00_ctl00_PageBody_PageContent_LabelSession" class="HeaderTitle">Bill Search for the 2026 Regular Session</span>
+                </div>
+                <br />
+                <div style="width:600px; text-align:left">
+                    
+                </div>
+                <br />       
+                <div style="width:600px; text-align:left">
+                    <a id="ctl00_ctl00_PageBody_PageContent_LinkBtnExpandOrCollapse" class="Settings" href="javascript:__doPostBack(&#39;ctl00$ctl00$PageBody$PageContent$LinkBtnExpandOrCollapse&#39;,&#39;&#39;)">+Expand</a>
+                </div>                
+            
+			</div>
+
+            
+            
+            <!-- This provides the user with search options:  --> 
+            <div id="ctl00_ctl00_PageBody_PageContent_PanelSearch" style="width:600px;">
+				
+               
+                <table id="ctl00_ctl00_PageBody_PageContent_TableSearch" class="CenterTable" cellspacing="2" cellpadding="0" border="0">
+					<tr>
+						<td align="center" style="width:500px;"><input type="button" name="ctl00$ctl00$PageBody$PageContent$btnHeadInstrument" value="Search by Instrument" onclick="javascript:__doPostBack(&#39;ctl00$ctl00$PageBody$PageContent$btnHeadInstrument&#39;,&#39;&#39;)" id="ctl00_ctl00_PageBody_PageContent_btnHeadInstrument" style="font-weight:bold;height:25px;width:100%;" /><div id="ctl00_ctl00_PageBody_PageContent_PanelInstrument" onkeypress="javascript:return WebForm_FireDefaultButton(event, &#39;ctl00_ctl00_PageBody_PageContent_btnSearchByInstrument&#39;)" style="border-width:1px;border-style:solid;width:98%;">
+							
+                                <br />
+                                <select name="ctl00$ctl00$PageBody$PageContent$ddlInstTypes" onchange="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$ctl00$PageBody$PageContent$ddlInstTypes\&#39;,\&#39;\&#39;)&#39;, 0)" id="ctl00_ctl00_PageBody_PageContent_ddlInstTypes" aria-label="Select instrument type" style="width:76px;">
+								<option selected="selected" value="HB-1259">HB</option>
+								<option value="HCR-120">HCR</option>
+								<option value="HR-410">HR</option>
+								<option value="HSR-2">HSR</option>
+								<option value="SB-525">SB</option>
+								<option value="SCR-89">SCR</option>
+								<option value="SR-211">SR</option>
+								<option value="ACT-972">ACT</option>
+
+							</select>&nbsp
+	                            <input name="ctl00$ctl00$PageBody$PageContent$tbInstrumentNo" type="text" id="ctl00_ctl00_PageBody_PageContent_tbInstrumentNo" aria-label="Enter instrument number" style="width:75px;" />&nbsp;&nbsp;
+	                            <input type="submit" name="ctl00$ctl00$PageBody$PageContent$btnSearchByInstrument" value="Search" onclick="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$ctl00$PageBody$PageContent$btnSearchByInstrument&quot;, &quot;&quot;, false, &quot;&quot;, &quot;BillSearchList.aspx?srch=i&quot;, false, false))" id="ctl00_ctl00_PageBody_PageContent_btnSearchByInstrument" alt="Search" />
+                                
+                                 <br /><br />
+                            
+						</div></td>
+					</tr><tr>
+						<td align="center" style="width:500px;"><input type="button" name="ctl00$ctl00$PageBody$PageContent$btnHeadAuthor" value="Search by Author" onclick="javascript:__doPostBack(&#39;ctl00$ctl00$PageBody$PageContent$btnHeadAuthor&#39;,&#39;&#39;)" id="ctl00_ctl00_PageBody_PageContent_btnHeadAuthor" style="font-weight:normal;height:25px;width:100%;" /></td>
+					</tr><tr>
+						<td align="center" style="width:500px;"><input type="button" name="ctl00$ctl00$PageBody$PageContent$btnHeadCommittee" value="Search by Committee" onclick="javascript:__doPostBack(&#39;ctl00$ctl00$PageBody$PageContent$btnHeadCommittee&#39;,&#39;&#39;)" id="ctl00_ctl00_PageBody_PageContent_btnHeadCommittee" style="font-weight:normal;height:25px;width:100%;" /></td>
+					</tr><tr>
+						<td align="center" style="width:500px;"><input type="button" name="ctl00$ctl00$PageBody$PageContent$btnHeadSummary" value="Search by Summary" onclick="javascript:__doPostBack(&#39;ctl00$ctl00$PageBody$PageContent$btnHeadSummary&#39;,&#39;&#39;)" id="ctl00_ctl00_PageBody_PageContent_btnHeadSummary" style="font-weight:normal;height:25px;width:100%;" /></td>
+					</tr><tr>
+						<td align="center" style="width:500px;"><input type="button" name="ctl00$ctl00$PageBody$PageContent$btnHeadText" value="Search Bill Text" onclick="javascript:__doPostBack(&#39;ctl00$ctl00$PageBody$PageContent$btnHeadText&#39;,&#39;&#39;)" id="ctl00_ctl00_PageBody_PageContent_btnHeadText" style="font-weight:normal;height:25px;width:100%;" /></td>
+					</tr><tr>
+						<td align="center" style="width:500px;"><input type="button" name="ctl00$ctl00$PageBody$PageContent$btnHeadList" value="Search by Instrument List" onclick="javascript:__doPostBack(&#39;ctl00$ctl00$PageBody$PageContent$btnHeadList&#39;,&#39;&#39;)" id="ctl00_ctl00_PageBody_PageContent_btnHeadList" style="font-weight:normal;height:25px;width:100%;" /></td>
+					</tr><tr>
+						<td align="center" style="width:500px;"><input type="button" name="ctl00$ctl00$PageBody$PageContent$btnHeadRange" value="Search by Instrument Range" onclick="javascript:__doPostBack(&#39;ctl00$ctl00$PageBody$PageContent$btnHeadRange&#39;,&#39;&#39;)" id="ctl00_ctl00_PageBody_PageContent_btnHeadRange" style="font-weight:normal;height:25px;width:100%;" /></td>
+					</tr>
+				</table>
+                
+            
+			</div> <!-- end of PanelSearch. -->
+            
+            <!-- --------------------------------------------------------- -->   
+            <!-- Code used when our user clicks the "Change Session" link: -->
+            <!-- --------------------------------------------------------- -->
+            
+
+                       
+            <!-- End of "Change Session" code. -->
+                
+            <br />
+            <div style="margin-left:170px">
+                
+            </div>
+  
+        
+		</div>  <!-- end of UpdatePanelSession. -->
+  
+</td>
+	</tr>
+</table>   
+
+        </main>
+
+        <footer style="text-align:center;font-size:small">
+             If you experience any technical difficulties navigating this website, <a style="font-size:small; font-weight:bold" href="mailto:weblegis@legis.la.gov">contact the webmaster.</a> 
+             <br/>P.O. Box 94062 (900 North Third Street) Baton Rouge, Louisiana  70804-9062
+        </footer>
+       <br />
+   
+
+<script type="text/javascript">
+//<![CDATA[
+var ctl00_ctl00_MainMenu_Data = new Object();
+ctl00_ctl00_MainMenu_Data.disappearAfter = 500;
+ctl00_ctl00_MainMenu_Data.horizontalOffset = 0;
+ctl00_ctl00_MainMenu_Data.verticalOffset = 0;
+ctl00_ctl00_MainMenu_Data.iframeUrl = '/Legis/WebResource.axd?d=CMNSuYt9E0qEVKpGd6C2Mk8gw3o6qYsjFl0U13GSZOFThGLKC8twmARquGB9ruSUoczZtvlPGM3pB_hD5taFEIl2zIK5z9kNCvFYrFVVJZg1&t=639319841060000000';
+var ctl00_ctl00_PageBody_Menu1_Data = new Object();
+ctl00_ctl00_PageBody_Menu1_Data.disappearAfter = 500;
+ctl00_ctl00_PageBody_Menu1_Data.horizontalOffset = 0;
+ctl00_ctl00_PageBody_Menu1_Data.verticalOffset = 0;
+ctl00_ctl00_PageBody_Menu1_Data.iframeUrl = '/Legis/WebResource.axd?d=CMNSuYt9E0qEVKpGd6C2Mk8gw3o6qYsjFl0U13GSZOFThGLKC8twmARquGB9ruSUoczZtvlPGM3pB_hD5taFEIl2zIK5z9kNCvFYrFVVJZg1&t=639319841060000000';
+WebForm_AutoFocus('ctl00_ctl00_PageBody_PageContent_PanelInstrument');//]]>
+</script>
+</form>
+</body>
+</html>

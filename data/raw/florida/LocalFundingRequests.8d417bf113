@@ -89,7 +89,7 @@
                     <div id="searchbox">
                         <!--Go to Bill-->
                         <form action="/Session/Bill" method="post" class="form-inline">
-                            <input name="__RequestVerificationToken" type="hidden" value="DKiVyiCRTYE94-JrsI6WR4_QxfLfexsGFCyokHh9Wa5XLekW_SAoQq5t_u2JVLJXwXz2lXvCaRvNILz4fFtZxRg9gT54G4iPGte5TOVgJzc1" />
+                            <input name="__RequestVerificationToken" type="hidden" value="w0UywkGgPOtbgeCb0X8tJpvZoywfZTrfyTCiVkYbFRQtCDdG1a3tYrGiG3ssYTha5KHlnqeT_8_sj7yFCno10Ero2FQb3Ez-cdhg_4ayQZI1" />
                             <span>
                                 <label for="BillNumber" id="bill-number-label">Go to Bill:</label>
                             </span>
@@ -191,7 +191,7 @@
                         <input type="hidden" id="DefaultSessionYear" value="" /> 
                         <!-- Search Statutes -->
                         <form action="/Laws/Statutes" method="post" class="form-inline statuebox">
-                            <input name="__RequestVerificationToken" type="hidden" value="WSawTpCB7A7kYNR_ApP053mAS1mklIDiVjHjc70YIs_h9NemaIimUu0W06oBASFoScaQo7bUo4yEZw_dE86-qtozdkez6CiXDGcH_SyV_xc1" />
+                            <input name="__RequestVerificationToken" type="hidden" value="pTw5cgV2_1gTadhzwkzwwkXLRWSVBcUZCSvppkDFjTtaziuW2eWHID8QIUtEybt1gkqDg4-7VxqXuq11OsDs3jBWo6bzWrnQ8hfvsujeXeE1" />
                             <span id="find-statutes-label">Find Statutes:</span>
                                 <select name="StatuteYear" id="statuteYear" class="aytdropdown" title="Statue Year" aria-labelledby="find-statutes-label">
             <option value="2026">2026</option>
@@ -430,7 +430,7 @@
         <div id="filterBox" class="filter rounded">
             <!-- Select Fiscal Year Dropdown-->
             <form action="/Session/Appropriations/FY2026-27/LocalFundingRequests" method="post" class="form-inline">
-                <input name="__RequestVerificationToken" type="hidden" value="FXnW7ly0N0OqiDmPXkA00o06C3faJj3L45QRdtlLB1XRr00puCHz6jhr4-xcK3VQX5aIvlHxV3jD3igaAqgnohMORZ1h3meMnfWo-4EkzQ01" />
+                <input name="__RequestVerificationToken" type="hidden" value="0WFnIN3jrSLlxADDr_zGypxz0QUMerDTCu3peiJga8NZzgFndzRYov7Dy3sJBaO9vME24eYcmbSytSK3L1_vc8Baex7Vj552IGsLvhIcMMY1" />
                 <label for="fiscalYear">Fiscal Year:</label>
                 <select name="fiscalYear" id="fiscalYear">
                             <option value="FY2026-27" selected>2026-27</option>
@@ -40068,5 +40068,5 @@
     <script src="/Areas/Session/js/LocalFundingRequests.js"></script>
 
 
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d9000fcde820c4',t:'MTc5Nzg3ODI2OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d9000fcde820c4',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6fb808c2f025806',t:'MTc5ODI0MDA0OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6fb808c2f025806',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
