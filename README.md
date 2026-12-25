@@ -22,6 +22,8 @@ and what to prepare before applying. Everything links back to the source documen
 | `web/*.html` | The website's pages. Public research pages need no account; `signin.html` and `app.html` (the member workspace) appear once accounts are set up. |
 | `web/assets/` | `atlas.js` (one script for every page), `coach.js` (the application coach, in the workspace only), `atlas.css`, and the self-hosted fonts. |
 | `web/data/fl_years.json`, `fl_descriptions.json` | Yearly patterns and short descriptions from Florida's forms, for the application coach. Built with the rest of the data. |
+| `pipeline/orgs.py` | Groups Florida's request forms by the organization that filed them, and picks the subject words used to compare them. Writes `web/data/orgs_FL.json`. It uses no AI. |
+| `web/assets/orgs.js`, `organizations.js` | The organization lookup: the search and comparison, and its page. `server/lib/orgs.js` is a copy of `orgs.js` for the advisor; after changing one, copy it over the other. The server tests fail if they differ. |
 | `web/assets/vendor/pdfjs/` | PDF.js, which reads a PDF draft inside the browser. It loads only when someone picks a PDF. |
 | `web/data/coach.json` | The questions, tips and pre-filing steps the application coach uses for each state. Edited by hand when a state changes its form. |
 | `web/partials/` | The masthead, footer and dialogs shared by every page, stitched in when the site is built. |

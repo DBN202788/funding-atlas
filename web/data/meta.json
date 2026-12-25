@@ -1,8 +1,15 @@
 {
- "generated": "2026-12-23",
+ "generated": "2026-12-25",
  "record_count": 34928,
  "form_years": [
-  "FY2026-27"
+  "FY2026-27",
+  "FY2025-26",
+  "FY2024-25",
+  "FY2023-24",
+  "FY2022-23",
+  "FY2021-22",
+  "FY2020-21",
+  "FY2019-20"
  ],
  "reports": [
   {
@@ -1656,7 +1663,84 @@
    "listed": 2808,
    "parse_errors": 0,
    "errors": []
+  },
+  {
+   "state": "FL",
+   "fiscal_year": "FY2025-26",
+   "stage": "forms",
+   "status": "published",
+   "records": 2556,
+   "listed": 2556,
+   "parse_errors": 0,
+   "errors": []
+  },
+  {
+   "state": "FL",
+   "fiscal_year": "FY2024-25",
+   "stage": "forms",
+   "status": "published",
+   "records": 2722,
+   "listed": 2722,
+   "parse_errors": 0,
+   "errors": []
+  },
+  {
+   "state": "FL",
+   "fiscal_year": "FY2023-24",
+   "stage": "forms",
+   "status": "published",
+   "records": 2253,
+   "listed": 2253,
+   "parse_errors": 0,
+   "errors": []
+  },
+  {
+   "state": "FL",
+   "fiscal_year": "FY2022-23",
+   "stage": "forms",
+   "status": "published",
+   "records": 1807,
+   "listed": 1807,
+   "parse_errors": 0,
+   "errors": []
+  },
+  {
+   "state": "FL",
+   "fiscal_year": "FY2021-22",
+   "stage": "forms",
+   "status": "published",
+   "records": 1135,
+   "listed": 1135,
+   "parse_errors": 0,
+   "errors": []
+  },
+  {
+   "state": "FL",
+   "fiscal_year": "FY2020-21",
+   "stage": "forms",
+   "status": "published",
+   "records": 1579,
+   "listed": 1579,
+   "parse_errors": 0,
+   "errors": []
+  },
+  {
+   "state": "FL",
+   "fiscal_year": "FY2019-20",
+   "stage": "forms",
+   "status": "published",
+   "records": 412,
+   "listed": 1673,
+   "parse_errors": 0,
+   "errors": []
   }
  ],
- "stale_sources": []
+ "stale_sources": [],
+ "checked": "2026-12-25",
+ "changes": {
+  "new": [],
+  "new_count": 0,
+  "changed_count": 0,
+  "removed_count": 0
+ }
 }

@@ -236,7 +236,8 @@ check("Delaware and Mississippi bill sponsors appear in the bills themselves", n
 web = "".join(pathlib.Path(p).read_text(encoding="utf-8") for p in glob.glob(str(WEB / "*.json")))
 # A real address has a letter or digit on each side of the @. File names like Day_@_Center.pdf don't.
 emails = re.findall(r"[\w.+-]*[A-Za-z0-9]@[A-Za-z0-9][\w-]*\.[a-zA-Z]{2,}", web)
-phones = re.findall(r"\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}", web)
+# Digits just before it mean a longer number, such as a property parcel: 10-29-15-33300-000-0010.
+phones = re.findall(r"(?<!\d)\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?!\d)", web)
 check("no email addresses in published data", not emails, str(emails[:3]))
 check("no phone numbers in published data", not phones, str(phones[:3]))
 form_files = glob.glob(str(WEB / "forms_*.json"))
@@ -244,6 +245,14 @@ for path in form_files:
     forms = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
     leaked = {key for form in forms.values() for key in form if re.search(r"first_name|last_name|email|phone|lobbyist_name|firm", key)}
     check(f"{pathlib.Path(path).name} has no contact fields", not leaked, str(leaked))
+
+# 7. The organization lookup must point at real records and account for every form read.
+lookup = json.loads((WEB / "orgs_FL.json").read_text(encoding="utf-8"))
+known = {row["id"] for row in db.execute("select id from records where state = 'FL'")}
+filed = [f"FL-{lookup['years'][r[0]]}-{r[1]}" for org in lookup["orgs"] for r in org[5]]
+missing = [i for i in filed if i not in known]
+check("every request in the organization lookup is a published record", not missing, str(missing[:3]))
+check("every form read is listed once in the organization lookup", len(filed) == len(set(filed)) and len(filed) + lookup["unnamed"] == sum(lookup["read"]), f"{len(filed)} + {lookup['unnamed']} of {sum(lookup['read'])}")
 
 print("\nCounts by state and status")
 for row in db.execute("select state, status, count(*) n, sum(requested) r, sum(appropriated) a from records group by 1,2 order by 1,3 desc"):

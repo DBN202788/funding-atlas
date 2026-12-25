@@ -1,0 +1,20 @@
+{
+  "keys": [
+    ["Boys & Girls Clubs of St. Lucie County, Inc.", null, "boys and girls clubs of st lucie county"],
+    ["Center for Creative Education LFIR # 1601", null, "center for creative education"],
+    ["All Star Children's Foundation (LFIR 3433)", null, "all star childrens foundation"],
+    ["Bees Learning Incorporated72728165", null, "bees learning"],
+    ["Friends of Lincolnville, Inc. dba Lincolnville Museum and Cultural Center", null, "friends of lincolnville"],
+    ["South Broward Hospital District, d/b/a Memorial Healthcare System", null, "south broward hospital district"],
+    ["City of Ocala - Engineering", null, "city of ocala"],
+    ["City of Miramar, Florida", null, "city of miramar"],
+    ["Bradford County Board of County Commissioners", null, "bradford county"],
+    ["Board of County Commissioners", "Lafayette", "lafayette county"],
+    ["Board of County Commissioners", null, ""],
+    ["Broward County Black Chamber of Commerce Foundation", null, "broward county black chamber of commerce foundation"],
+    ["N/A", null, ""],
+    [".", null, ""],
+    ["The Overtown Youth Center, Inc.", null, "overtown youth center"]
+  ],
+  "stems": [["tutors", "tutor"], ["tutoring", "tutor"], ["families", "family"], ["campus", "campus"], ["business", "business"], ["reading", "read"], ["bring", "bring"], ["analysis", "analysis"], ["series", "sery"]]
+}

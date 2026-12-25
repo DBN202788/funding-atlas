@@ -5,6 +5,7 @@ on:
     paths:
       - "server/**"
       - "web/assets/atlas.js"
+      - "web/assets/orgs.js"
       - ".github/workflows/server.yml"
   workflow_dispatch:
 

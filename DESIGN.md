@@ -356,6 +356,9 @@ Long notes sit in native `details` with the chevron beside the label, closed by 
 ### Application Coach
 A quiet list of the state's questions sits beside one question at a time; on phones it folds to "Question 6 of 14". Each question carries a drawn mark: check for strong, half circle for needs work, dash for missing. The question is a serif label, its tip a sans hint, and the coach's advice one sunk panel below the answer. Suggested wording sits on paper with its gaps in italic brackets, and always comes with a way back to the person's own words. Results open under an ink rule: a split bar of sections, up to three things to work on first, then the closest past requests. Earlier years get their own split bar below, because their vetoes haven't been checked. Nothing is red except a vetoed past request, and there's no overall score.
 
+### Organization Lookup
+One large Request Field with a list of matching names under it, and a segmented control to describe a new group instead. The result is one organization per page: its name as a serif heading, then four § clauses in reading order (what it asked for, similar organizations, what the funded ones covered, what to prepare). Yearly bars show the amount asked in paper grey with the budgeted part in navy, and outcomes use the split bar. With fewer than three funded matches, a sentence replaces the pattern column. "Not found" on a form is a quiet dash, never red.
+
 ### Search Palette and Dock
 The palette is a dialog 44rem wide, 9vh from the top, with a serif 1.15rem input, a navy inset underline when focused, options marked by a 3px navy inset bar, and a foot naming Enter and Esc. The advisor dock is a floating 28rem sheet (full screen under 560px) opened by an ink pill button; both rise 10px over 240 to 260ms.
 

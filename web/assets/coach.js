@@ -36,18 +36,18 @@ function standing(section) {
 }
 const coachMark = (kind, words = true) => { const [label, tone, drawing] = COACH_MARKS[kind]; return `<span class="mark ${tone}">${words ? icon(drawing) + label : icon(drawing, label)}</span>`; };
 
-/** Brings over an idea from the program builder, without replacing anything already written. */
+/** Brings over an idea from the program builder or the organization lookup. It asks before replacing anything already written. */
 function takeFromBuilder() {
   const idea = store.get("atlas.toCoach", null);
   if (!idea) return;
   store.drop("atlas.toCoach");
-  if (coachStarted() && !confirm("Replace the application in the coach with your program builder draft?")) return;
+  if (coachStarted() && !confirm("Start a new application in the coach? It replaces the one there now.")) return;
   coach = { ...readCoach(), state: coachGuides[idea.state] ? idea.state : "FL", at: "", answers: {}, ticks: {}, review: null, similar: null, checked: {}, savedId: null, dirty: true };
   const known = new Set(coachGuide().sections.map(s => s.key)), put = (keys, text) => {
     const key = keys.find(k => known.has(k));
     if (key && String(text || "").trim()) coach.answers[key] = [coach.answers[key], String(text).trim()].filter(Boolean).join("\n\n");
   };
-  put(["title"], idea.idea); put(["amount"], idea.amount && /^[\d,.]+$/.test(idea.amount) ? money(Number(idea.amount.replace(/,/g, ""))) : idea.amount);
+  put(["title"], idea.idea); put(["organization"], idea.organization); put(["amount"], idea.amount && /^[\d,.]+$/.test(idea.amount) ? money(Number(idea.amount.replace(/,/g, ""))) : idea.amount);
   put(["need", "purpose", "description"], idea.need); put(["population", "description"], idea.population); put(["activities", "description"], idea.services); put(["outcomes", "description"], idea.outcomes); put(["match", "budget", "description"], idea.match);
   keepCoach();
 }

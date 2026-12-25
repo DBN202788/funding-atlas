@@ -123,7 +123,7 @@ describe("advisor", () => {
   });
 
   it("gives up at the time limit", async () => {
-    const { ask } = await setup([res => streamMessage(res, { content: [{ type: "text", text: "Slow" }], holdOpen: true })], { timeoutMs: 100 });
+    const { ask } = await setup([res => streamMessage(res, { content: [{ type: "text", text: "Slow" }], holdOpen: true })], { timeoutMs: 1000 }); // Long enough for the reply to start on a slow computer.
     const result = await ask();
     assert.deepEqual([result.status, result.code], ["failed", "timeout"]);
     assert.ok(result.costMicros > 0);

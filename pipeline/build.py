@@ -28,6 +28,7 @@ import georgia  # noqa: E402
 import louisiana  # noqa: E402
 import maryland  # noqa: E402
 import mississippi  # noqa: E402
+import orgs  # noqa: E402
 import repeats  # noqa: E402
 import texas  # noqa: E402
 import utah  # noqa: E402
@@ -193,6 +194,7 @@ def write_web(records, reports, all_forms, comparisons, history):
     (WEB / "compare.json").write_text(json.dumps(comparisons, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     (WEB / "fl_years.json").write_text(json.dumps(history["years"], separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     (WEB / "fl_descriptions.json").write_text(json.dumps(history["descriptions"], separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    (WEB / "orgs_FL.json").write_text(json.dumps(orgs.build(records, all_forms), separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     for session, details in louisiana.LA_DETAILS.items():
         (WEB / f"forms_LA-{session}.json").write_text(json.dumps(details, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
 

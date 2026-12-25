@@ -1,4 +1,6 @@
 // Reads the same published data files as the website, so the two can't disagree.
+import { openOrgs } from "./orgs.js";
+
 export class DataUnavailable extends Error {}
 
 export function decodeRecords(payload) {
@@ -53,6 +55,7 @@ export function createDataStore({ baseUrl, fetchImpl = fetch, ttlMs = 3600_000 }
     compare: () => load("compare.json"),
     floridaYears: () => load("fl_years.json"),
     floridaDescriptions: () => load("fl_descriptions.json"),
+    organizations: () => load("orgs_FL.json", openOrgs),
     coach: () => load("coach.json"),
     requirements: () => load("requirements.json"),
     vetoNotes: () => load("veto_notes.json"),

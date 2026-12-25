@@ -1,6 +1,7 @@
 // The advisor's tools. Each one only reads published data, so nothing an application
 // says can make the advisor change anything. These mirror TOOLS in web/assets/atlas.js.
 import { requestedOnce } from "./data.js";
+import { organizationHistory, similarOrganizations } from "./orgs.js";
 
 export const STATES = ["FL", "DE", "LA", "MD", "UT", "MS", "TX", "GA", "AL"];
 const NO_SPONSOR = "Sponsor not listed in source.";
@@ -33,16 +34,27 @@ const SCHEMAS = {
   },
   get_veto_details: { type: "object", properties: { id: { type: "string" } }, required: ["id"] },
   get_requirements: { type: "object", properties: { state: { type: "string", enum: STATES } }, required: ["state"] },
+  organization_history: { type: "object", properties: { organization: { type: "string", description: "The organization's name, or part of it" } }, required: ["organization"] },
+  similar_organizations: {
+    type: "object",
+    properties: {
+      organization: { type: "string", description: "An organization's name. Leave out for a new one" },
+      request: { type: "string", description: "The id of one of its requests, to compare that one instead of its latest" },
+      description: { type: "string", description: "For a new organization: what the money will pay for, and for whom, in a sentence or two" },
+    },
+  },
 };
 
 const DESCRIPTIONS = {
   search_funding: "Search the funding records by keywords. Leave out state to search every state. Returns up to 15 matching records with id, name, state, year, requested, budgeted, vetoed, status, program area, request sponsor and bill sponsor, shared across states when no state is given, plus the total number of matches and by_state counts.",
   summarize_funding: "Return totals for a state and fiscal year, grouped by program area: number of records, number in a budget or act, number vetoed, dollars requested and dollars budgeted.",
-  get_application: "Return what an application says, by record id, for Florida FY2026-27 and Louisiana 2026: organization, type, budget, description or summary, goals, and outcome. Louisiana records also list the act lines that name the organization.",
+  get_application: "Return what an application says, by record id, for Florida requests and Louisiana 2026: organization, type, budget, description or summary, goals, and outcome. Louisiana records also list the act lines that name the organization.",
   compare_applications: "Return how often features such as matching funds, a stated number served, and measurable outcomes appear in funded, vetoed and uncited Florida FY2026-27 applications, with sample sizes.",
   comparable_outcomes: "Show how similar past requests fared, using the most recent year with checked outcomes for FL, LA or MD, budget items only for DE, MS, TX, GA and AL, or requests only for UT. Returns counts, percentages when there are at least 10 matches, amount ranges, examples and the limits of the data. It describes the past and doesn't predict funding.",
   get_veto_details: "Return what the official record says about a vetoed item, by record id: the vetoed amount, a link to the Governor's letter, what that letter says, and how to ask for a reason.",
   get_requirements: "Return the application checklist, key dates, cautions and official links for any state in the atlas.",
+  organization_history: "Return what one organization asked Florida for in each year and what happened, plus what its latest form includes. If the name isn't exact, it returns the names to choose from.",
+  similar_organizations: "Find the Florida requests closest to an organization's latest one, or to a description of new work, from other organizations of the same kind. Returns how many were funded or vetoed, amounts, what the funded forms included and the closest examples. It describes the past and doesn't predict funding.",
 };
 
 export const TOOLS = Object.keys(SCHEMAS).map(name => ({
@@ -182,6 +194,14 @@ const IMPLEMENTATIONS = {
     const requirements = await store.requirements();
     if (!requirements[input.state]) throw new Error("That state has no requirements loaded.");
     return requirements[input.state];
+  },
+  async organization_history(input, store) {
+    const [{ byId }, index] = await Promise.all([store.records(), store.organizations()]);
+    return organizationHistory(index, byId, input.organization, IN_BUDGET);
+  },
+  async similar_organizations(input, store) {
+    const [{ byId }, index] = await Promise.all([store.records(), store.organizations()]);
+    return similarOrganizations(index, byId, input, IN_BUDGET);
   },
 };
 
